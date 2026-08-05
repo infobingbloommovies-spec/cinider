@@ -424,6 +424,9 @@ const MoviePlayer = ({
         {source === "app" && ended && nextItem && onNext && (
           <UpNextCard item={nextItem} onNext={onNext} autoplay={getSetting("autoplay")} />
         )}
+
+        {/* Domain-move notice shown before the movie plays */}
+        {!moveAck && <PlayerMoveNotice onDismiss={ackMove} />}
       </div>
 
       {/* Toolbar: Download + Fullscreen */}
