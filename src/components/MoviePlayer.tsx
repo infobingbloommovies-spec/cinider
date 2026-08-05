@@ -617,6 +617,35 @@ const QualitySelector = ({
   );
 };
 
+const PlayerMoveNotice = ({ onDismiss }: { onDismiss: () => void }) => (
+  <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/85 px-4">
+    <div className="relative w-full max-w-[320px] rounded-xl border border-[#E50914]/35 bg-[#0A0A0A] p-3.5 text-center">
+      <button
+        onClick={onDismiss}
+        aria-label="Dismiss notice"
+        className="absolute right-1.5 top-1.5 p-1 text-white/50 hover:text-white"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-[#E50914]">Important</p>
+      <p className="mt-1.5 text-xs font-semibold text-white">BingBloom has moved to a new domain</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-white/70">
+        Watch this movie on our new site, bingbloom.site. Tap proceed to continue there — sorry for any inconvenience
+        caused.
+      </p>
+      <a
+        href={NEW_SITE_URL}
+        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#E50914] px-3 py-2 text-[11px] font-semibold text-white hover:bg-[#E50914]/85"
+      >
+        Proceed <ExternalLink className="h-3.5 w-3.5" />
+      </a>
+      <button onClick={onDismiss} className="mt-2 text-[10px] text-white/50 underline">
+        Continue watching here
+      </button>
+    </div>
+  </div>
+);
+
 const UpNextCard = ({
   item,
   onNext,
