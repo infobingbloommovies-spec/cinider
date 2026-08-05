@@ -18,6 +18,8 @@ import PlayerGestureLayer from "@/components/PlayerGestureLayer";
 
 const QUALITY_PREF_KEY = "bb:mb:quality-pref";
 const SUBTITLE_PREF_KEY = "bb:mb:subtitle-pref";
+const MOVE_ACK_KEY = "bb:moved-player-ack";
+const NEW_SITE_URL = "https://www.bingbloom.site/";
 
 // Titles that stream better from FastStreams (Smashystream) — these open on
 // source 2 by default. TMDB ids: Spider-Man Brand New Day, The Odyssey,
