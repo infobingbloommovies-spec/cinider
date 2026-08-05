@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Expand, WifiOff, CloudDownload, Play, Settings, Subtitles } from "lucide-react";
+import { Expand, WifiOff, CloudDownload, Play, Settings, Subtitles, X, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { isDownloaded } from "@/lib/offlineDownloads";
