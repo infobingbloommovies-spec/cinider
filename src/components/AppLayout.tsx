@@ -4,6 +4,7 @@ import TopBar from "./TopBar";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
 import InlineAdRow from "./InlineAdRow";
+import { MigrationBanner, MigrationModal, MigrationThanks, MigrationFooterNotice } from "./MigrationNotice";
 
 
 interface AppLayoutProps {
@@ -38,6 +39,7 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
     <div className="min-h-screen bg-bingbloom-app">
       <TopBar />
       <div className="pt-12 md:pt-14" />
+      <MigrationBanner />
       <main className="pb-16 md:pb-0 max-w-[1600px] mx-auto">
         {children}
         {showEndAd && (
@@ -45,10 +47,12 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
             <InlineAdRow count={4} />
           </section>
         )}
+        <MigrationFooterNotice />
       </main>
       {showFooter && <Footer />}
       <BottomNav />
-      
+      <MigrationModal />
+      <MigrationThanks />
     </div>
   );
 };
