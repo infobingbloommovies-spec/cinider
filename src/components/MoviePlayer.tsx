@@ -83,6 +83,24 @@ const MoviePlayer = ({
   const resumeAtRef = useRef<number>(0);
   const online = useOnlineStatus();
   const [savedOffline, setSavedOffline] = useState(false);
+  // Pre-play notice: tells users the app moved to the new domain before the
+  // movie starts. Dismissed once per browser.
+  const [moveAck, setMoveAck] = useState(true);
+
+  useEffect(() => {
+    try {
+      setMoveAck(!!window.localStorage.getItem(MOVE_ACK_KEY));
+    } catch {
+      setMoveAck(true);
+    }
+  }, []);
+
+  const ackMove = () => {
+    try {
+      window.localStorage.setItem(MOVE_ACK_KEY, "1");
+    } catch {}
+    setMoveAck(true);
+  };
 
   // Stable resume-position key for this movie / episode.
   const resumeKey = useMemo(
