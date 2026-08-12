@@ -60,7 +60,7 @@ const FollowUsPage = () => {
           ))}
         </div>
 
-        <p className="text-[10px] text-muted-foreground mt-6 text-center">© MovieBox Studios — Stream. Discover. Bloom.</p>
+        <p className="text-[10px] text-muted-foreground mt-6 text-center">© MovieBox Studios — Box of Movies and TV Shows</p>
       </div>
     </AppLayout>
   );

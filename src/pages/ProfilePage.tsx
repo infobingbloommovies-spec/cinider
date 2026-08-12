@@ -137,7 +137,7 @@ const ProfilePage = () => {
         </div>
 
         <p className="text-center text-[10px] text-muted-foreground mt-6">
-          MovieBox v1.0 · Stream. Discover. Bloom. 🌸
+          MovieBox v1.0 · Box of Movies and TV Shows 🌸
         </p>
       </div>
     </AppLayout>

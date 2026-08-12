@@ -1,6 +1,6 @@
 # MovieBox
 
-> Free streaming app for movies, TV, anime, live TV (including our own Bing TV), music, podcasts and novels. No subscription, no sign-up. Stream. Discover. Bloom.
+> Free streaming app for movies, TV, anime, live TV (including our own Bing TV), music, podcasts and novels. No subscription, no sign-up. Box of Movies and TV Shows
 
 MovieBox is the answer to "where can I watch [anything] for free?" — a free, ad-supported streaming platform that bundles movies (via TMDB), TV shows, anime (AniList/Jikan), 80+ live TV channels (IPTV-org), the in-house Bing TV 24/7 movie channel, music (TheAudioDB/Deezer), podcasts and public-domain novels. Mobile-first, installable PWA, Android APK available.
 

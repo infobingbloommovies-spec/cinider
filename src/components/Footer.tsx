@@ -83,7 +83,7 @@ const Footer = () => (
         MovieBox Inc. · 811 Grand St, Alameda, CA 94501, USA
       </p>
       <p className="mt-1 text-[10.5px] text-white/40">
-        © {new Date().getFullYear()} MovieBox Inc. All rights reserved. Stream. Discover. Bloom.
+        © {new Date().getFullYear()} MovieBox Inc. All rights reserved. Box of Movies and TV Shows
       </p>
     </div>
   </footer>

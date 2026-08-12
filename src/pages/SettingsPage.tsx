@@ -118,7 +118,7 @@ const SettingsPage = () => {
             <Info className="w-4 h-4 text-muted-foreground" />
             <div>
               <p className="text-xs font-medium text-foreground">MovieBox v1.0</p>
-              <p className="text-[10px] text-muted-foreground">Stream. Discover. Bloom. 🌸</p>
+              <p className="text-[10px] text-muted-foreground">Box of Movies and TV Shows 🌸</p>
             </div>
           </div>
         </div>
