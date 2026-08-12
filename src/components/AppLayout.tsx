@@ -36,7 +36,7 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
   const showFooter = !hideFooter && FOOTER_ROUTES.includes(pathname);
 
   return (
-    <div className="min-h-screen bg-bingbloom-app">
+    <div className="min-h-screen bg-app">
       <SideNav />
       <TopBar />
       <div className="md:pl-[220px]">

@@ -55,17 +55,17 @@ const HomePage = () => {
   return (
     <AppLayout>
       <SEO
-        title="BingBloom – Stream Movies, TV, Live & Music Free"
-        description="Stream trending movies, TV shows, anime, music and live TV channels free on BingBloom. No subscription, no sign-up."
+        title="MovieBox – Stream Movies, TV, Live & Music Free"
+        description="Stream trending movies, TV shows, anime, music and live TV channels free on MovieBox. No subscription, no sign-up."
         jsonLd={{
           "@graph": [
-            { "@type": "WebSite", name: "BingBloom", url: "https://bingbloom.lovable.app",
-              potentialAction: { "@type": "SearchAction", target: "https://bingbloom.lovable.app/search?q={search_term_string}", "query-input": "required name=search_term_string" } },
-            { "@type": "Organization", name: "BingBloom", url: "https://bingbloom.lovable.app", logo: "https://bingbloom.lovable.app/icon-512.png" },
-            { "@type": "SoftwareApplication", name: "BingBloom", operatingSystem: "Android", applicationCategory: "MultimediaApplication",
+            { "@type": "WebSite", name: "MovieBox", url: "https://movie-box.lovable.app",
+              potentialAction: { "@type": "SearchAction", target: "https://movie-box.lovable.app/search?q={search_term_string}", "query-input": "required name=search_term_string" } },
+            { "@type": "Organization", name: "MovieBox", url: "https://movie-box.lovable.app", logo: "https://movie-box.lovable.app/icon-512.png" },
+            { "@type": "SoftwareApplication", name: "MovieBox", operatingSystem: "Android", applicationCategory: "MultimediaApplication",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               aggregateRating: { "@type": "AggregateRating", ratingValue: "4.7", ratingCount: "152000" },
-              downloadUrl: "https://bingbloom.lovable.app/install" },
+              downloadUrl: "https://movie-box.lovable.app/install" },
           ],
         }}
       />
