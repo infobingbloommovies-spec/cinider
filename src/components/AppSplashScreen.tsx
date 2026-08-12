@@ -54,7 +54,7 @@ const AppSplashScreen = () => {
         <img
           src="/logo-compact.png"
           alt="BingBloom"
-          className="h-16 w-16 rounded-2xl object-contain shadow-[0_0_28px_rgba(229,9,20,0.45)] animate-[bounce_1.2s_ease-in-out_infinite]"
+          className="h-16 w-16 rounded-2xl object-contain shadow-[0_0_28px_rgba(17,135,255,0.45)] animate-[bounce_1.2s_ease-in-out_infinite]"
         />
         {showWelcome ? (
           <div className="animate-fade-in">

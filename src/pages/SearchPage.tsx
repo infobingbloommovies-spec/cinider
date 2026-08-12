@@ -123,7 +123,7 @@ const ResultRow = ({ item, onClick }: { item: ResultItem; onClick: () => void })
         ) : (
           <div className="w-full h-full grid place-items-center text-white/25 text-[9px]">No art</div>
         )}
-        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#E50914]">
+        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#1187FF]">
           <Play className="w-2.5 h-2.5 text-white fill-white" />
         </span>
       </div>
@@ -161,7 +161,7 @@ const ExploreCard = ({ item, onClick }: { item: ResultItem; onClick: () => void 
         ) : (
           <div className="w-full h-full grid place-items-center text-white/25 text-[9px]">No art</div>
         )}
-        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#E50914]">
+        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#1187FF]">
           <Play className="w-2.5 h-2.5 text-white fill-white" />
         </span>
         {!!item.vote_average && (
@@ -379,7 +379,7 @@ const SearchPage = () => {
         {showExplore ? (
           <>
             <div className="flex items-center gap-1.5 mb-3">
-              <Flame className="w-4 h-4 fill-[#E50914]" style={{ color: "#E50914" }} />
+              <Flame className="w-4 h-4 fill-[#1187FF]" style={{ color: "#1187FF" }} />
               <h2 className="text-white text-sm font-bold">{headerTitle}</h2>
             </div>
             {isFetching && results.length === 0 ? (
@@ -411,7 +411,7 @@ const SearchPage = () => {
                   key={f.value}
                   onClick={() => setFilter(f.value)}
                   className={`px-3 py-1 rounded-full text-[10.5px] font-medium whitespace-nowrap transition-all ${filter === f.value ? "text-white" : "text-white/60 border border-white/10"}`}
-                  style={filter === f.value ? { background: "#E50914" } : { background: "#141414" }}
+                  style={filter === f.value ? { background: "#1187FF" } : { background: "#141414" }}
                 >
                   {f.label}
                 </button>

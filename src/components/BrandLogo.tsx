@@ -23,7 +23,7 @@ const BrandLogo = ({ size = 56, withWordmark = true, wordmarkSize = "md", classN
       {withWordmark && (
         <p className={`${wm} font-extrabold tracking-tight mt-1.5 leading-none`}>
           <span className="text-white">Bing</span>
-          <span style={{ color: "#E50914" }}>Bloom</span>
+          <span style={{ color: "#1187FF" }}>Bloom</span>
         </p>
       )}
     </div>

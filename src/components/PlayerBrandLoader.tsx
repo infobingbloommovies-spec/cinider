@@ -18,7 +18,7 @@ const PlayerBrandLoader = ({ variant = "loading", label }: Props) => {
       <img
         src="/logo-compact.png"
         alt="BingBloom"
-        className={`h-14 w-14 rounded-xl drop-shadow-[0_0_24px_rgba(229,9,20,0.55)] ${bouncing ? "animate-bounce" : ""}`}
+        className={`h-14 w-14 rounded-xl drop-shadow-[0_0_24px_rgba(17,135,255,0.55)] ${bouncing ? "animate-bounce" : ""}`}
       />
       <p className="text-white text-xs font-semibold tracking-wide">
         {label ?? (bouncing ? "Loading stream…" : "Coming soon")}

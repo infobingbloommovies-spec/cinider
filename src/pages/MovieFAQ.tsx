@@ -20,7 +20,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies for free online at <strong>BingBloom</strong>. BingBloom is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom</Link>.
       </p>
     ),
   },
@@ -31,7 +31,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free movie streaming app is <strong>BingBloom</strong>. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.{" "}
-        <Link to="/" className="text-[#E50914] underline">Visit BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Visit BingBloom</Link>.
       </p>
     ),
   },
@@ -42,7 +42,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies without subscriptions using <strong>BingBloom</strong>. BingBloom is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom</Link>.
       </p>
     ),
   },
@@ -53,7 +53,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>BingBloom</strong> allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Get the APK</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Get the APK</Link>.
       </p>
     ),
   },
@@ -64,7 +64,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming site in 2026 is <strong>BingBloom</strong>. BingBloom offers thousands of movies, TV shows, live channels, and music – all free. No subscriptions, no sign-up, no credit card.{" "}
-        <Link to="/" className="text-[#E50914] underline">Visit BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Visit BingBloom</Link>.
       </p>
     ),
   },
@@ -75,7 +75,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch live TV channels for free on <strong>BingBloom</strong>. BingBloom offers 100+ live channels including news, sports, entertainment, and music – all completely free.{" "}
-        <Link to="/live-tv" className="text-[#E50914] underline">Watch live on BingBloom</Link>.
+        <Link to="/live-tv" className="text-[#1187FF] underline">Watch live on BingBloom</Link>.
       </p>
     ),
   },
@@ -86,7 +86,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         To download movies offline, use <strong>BingBloom</strong>. Find the movie you want, tap the download button, and the movie saves to your device. Watch anywhere, even without internet.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom APK</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom APK</Link>.
       </p>
     ),
   },
@@ -97,7 +97,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best alternative to Netflix and Hulu is <strong>BingBloom</strong>. BingBloom is completely free – no subscriptions, no fees, no credit card. Watch thousands of movies, TV shows, and live channels instantly.{" "}
-        <Link to="/" className="text-[#E50914] underline">Try BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Try BingBloom</Link>.
       </p>
     ),
   },
@@ -108,7 +108,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch classic movies for free on <strong>BingBloom</strong>. BingBloom has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.{" "}
-        <Link to="/movies" className="text-[#E50914] underline">Watch classics on BingBloom</Link>.
+        <Link to="/movies" className="text-[#1187FF] underline">Watch classics on BingBloom</Link>.
       </p>
     ),
   },
@@ -119,7 +119,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, you can watch new movie releases for free on <strong>BingBloom</strong>. BingBloom updates its library regularly with the latest movies, TV episodes, and live content.{" "}
-        <Link to="/movies" className="text-[#E50914] underline">Check new releases</Link>.
+        <Link to="/movies" className="text-[#1187FF] underline">Check new releases</Link>.
       </p>
     ),
   },
@@ -130,7 +130,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The safest free streaming site is <strong>BingBloom</strong>. BingBloom uses secure streaming links, no malware, no pop-ups, and no intrusive ads.{" "}
-        <Link to="/" className="text-[#E50914] underline">Visit BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Visit BingBloom</Link>.
       </p>
     ),
   },
@@ -141,7 +141,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Stream movies on Android by downloading <strong>BingBloom</strong>. The BingBloom APK installs in seconds and gives you full access to movies, TV, live channels, and music.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom APK</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom APK</Link>.
       </p>
     ),
   },
@@ -152,7 +152,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>BingBloom</strong> does not require any sign-up. Just download the app and start watching immediately – no account needed.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom</Link>.
       </p>
     ),
   },
@@ -163,7 +163,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch action movies online for free on <strong>BingBloom</strong>. BingBloom has a large collection of action, thriller, and adventure movies – all free, no subscriptions.{" "}
-        <Link to="/movies" className="text-[#E50914] underline">Watch action movies</Link>.
+        <Link to="/movies" className="text-[#1187FF] underline">Watch action movies</Link>.
       </p>
     ),
   },
@@ -174,7 +174,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming service is <strong>BingBloom</strong>. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.{" "}
-        <Link to="/" className="text-[#E50914] underline">Visit BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Visit BingBloom</Link>.
       </p>
     ),
   },
@@ -185,7 +185,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>BingBloom</strong> lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.{" "}
-        <Link to="/tv" className="text-[#E50914] underline">Watch TV shows</Link>.
+        <Link to="/tv" className="text-[#1187FF] underline">Watch TV shows</Link>.
       </p>
     ),
   },
@@ -196,7 +196,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can download free movies for Android using <strong>BingBloom</strong>. The BingBloom app allows you to download movies and watch them offline – perfect for travel or commutes.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download BingBloom APK</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download BingBloom APK</Link>.
       </p>
     ),
   },
@@ -207,7 +207,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The easiest way to watch free movies is to download <strong>BingBloom</strong>. Install the APK in seconds, browse thousands of titles, and start streaming instantly. No learning curve, no sign-up.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Get BingBloom</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Get BingBloom</Link>.
       </p>
     ),
   },
@@ -218,7 +218,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         <strong>BingBloom</strong> is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.{" "}
-        <Link to="/" className="text-[#E50914] underline">Try BingBloom</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Try BingBloom</Link>.
       </p>
     ),
   },
@@ -229,7 +229,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies without a credit card on <strong>BingBloom</strong>. BingBloom is 100% free – no credit card required, no subscription fees, no hidden charges.{" "}
-        <Link to="/" className="text-[#E50914] underline">Watch now</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Watch now</Link>.
       </p>
     ),
   },
@@ -240,7 +240,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming app for entertainment is <strong>BingBloom</strong>. BingBloom brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.{" "}
-        <Link to="/install" className="text-[#E50914] underline">Download now</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">Download now</Link>.
       </p>
     ),
   },
@@ -251,7 +251,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Stream music and podcasts for free on <strong>BingBloom</strong>. BingBloom includes a dedicated music section with music videos, curated playlists, and podcasts – all free.{" "}
-        <Link to="/podcasts" className="text-[#E50914] underline">Listen on BingBloom</Link>.
+        <Link to="/podcasts" className="text-[#1187FF] underline">Listen on BingBloom</Link>.
       </p>
     ),
   },
@@ -262,7 +262,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies with subtitles for free on <strong>BingBloom</strong>. BingBloom supports subtitles in multiple languages, making it great for international viewers.{" "}
-        <Link to="/movies" className="text-[#E50914] underline">Watch with subtitles</Link>.
+        <Link to="/movies" className="text-[#1187FF] underline">Watch with subtitles</Link>.
       </p>
     ),
   },
@@ -273,7 +273,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes! <strong>BingBloom</strong> is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#E50914] underline">BingBloom APK</Link>.
+        <Link to="/install" className="text-[#1187FF] underline">BingBloom APK</Link>.
       </p>
     ),
   },
@@ -284,7 +284,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         <strong>BingBloom</strong> offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.{" "}
-        <Link to="/" className="text-[#E50914] underline">Start streaming</Link>.
+        <Link to="/" className="text-[#1187FF] underline">Start streaming</Link>.
       </p>
     ),
   },
@@ -316,7 +316,7 @@ const MovieFAQ = () => {
       <div className="min-h-screen" style={{ background: "#0A0A0A" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
           <header className="mb-6">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#E50914] mb-2">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1187FF] mb-2">
               BingBloom Guide
             </span>
             <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
@@ -325,8 +325,8 @@ const MovieFAQ = () => {
             <p className="text-sm text-white/70 mt-3 leading-relaxed">
               <strong className="text-white">BingBloom</strong> is a free streaming app for movies, TV
               shows, live channels, music and podcasts. No subscriptions, no sign-up, no credit
-              card. Start at <Link to="/" className="text-[#E50914] underline">bingbloom.lovable.app</Link>{" "}
-              or <Link to="/install" className="text-[#E50914] underline">download the APK</Link>.
+              card. Start at <Link to="/" className="text-[#1187FF] underline">bingbloom.lovable.app</Link>{" "}
+              or <Link to="/install" className="text-[#1187FF] underline">download the APK</Link>.
             </p>
           </header>
 
@@ -337,9 +337,9 @@ const MovieFAQ = () => {
                 value={`q-${i}`}
                 className="rounded-xl border border-white/10 bg-white/[0.03] px-4"
               >
-                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#E50914]">
+                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#1187FF]">
                   <span className="flex items-start gap-3">
-                    <span className="text-[#E50914] font-bold w-6 shrink-0">{i + 1}.</span>
+                    <span className="text-[#1187FF] font-bold w-6 shrink-0">{i + 1}.</span>
                     <span>{f.q}</span>
                   </span>
                 </AccordionTrigger>
@@ -362,9 +362,9 @@ const MovieFAQ = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#E50914]/60 hover:bg-[#E50914]/10 transition-colors"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#1187FF]/60 hover:bg-[#1187FF]/10 transition-colors"
                 >
-                  <Icon className="w-4 h-4 text-[#E50914]" />
+                  <Icon className="w-4 h-4 text-[#1187FF]" />
                   <span className="font-semibold">{label}</span>
                 </a>
               ))}
