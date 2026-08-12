@@ -1,6 +1,6 @@
 {
-  "name": "BingBloom - Stream. Discover. Bloom.",
-  "short_name": "BingBloom",
+  "name": "MovieBox - Stream. Discover. Bloom.",
+  "short_name": "MovieBox",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

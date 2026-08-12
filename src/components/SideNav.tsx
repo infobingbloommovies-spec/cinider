@@ -53,11 +53,11 @@ const SideNav = () => (
     <Link to="/home" className="flex items-center gap-2 px-4 h-14 border-b border-border/60">
       <img
         src="/logo-compact.png"
-        alt="BingBloom"
+        alt="MovieBox"
         className="h-8 w-8"
         style={{ filter: "drop-shadow(0 0 8px rgba(17,135,255,0.55))" }}
       />
-      <span className="text-base font-extrabold text-gradient-bb tracking-tight">BingBloom</span>
+      <span className="text-base font-extrabold text-gradient-bb tracking-tight">MovieBox</span>
     </Link>
     <nav className="flex-1 overflow-y-auto scrollbar-hide px-2 py-3">
       <Group title="Browse" items={browse} />

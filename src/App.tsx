@@ -95,7 +95,7 @@ const App = () => {
       try {
         await LocalNotifications.createChannel({
           id: "bingbloom-updates",
-          name: "BingBloom updates",
+          name: "MovieBox updates",
           importance: 5,
           visibility: 1,
         });
@@ -106,8 +106,8 @@ const App = () => {
             notifications: [
               {
                 id: Date.now(),
-                title: "BingBloom update ready",
-                body: "Your app now uses the BingBloom brand everywhere and is ready to open.",
+                title: "MovieBox update ready",
+                body: "Your app now uses the MovieBox brand everywhere and is ready to open.",
                 schedule: { at: new Date(Date.now() + 1000) },
                 extra: { source: "native-update" },
               },

@@ -410,7 +410,7 @@ const MoviePlayer = ({
       <div className="flex items-center gap-2 px-3 py-1.5 bg-background border-t border-border/60 flex-wrap">
         <div className="flex items-center gap-1.5">
           {([
-            { id: "app" as PlayerSource, label: "BingBloom" },
+            { id: "app" as PlayerSource, label: "MovieBox" },
             { id: "fast" as PlayerSource, label: "FastStreams" },
           ]).map((s) => (
             <button

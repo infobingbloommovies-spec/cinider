@@ -43,8 +43,8 @@ const BingTvChannel = () => {
   return (
     <AppLayout>
       <SEO
-        title="Bing TV – 24/7 Free Movie Channel – BingBloom"
-        description="Bing TV is BingBloom's always-on movie channel — free, live, no sign-up. Tune in for popular films playing right now."
+        title="Bing TV – 24/7 Free Movie Channel – MovieBox"
+        description="Bing TV is MovieBox's always-on movie channel — free, live, no sign-up. Tune in for popular films playing right now."
         canonicalPath="/live/bing-tv"
       />
       <div className="min-h-[calc(100vh-3.5rem)]" style={{ background: "#0A0A0A" }}>

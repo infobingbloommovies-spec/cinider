@@ -253,8 +253,8 @@ const LiveTVPage = () => {
   return (
     <AppLayout>
       <SEO
-        title={activeChannel ? `${activeChannel.name} – Live TV – BingBloom` : "Live TV – BingBloom"}
-        description="Watch global live TV channels — news, sports, entertainment and more — free on BingBloom."
+        title={activeChannel ? `${activeChannel.name} – Live TV – MovieBox` : "Live TV – MovieBox"}
+        description="Watch global live TV channels — news, sports, entertainment and more — free on MovieBox."
       />
       <div className="min-h-[calc(100vh-3.5rem)]" style={{ background: "#0A0A0A" }}>
         <div className="max-w-[1400px] mx-auto w-full px-3 md:px-4 pt-3 pb-8">
