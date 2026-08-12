@@ -57,7 +57,7 @@ const TopBar = () => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${bgClass}`}>
+      <header className={`fixed top-0 left-0 md:left-[220px] right-0 z-40 transition-colors duration-300 ${bgClass}`}>
         <div className="flex items-center gap-2 md:gap-3 px-2 md:px-6 h-12 md:h-14 max-w-[1600px] mx-auto">
           {/* Hamburger on the LEFT (mobile) */}
           <button
@@ -69,40 +69,20 @@ const TopBar = () => {
           </button>
 
           {/* Logo */}
-          <Link to="/home" className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
+          <Link to="/home" className="flex md:hidden items-center gap-1.5 flex-shrink-0">
             <img
               src={"/logo-compact.png"}
               alt="BingBloom"
-              className="h-7 w-7 md:h-8 md:w-8"
+              className="h-7 w-7"
               style={{ filter: "drop-shadow(0 0 8px rgba(229,9,20,0.55))" }}
             />
             <span className="hidden sm:inline text-base font-extrabold text-gradient-bb tracking-tight">BingBloom</span>
           </Link>
 
-          {/* Desktop horizontal nav — centered */}
-          <nav className="hidden md:flex items-center gap-0.5 mx-auto overflow-x-auto scrollbar-hide">
-            {primaryNav.map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-semibold whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "text-foreground bg-secondary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-                  }`
-                }
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-
           {/* Desktop search input */}
           <form
             onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
-            className="hidden md:flex md:w-56"
+            className="hidden md:flex md:flex-1 md:max-w-[500px]"
           >
             <div className="flex w-full items-center rounded-full bg-secondary/70 px-3 py-1.5 ring-1 ring-transparent focus-within:ring-primary">
               <Search className="mr-2 h-3.5 w-3.5 text-foreground/60" />
