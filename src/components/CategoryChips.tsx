@@ -19,17 +19,17 @@ const CategoryChips = () => {
   const { pathname } = useLocation();
   return (
     <div className="sticky top-12 md:top-14 z-30 bg-background/90 backdrop-blur-md border-b border-border/40">
-      <div className="flex gap-1.5 overflow-x-auto px-3 py-2 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto px-3 py-2.5 scrollbar-hide md:flex-wrap md:justify-start">
         {chips.map((c) => {
           const active = pathname === c.to;
           return (
             <Link
               key={c.to}
               to={c.to}
-              className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap transition ${
+              className={`shrink-0 rounded-xl border px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 ${
                 active
-                  ? "bg-primary text-primary-foreground shadow-[0_0_14px_rgba(229,9,20,0.45)]"
-                  : "bg-secondary/70 text-foreground/75 hover:bg-secondary"
+                  ? "border-primary bg-gradient-to-br from-primary to-destructive text-primary-foreground shadow-[0_8px_25px_rgba(229,9,20,0.4)]"
+                  : "border-primary/30 bg-primary/10 text-foreground/80 hover:border-primary hover:bg-primary/20 hover:text-primary"
               }`}
             >
               {c.label}
