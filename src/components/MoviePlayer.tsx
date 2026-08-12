@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Expand, WifiOff, CloudDownload, Play, Settings, Subtitles, X, ExternalLink } from "lucide-react";
+import { Expand, WifiOff, CloudDownload, Play, Settings, Subtitles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { isDownloaded } from "@/lib/offlineDownloads";
@@ -18,8 +18,6 @@ import PlayerGestureLayer from "@/components/PlayerGestureLayer";
 
 const QUALITY_PREF_KEY = "bb:mb:quality-pref";
 const SUBTITLE_PREF_KEY = "bb:mb:subtitle-pref";
-const MOVE_ACK_KEY = "bb:moved-player-ack";
-const NEW_SITE_URL = "https://www.bingbloom.site/";
 
 // Titles that stream better from FastStreams (Smashystream) — these open on
 // source 2 by default. TMDB ids: Spider-Man Brand New Day, The Odyssey,
@@ -83,24 +81,6 @@ const MoviePlayer = ({
   const resumeAtRef = useRef<number>(0);
   const online = useOnlineStatus();
   const [savedOffline, setSavedOffline] = useState(false);
-  // Pre-play notice: tells users the app moved to the new domain before the
-  // movie starts. Dismissed once per browser.
-  const [moveAck, setMoveAck] = useState(true);
-
-  useEffect(() => {
-    try {
-      setMoveAck(!!window.localStorage.getItem(MOVE_ACK_KEY));
-    } catch {
-      setMoveAck(true);
-    }
-  }, []);
-
-  const ackMove = () => {
-    try {
-      window.localStorage.setItem(MOVE_ACK_KEY, "1");
-    } catch {}
-    setMoveAck(true);
-  };
 
   // Stable resume-position key for this movie / episode.
   const resumeKey = useMemo(
@@ -424,9 +404,6 @@ const MoviePlayer = ({
         {source === "app" && ended && nextItem && onNext && (
           <UpNextCard item={nextItem} onNext={onNext} autoplay={getSetting("autoplay")} />
         )}
-
-        {/* Domain-move notice shown before the movie plays */}
-        {!moveAck && <PlayerMoveNotice onDismiss={ackMove} />}
       </div>
 
       {/* Toolbar: Download + Fullscreen */}
@@ -616,35 +593,6 @@ const QualitySelector = ({
     </div>
   );
 };
-
-const PlayerMoveNotice = ({ onDismiss }: { onDismiss: () => void }) => (
-  <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/85 px-4">
-    <div className="relative w-full max-w-[320px] rounded-xl border border-[#E50914]/35 bg-[#0A0A0A] p-3.5 text-center">
-      <button
-        onClick={onDismiss}
-        aria-label="Dismiss notice"
-        className="absolute right-1.5 top-1.5 p-1 text-white/50 hover:text-white"
-      >
-        <X className="h-3.5 w-3.5" />
-      </button>
-      <p className="text-[11px] font-bold uppercase tracking-wide text-[#E50914]">Important</p>
-      <p className="mt-1.5 text-xs font-semibold text-white">BingBloom has moved to a new domain</p>
-      <p className="mt-1 text-[11px] leading-relaxed text-white/70">
-        Watch this movie on our new site, bingbloom.site. Tap proceed to continue there — sorry for any inconvenience
-        caused.
-      </p>
-      <a
-        href={NEW_SITE_URL}
-        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#E50914] px-3 py-2 text-[11px] font-semibold text-white hover:bg-[#E50914]/85"
-      >
-        Proceed <ExternalLink className="h-3.5 w-3.5" />
-      </a>
-      <button onClick={onDismiss} className="mt-2 text-[10px] text-white/50 underline">
-        Continue watching here
-      </button>
-    </div>
-  </div>
-);
 
 const UpNextCard = ({
   item,

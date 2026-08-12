@@ -1,10 +1,9 @@
-import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Lock, Info, Trash2, ExternalLink, Download, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Lock, Info, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 import { useSettings, AppSettings } from "@/hooks/useSettings";
-import { NEW_SITE, UPDATE_URL } from "@/components/MigrationNotice";
 
 interface SettingToggleProps {
   icon: React.ElementType;
@@ -88,25 +87,6 @@ const SettingsPage = () => {
         </div>
 
         <div className="space-y-1.5">
-          <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-1 mb-2">Update Available</p>
-          <div className="p-3 rounded-xl bg-card border border-[#E50914]/30">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-[#E50914]" />
-              <div>
-                <p className="text-xs font-medium text-foreground">BingBloom has moved to a new domain</p>
-                <p className="text-[10px] text-muted-foreground">bingbloom.site — sorry for any inconvenience caused.</p>
-              </div>
-            </div>
-            <div className="mt-3 flex gap-2">
-              <a href={NEW_SITE} className="flex items-center gap-1.5 rounded-lg bg-[#E50914] px-3 py-1.5 text-[10px] font-semibold text-white">
-                <ExternalLink className="w-3 h-3" /> Visit bingbloom.site
-              </a>
-              <a href={UPDATE_URL} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[10px] font-semibold text-foreground">
-                <Download className="w-3 h-3" /> Update app
-              </a>
-            </div>
-          </div>
-
           <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-1 mb-2">Playback</p>
           <SettingToggle icon={Play} label="Autoplay Next" description="Automatically play the next video" value={settings.autoplay} onChange={set("autoplay", "Autoplay")} />
           <SettingToggle icon={Subtitles} label="Subtitles" description="Show subtitles when available" value={settings.subtitles} onChange={set("subtitles", "Subtitles")} />
