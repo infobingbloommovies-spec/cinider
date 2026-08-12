@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import TopBar from "./TopBar";
+import SideNav from "./SideNav";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
 import InlineAdRow from "./InlineAdRow";
@@ -36,17 +37,20 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
 
   return (
     <div className="min-h-screen bg-bingbloom-app">
+      <SideNav />
       <TopBar />
-      <div className="pt-12 md:pt-14" />
-      <main className="pb-16 md:pb-0 max-w-[1600px] mx-auto">
-        {children}
-        {showEndAd && (
-          <section aria-label="Advertisement" className="m-0 p-0 leading-none">
-            <InlineAdRow count={4} />
-          </section>
-        )}
-      </main>
-      {showFooter && <Footer />}
+      <div className="md:pl-[220px]">
+        <div className="pt-12 md:pt-14" />
+        <main className="pb-16 md:pb-0 max-w-[1600px] mx-auto">
+          {children}
+          {showEndAd && (
+            <section aria-label="Advertisement" className="m-0 p-0 leading-none">
+              <InlineAdRow count={4} />
+            </section>
+          )}
+        </main>
+        {showFooter && <Footer />}
+      </div>
       <BottomNav />
       
     </div>
