@@ -28,24 +28,24 @@ const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
       className={`group flex-shrink-0 snap-start ${sizingClass}`}
       style={inlineStyle}
     >
-      <div className="aspect-[2/3] rounded-md overflow-hidden relative bg-surface-2 shadow-md transition-transform duration-200 group-hover:-translate-y-1">
+      <div className="aspect-[2/3] rounded-xl overflow-hidden relative bg-surface-2 border border-border shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:border-primary group-hover:shadow-[0_15px_40px_rgba(229,9,20,0.4)]">
         <img
           src={poster}
           alt={item.title}
           loading="lazy"
-          className="w-full h-full object-cover transition group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-          <span className="rounded-full bg-primary p-2.5 text-primary-foreground shadow-xl">
-            <Play className="w-3.5 h-3.5 fill-current" />
+        <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <span className="rounded-full bg-primary p-3 text-primary-foreground shadow-xl">
+            <Play className="w-4 h-4 fill-current" />
           </span>
         </div>
         {item.vote_average > 0 && (
-          <div className="absolute top-1 left-1 flex items-center gap-0.5 rounded-sm bg-black/65 px-1 py-0.5 text-[9px] font-semibold text-primary">
+          <div className="absolute top-1.5 left-1.5 flex items-center gap-0.5 rounded-md border border-border/60 bg-black/80 px-1.5 py-0.5 text-[9px] font-semibold text-primary backdrop-blur-sm">
             <Star className="w-2.5 h-2.5 fill-current" /> {item.vote_average.toFixed(1)}
           </div>
         )}
-        <div className="absolute top-1 right-1 rounded-sm bg-primary/90 px-1 py-[1px] text-[8px] font-bold uppercase tracking-wide text-primary-foreground">
+        <div className="absolute top-1.5 right-1.5 rounded-md border border-primary-foreground/20 bg-primary/90 px-1.5 py-[2px] text-[8px] font-bold uppercase tracking-wide text-primary-foreground backdrop-blur-sm">
           {mediaType === "tv" ? "TV" : "Movie"}
         </div>
         {rank !== undefined && (
