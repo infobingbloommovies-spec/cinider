@@ -53,7 +53,7 @@ const InstallAppPage = () => {
           <img src={"/logo-compact.png"} alt="MovieBox" className="w-14 h-14 rounded-2xl flex-shrink-0 shadow-lg" style={{ filter: "drop-shadow(0 0 14px rgba(17,135,255,0.45))" }} />
           <div className="flex-1 min-w-0">
             <h1 className="text-base font-bold text-foreground leading-tight">MovieBox</h1>
-            <p className="text-[11px] text-primary font-medium">Bing Bloom Studios</p>
+            <p className="text-[11px] text-primary font-medium">MovieBox HD Studios</p>
             <p className="text-[10px] text-muted-foreground mt-0.5">Contains ads · Free</p>
           </div>
         </div>

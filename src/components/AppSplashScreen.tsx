@@ -62,7 +62,7 @@ const AppSplashScreen = () => {
               Welcome to <span className="text-primary">MovieBox</span>
             </h1>
             <p className="mt-2 text-sm font-semibold tracking-[0.3em] text-white/80 uppercase">
-              Discover • Stream • Bloom
+              Box of Movies and TV Shows
             </p>
           </div>
         ) : (

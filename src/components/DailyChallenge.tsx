@@ -68,14 +68,14 @@ const DailyChallenge = () => {
       id: "follow",
       icon: Users,
       title: "Follow us on socials",
-      prize: "200 Bloom points",
+      prize: "200 Box points",
       action: { label: "Follow", href: "/follow-us" },
     },
     {
       id: "rate",
       icon: Star,
       title: "Rate any title",
-      prize: "50 Bloom points",
+      prize: "50 Box points",
       action: { label: "Rate", href: "/movies" },
     },
     {
