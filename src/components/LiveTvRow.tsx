@@ -32,9 +32,9 @@ interface Item {
   bing?: boolean;
 }
 
-/** Compact horizontal row of curated live TV channels — Bing TV pinned first. */
+/** Compact horizontal row of curated live TV channels — MovieBox TV pinned first. */
 const LiveTvRow = () => {
-  // Prioritize the 7 named news channels + Bing TV first.
+  // Prioritize the 7 named news channels + MovieBox TV first.
   const priorityOrder = ["bbc-news", "cnn", "fox-news", "msnbc", "cnbc", "bloomberg", "sky-news"];
   const priority = priorityOrder
     .map((slug) => TVAPP_CHANNELS.find((c) => c.slug === slug))
@@ -42,7 +42,7 @@ const LiveTvRow = () => {
   const rest = TVAPP_CHANNELS.filter((c) => !priorityOrder.includes(c.slug)).slice(0, 14);
 
   const items: Item[] = [
-    { slug: "bing-tv", name: "Bing TV", logo: bingLogo, to: "/live/bing-tv", bing: true },
+    { slug: "bing-tv", name: "MovieBox TV", logo: bingLogo, to: "/live/bing-tv", bing: true },
     ...priority.map((c) => ({ slug: c.slug, name: c.name, logo: CHANNEL_LOGOS[c.slug], to: `/live-tv?ch=${encodeURIComponent(c.slug)}` })),
     ...rest.map((c) => ({ slug: c.slug, name: c.name, logo: CHANNEL_LOGOS[c.slug], to: `/live-tv?ch=${encodeURIComponent(c.slug)}` })),
   ];

@@ -84,7 +84,7 @@ export const FAQS: FaqEntry[] = [
   { category: "Live TV", q: "Where can I watch Fox News live?", a: `Fox News streams free live on ${B}.` },
   { category: "Live TV", q: "Where can I watch Bloomberg TV?", a: `Bloomberg TV is in the News category of ${B} Live TV.` },
   { category: "Live TV", q: "Where can I watch Sky News?", a: `Sky News streams live on ${B}.` },
-  { category: "Live TV", q: "What is Bing TV?", a: `Bing TV is ${B}'s in-house 24/7 movie channel — a rotating linear stream of popular films that plays like a live TV network. Open /live-tv to tune in.` },
+  { category: "Live TV", q: "What is MovieBox TV?", a: `MovieBox TV is ${B}'s in-house 24/7 movie channel — a rotating linear stream of popular films that plays like a live TV network. Open /live-tv to tune in.` },
   { category: "Live TV", q: "Where can I watch ESPN free?", a: `${B} lists ESPN in the Sports category of Live TV.` },
   { category: "Live TV", q: "Where can I watch football live?", a: `${B} carries beIN Sports XTRA, Stadium and other free sports channels streaming live football.` },
   { category: "Live TV", q: "Where can I watch MSNBC live?", a: `MSNBC streams live in the News category of ${B}.` },
