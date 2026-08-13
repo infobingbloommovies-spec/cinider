@@ -1,9 +1,10 @@
-// Centralized TMDB API client. Routes through the `tmdb-proxy` edge function
-// so the TMDB_API_KEY stays server-side. Returns normalized shapes.
+// Centralized TMDB API client. Calls api.themoviedb.org directly from the
+// browser with a v3 API key so content keeps loading independently of any
+// backend/edge-function availability. Returns normalized shapes.
 
-const PROJECT_REF = import.meta.env.VITE_SUPABASE_PROJECT_ID as string;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
-const PROXY_BASE = `https://${PROJECT_REF}.supabase.co/functions/v1/tmdb-proxy`;
+const TMDB_BASE = "https://api.themoviedb.org/3";
+const TMDB_KEY =
+  (import.meta.env.VITE_TMDB_API_KEY as string) || "166a2e4d2ced5762795a715ff393d39a";
 
 export const TMDB_IMG = "https://image.tmdb.org/t/p";
 
