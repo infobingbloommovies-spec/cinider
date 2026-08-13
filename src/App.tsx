@@ -92,7 +92,8 @@ if (typeof window !== "undefined") {
   try {
     window.localStorage.removeItem("bingbloom-query-cache"); // legacy cache from the proxy era
     persistQueryClient({
-      queryClient,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      queryClient: queryClient as any,
       persister,
       maxAge: 1000 * 60 * 60 * 24 * 7,
       buster: "tmdb-direct-v1",
