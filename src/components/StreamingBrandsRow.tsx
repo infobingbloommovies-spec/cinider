@@ -1,19 +1,14 @@
 import { Link } from "react-router-dom";
-import netflix from "@/assets/brands/netflix.png.asset.json";
-import prime from "@/assets/brands/prime.png.asset.json";
-import tubi from "@/assets/brands/tubi.png.asset.json";
-import disney from "@/assets/brands/disney.png.asset.json";
-import dreamworks from "@/assets/brands/dreamworks.png.asset.json";
-import imax from "@/assets/brands/imax.png.asset.json";
 
-// TMDB watch-provider IDs used for the /search?provider= filter (Task 10).
+// TMDB watch-provider IDs used for the /search?provider= filter.
+// Rendered as styled wordmarks so the rail never shows broken images.
 const BRANDS = [
-  { slug: "netflix",    label: "Netflix",     img: netflix.url,    bg: "#0b0b0b", providerId: 8 },
-  { slug: "prime",      label: "Prime Video", img: prime.url,      bg: "#000814", providerId: 9 },
-  { slug: "tubi",       label: "Tubi",        img: tubi.url,       bg: "#5b21b6", providerId: 73 },
-  { slug: "disney",     label: "Disney+",     img: disney.url,     bg: "#02264a", providerId: 337 },
-  { slug: "dreamworks", label: "DreamWorks",  img: dreamworks.url, bg: "#0b1e3b", providerId: 521 },
-  { slug: "imax",       label: "IMAX",        img: imax.url,       bg: "#000000", providerId: 0 },
+  { slug: "netflix",    label: "Netflix",     bg: "#0b0b0b", fg: "#E50914", providerId: 8 },
+  { slug: "prime",      label: "prime video", bg: "#000814", fg: "#00A8E1", providerId: 9 },
+  { slug: "tubi",       label: "tubi",        bg: "#5b21b6", fg: "#FCE305", providerId: 73 },
+  { slug: "disney",     label: "Disney+",     bg: "#02264a", fg: "#ffffff", providerId: 337 },
+  { slug: "dreamworks", label: "DreamWorks",  bg: "#0b1e3b", fg: "#7FC7FF", providerId: 521 },
+  { slug: "imax",       label: "IMAX",        bg: "#000000", fg: "#ffffff", providerId: 0 },
 ];
 
 /**
@@ -35,12 +30,12 @@ const StreamingBrandsRow = () => (
           style={{ background: b.bg }}
           aria-label={b.label}
         >
-          <img
-            src={b.img}
-            alt={b.label}
-            loading="lazy"
-            className="max-w-[86%] max-h-[70%] object-contain drop-shadow-md"
-          />
+          <span
+            className="px-2 text-center text-[13px] leading-tight font-extrabold uppercase tracking-[0.12em] drop-shadow-md"
+            style={{ color: b.fg }}
+          >
+            {b.label}
+          </span>
         </Link>
       ))}
     </div>

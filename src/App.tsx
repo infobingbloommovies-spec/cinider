@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LocalNotifications } from "@capacitor/local-notifications";
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import OfflineBanner from "@/components/OfflineBanner";
@@ -82,9 +82,26 @@ const queryClient = new QueryClient({
 
 const persister = createSyncStoragePersister({
   storage: typeof window !== "undefined" ? window.localStorage : undefined,
-  key: "bingbloom-query-cache",
+  key: "moviebox-query-cache",
   throttleTime: 1000,
 });
+
+// Persist/restore in the background so queries are never gated on cache restore
+// (a stuck restore would leave every list empty).
+if (typeof window !== "undefined") {
+  try {
+    window.localStorage.removeItem("bingbloom-query-cache"); // legacy cache from the proxy era
+    persistQueryClient({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      queryClient: queryClient as any,
+      persister,
+      maxAge: 1000 * 60 * 60 * 24 * 7,
+      buster: "tmdb-direct-v1",
+    });
+  } catch {
+    /* storage unavailable — run without offline cache */
+  }
+}
 
 const App = () => {
   useEffect(() => {
@@ -124,10 +141,7 @@ const App = () => {
   }, []);
 
   return (
-  <PersistQueryClientProvider
-    client={queryClient}
-    persistOptions={{ persister, maxAge: 1000 * 60 * 60 * 24 * 7 }}
-  >
+  <QueryClientProvider client={queryClient}>
     <WhatsAppPopup />
     <OfflineBanner />
     <TooltipProvider>
@@ -215,7 +229,7 @@ const App = () => {
       </BrowserRouter>
 
     </TooltipProvider>
-  </PersistQueryClientProvider>
+  </QueryClientProvider>
   );
 };
 
