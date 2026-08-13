@@ -31,7 +31,7 @@ const StreamingBrandsRow = () => (
           aria-label={b.label}
         >
           <span
-            className="text-base font-extrabold uppercase tracking-[0.18em] drop-shadow-md"
+            className="px-2 text-center text-[13px] leading-tight font-extrabold uppercase tracking-[0.12em] drop-shadow-md"
             style={{ color: b.fg }}
           >
             {b.label}
