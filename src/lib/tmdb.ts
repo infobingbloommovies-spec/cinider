@@ -49,13 +49,14 @@ const normalize = (raw: any, fallbackType?: "movie" | "tv"): TmdbItem => ({
 
 export async function tmdb<T = any>(path: string, params: Record<string, string | number> = {}): Promise<T> {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  const search = new URLSearchParams(
-    Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
-  );
-  const qs = search.toString();
-  const url = `${PROXY_BASE}${normalized}${qs ? `?${qs}` : ""}`;
-  const res = await fetch(url, {
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+  // Some callers embed a query string in `path` (e.g. "/discover/movie?with_genres=28").
+  const [pathname, inlineQuery = ""] = normalized.split("?");
+  const search = new URLSearchParams(inlineQuery);
+  for (const [k, v] of Object.entries(params)) search.set(k, String(v));
+  if (!search.has("language")) search.set("language", "en-US");
+  search.set("api_key", TMDB_KEY);
+  const res = await fetch(`${TMDB_BASE}${pathname}?${search.toString()}`, {
+    headers: { Accept: "application/json" },
   });
   if (!res.ok) throw new Error(`TMDB ${res.status}`);
   return res.json();
