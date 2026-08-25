@@ -510,8 +510,8 @@ const MetadataLoader = ({
       <style>{`
         .bb-dot {
           width: 7px; height: 7px; border-radius: 9999px;
-          background: #1187FF;
-          box-shadow: 0 0 12px rgba(17,135,255,0.6);
+          background: #FA6A1E;
+          box-shadow: 0 0 12px rgba(250,106,30,0.6);
           animation: bb-bounce 1s infinite ease-in-out both;
           display: inline-block;
         }
@@ -581,8 +581,8 @@ const QualitySelector = ({
             onClick={() => onPick(d)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold text-white transition hover:scale-105"
             style={{
-              background: "rgba(17,135,255,0.9)",
-              boxShadow: "0 0 18px rgba(17,135,255,0.45)",
+              background: "rgba(250,106,30,0.9)",
+              boxShadow: "0 0 18px rgba(250,106,30,0.45)",
             }}
           >
             <Play className="w-3 h-3 fill-white" />
@@ -621,13 +621,13 @@ const UpNextCard = ({
   return (
     <div
       className="absolute bottom-3 right-3 z-30 flex items-center gap-2 rounded-lg p-2 pointer-events-auto max-w-[260px]"
-      style={{ background: "rgba(10,10,10,0.92)", border: "1px solid rgba(17,135,255,0.5)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(10,10,10,0.92)", border: "1px solid rgba(250,106,30,0.5)", backdropFilter: "blur(8px)" }}
     >
       {item.poster && (
         <img src={item.poster} alt="" className="w-10 h-14 rounded object-cover flex-shrink-0" />
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-[9px] font-bold uppercase tracking-wider text-[#1187FF]">
+        <p className="text-[9px] font-bold uppercase tracking-wider text-[#FA6A1E]">
           {autoplay && n >= 0 ? `Up Next in ${n}s` : "Up Next"}
         </p>
         <p className="text-[11px] font-semibold text-white truncate">{item.title}</p>
@@ -703,7 +703,7 @@ const ToolbarMenu = ({
                 <button
                   key={opt.key}
                   onClick={() => { onPick(opt.key); setOpen(false); }}
-                  className={`w-full text-left px-2.5 py-1.5 text-[11px] font-semibold flex items-center justify-between gap-2 hover:bg-white/10 ${active ? "text-[#1187FF]" : "text-white"}`}
+                  className={`w-full text-left px-2.5 py-1.5 text-[11px] font-semibold flex items-center justify-between gap-2 hover:bg-white/10 ${active ? "text-[#FA6A1E]" : "text-white"}`}
                 >
                   <span className="truncate">{opt.label}</span>
                   {active && <span className="text-[9px]">●</span>}

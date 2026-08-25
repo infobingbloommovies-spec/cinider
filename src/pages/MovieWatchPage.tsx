@@ -99,7 +99,7 @@ const MovieWatchPage = () => {
                         {(m.backdrop_path || m.poster_path) && (
                           <img src={img(m.backdrop_path || m.poster_path, "w300")} alt={m.title} loading="lazy" className="w-full h-full object-cover" />
                         )}
-                        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#1187FF]">
+                        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#FA6A1E]">
                           <Play className="w-2.5 h-2.5 text-white fill-white" />
                         </span>
                       </Link>
@@ -162,12 +162,12 @@ const MovieWatchPage = () => {
                         {(m.backdrop_path || m.poster_path) && (
                           <img src={img(m.backdrop_path || m.poster_path, "w300")} alt={m.title} loading="lazy" className="w-full h-full object-cover" />
                         )}
-                        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#1187FF] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#FA6A1E] opacity-0 group-hover:opacity-100 transition-opacity">
                           <Play className="w-2.5 h-2.5 text-white fill-white" />
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[12px] font-semibold text-white leading-snug line-clamp-2 group-hover:text-[#1187FF]">
+                        <p className="text-[12px] font-semibold text-white leading-snug line-clamp-2 group-hover:text-[#FA6A1E]">
                           {m.title}
                         </p>
                         <p className="text-[10px] text-white/50 mt-1">

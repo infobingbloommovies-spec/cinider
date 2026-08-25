@@ -135,7 +135,7 @@ const TvWatchPage = () => {
                               )}
                               <span className="absolute top-1 left-1 text-[9px] font-extrabold text-white">E{ep.episode_number}</span>
                               {isPlaying && (
-                                <span className="absolute bottom-1 right-1 grid place-items-center w-4 h-4 rounded-full bg-[#1187FF]">
+                                <span className="absolute bottom-1 right-1 grid place-items-center w-4 h-4 rounded-full bg-[#FA6A1E]">
                                   <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                                 </span>
                               )}
@@ -218,7 +218,7 @@ const TvWatchPage = () => {
                               ref={isPlaying ? activeEpRef : undefined}
                               key={ep.id}
                               to={`/watch/tv/${data!.id}/${activeSeason}/${ep.episode_number}`}
-                              className={`flex gap-2 p-1.5 rounded-lg group ${isPlaying ? "bg-[#1187FF]/15 border border-[#1187FF]/40" : "hover:bg-white/5 border border-transparent"}`}
+                              className={`flex gap-2 p-1.5 rounded-lg group ${isPlaying ? "bg-[#FA6A1E]/15 border border-[#FA6A1E]/40" : "hover:bg-white/5 border border-transparent"}`}
                             >
                               <div className="relative w-[140px] aspect-video rounded-md overflow-hidden bg-white/5 shrink-0">
                                 {ep.still_path && (
@@ -226,13 +226,13 @@ const TvWatchPage = () => {
                                 )}
                                 <span className="absolute top-1 left-1 text-[9px] font-extrabold text-white bg-black/60 px-1 rounded">E{ep.episode_number}</span>
                                 {isPlaying && (
-                                  <span className="absolute bottom-1 right-1 grid place-items-center w-4 h-4 rounded-full bg-[#1187FF]">
+                                  <span className="absolute bottom-1 right-1 grid place-items-center w-4 h-4 rounded-full bg-[#FA6A1E]">
                                     <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                                   </span>
                                 )}
                               </div>
                               <div className="min-w-0 flex-1">
-                                <p className={`text-[12px] font-semibold leading-snug line-clamp-2 ${isPlaying ? "text-[#1187FF]" : "text-white group-hover:text-[#1187FF]"}`}>
+                                <p className={`text-[12px] font-semibold leading-snug line-clamp-2 ${isPlaying ? "text-[#FA6A1E]" : "text-white group-hover:text-[#FA6A1E]"}`}>
                                   {ep.name || `Episode ${ep.episode_number}`}
                                 </p>
                                 <p className="text-[10px] text-white/50 mt-0.5">

@@ -77,7 +77,7 @@ const LegalPage = ({ title, description, intro, sections, updated, cta }: Props)
         <a
           href={cta.href}
           className="inline-flex items-center justify-center mt-8 px-5 h-10 rounded-lg text-white text-sm font-semibold"
-          style={{ background: "linear-gradient(180deg,#35E08B 0%,#1187FF 100%)" }}
+          style={{ background: "linear-gradient(180deg,#FFA71A 0%,#FA6A1E 100%)" }}
         >
           {cta.label}
         </a>

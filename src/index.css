@@ -8,9 +8,9 @@
    MASTER APP STYLE VARIABLES — Cinider theme
    ========================================== */
 :root {
-  --bg-pure: #060A12;
-  --bg-card: #0E1523;
-  --accent: #1187ff;
+  --bg-pure: #0B0806;
+  --bg-card: #1A1210;
+  --accent: #fa6a1e;
   --text-main: #ffffff;
   --text-muted: #a3a3a3;
 }
@@ -24,7 +24,7 @@
     --card-foreground: 0 0% 90%;
     --popover: 218 44% 11%;
     --popover-foreground: 0 0% 95%;
-    --primary: 211 100% 54%;           /* #1187FF */
+    --primary: 211 100% 54%;           /* #FA6A1E */
     --primary-foreground: 0 0% 100%;
     --secondary: 218 40% 14%;             /* #121212 */
     --secondary-foreground: 0 0% 95%;
@@ -141,13 +141,13 @@
 
   /* Compact Cinider poster used by TmdbCard hover */
   .poster-hover-glow:hover {
-    box-shadow: 0 15px 30px rgba(17, 135, 255, 0.30);
-    border-color: #1187FF;
+    box-shadow: 0 15px 30px rgba(250, 106, 30, 0.30);
+    border-color: #FA6A1E;
   }
 
   /* Back-compat: kept so existing imports don't break */
   .card-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
-  .card-hover:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(17,135,255,0.25); z-index: 10; }
+  .card-hover:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(250,106,30,0.25); z-index: 10; }
   .gradient-bb,
   .gradient-bb-warm,
   .gradient-bb-gold,
@@ -179,12 +179,12 @@
 }
 
 @keyframes neonPulse {
-  0%, 100% { box-shadow: 0 0 14px 2px rgba(17,135,255,0.55), 0 0 30px 4px rgba(17,135,255,0.35), inset 0 0 12px rgba(17,135,255,0.35); }
-  50%      { box-shadow: 0 0 22px 4px rgba(17,135,255,0.85), 0 0 46px 8px rgba(17,135,255,0.55), inset 0 0 18px rgba(17,135,255,0.5); }
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(250,106,30,0.55), 0 0 30px 4px rgba(250,106,30,0.35), inset 0 0 12px rgba(250,106,30,0.35); }
+  50%      { box-shadow: 0 0 22px 4px rgba(250,106,30,0.85), 0 0 46px 8px rgba(250,106,30,0.55), inset 0 0 18px rgba(250,106,30,0.5); }
 }
 .neon-playing {
   animation: neonPulse 1.8s ease-in-out infinite;
-  border: 1.5px solid rgba(17,135,255,0.85);
+  border: 1.5px solid rgba(250,106,30,0.85);
 }
 
 /* Player fullscreen: ensure the iframe fills the entire viewport when the

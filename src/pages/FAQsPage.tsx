@@ -22,14 +22,14 @@ const FAQsPage = () => {
       />
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-4 pb-16" style={{ background: "#0A0A0A" }}>
         <div className="flex items-center gap-2 mb-2">
-          <HelpCircle className="w-5 h-5" style={{ color: "#1187FF" }} />
+          <HelpCircle className="w-5 h-5" style={{ color: "#FA6A1E" }} />
           <h1 className="text-xl md:text-2xl font-bold text-white">FAQs &amp; Questions</h1>
         </div>
         <p className="text-[13px] text-white/65 mb-5 leading-relaxed">
           100 quick answers about Cinider — the free streaming app for movies, TV, anime,{" "}
-          <Link to="/live-tv" className="text-[#1187FF] hover:underline">live TV</Link>, music and podcasts. No subscription, no sign-up. Start at{" "}
-          <Link to="/home" className="text-[#1187FF] hover:underline">/home</Link> or{" "}
-          <Link to="/install" className="text-[#1187FF] hover:underline">install the app</Link>.
+          <Link to="/live-tv" className="text-[#FA6A1E] hover:underline">live TV</Link>, music and podcasts. No subscription, no sign-up. Start at{" "}
+          <Link to="/home" className="text-[#FA6A1E] hover:underline">/home</Link> or{" "}
+          <Link to="/install" className="text-[#FA6A1E] hover:underline">install the app</Link>.
         </p>
 
         <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4 mb-5">
@@ -39,8 +39,8 @@ const FAQsPage = () => {
               onClick={() => setActive(c)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${active === c ? "text-white" : "text-white/70"}`}
               style={{
-                background: active === c ? "#1187FF" : "#1F1F1F",
-                border: active === c ? "1px solid #1187FF" : "1px solid rgba(255,255,255,0.06)",
+                background: active === c ? "#FA6A1E" : "#1F1F1F",
+                border: active === c ? "1px solid #FA6A1E" : "1px solid rgba(255,255,255,0.06)",
               }}
             >
               {c}
@@ -69,9 +69,9 @@ const FAQsPage = () => {
         <div className="mt-8 rounded-xl border border-white/10 bg-[#141414] p-4">
           <h2 className="text-sm font-bold text-white mb-2">Still have questions?</h2>
           <p className="text-[12px] text-white/70">
-            Email <a href="mailto:hello.bingbloom@gmail.com" className="text-[#1187FF] hover:underline">hello.bingbloom@gmail.com</a> or open the{" "}
-            <Link to="/contact" className="text-[#1187FF] hover:underline">contact page</Link>. See also the{" "}
-            <Link to="/movie-faq" className="text-[#1187FF] hover:underline">Movie FAQ</Link>.
+            Email <a href="mailto:hello.bingbloom@gmail.com" className="text-[#FA6A1E] hover:underline">hello.bingbloom@gmail.com</a> or open the{" "}
+            <Link to="/contact" className="text-[#FA6A1E] hover:underline">contact page</Link>. See also the{" "}
+            <Link to="/movie-faq" className="text-[#FA6A1E] hover:underline">Movie FAQ</Link>.
           </p>
         </div>
       </div>
