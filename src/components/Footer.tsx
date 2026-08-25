@@ -9,7 +9,7 @@ const COLS = [
       { label: "Investor Relations", to: "/investors" },
       { label: "Jobs", to: "/jobs" },
       { label: "Media Center", to: "/media" },
-      { label: "Only on Cinider", to: "/only-on-bingbloom" },
+      { label: "Only on Cinider", to: "/only-on-cinider" },
     ],
   },
   {

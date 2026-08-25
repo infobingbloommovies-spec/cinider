@@ -209,7 +209,7 @@ const App = () => {
           <Route path="/help" element={<Help />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/only-on-bingbloom" element={<OnlyOnCinider />} />
+          <Route path="/only-on-cinider" element={<OnlyOnCinider />} />
           <Route path="/redeem" element={<Redeem />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/speed-test" element={<SpeedTest />} />

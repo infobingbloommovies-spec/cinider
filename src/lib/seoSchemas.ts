@@ -23,12 +23,12 @@ export const organizationSchema = () => ({
 });
 
 export const SOCIAL_LINKS = {
-  twitter: "https://twitter.com/bingbloom",
-  instagram: "https://instagram.com/bingbloom",
-  tiktok: "https://tiktok.com/@bingbloom",
-  reddit: "https://reddit.com/r/bingbloom",
-  telegram: "https://t.me/bingbloom",
-  discord: "https://discord.gg/bingbloom",
+  twitter: "https://twitter.com/cinider",
+  instagram: "https://instagram.com/cinider",
+  tiktok: "https://tiktok.com/@cinider",
+  reddit: "https://reddit.com/r/cinider",
+  telegram: "https://t.me/cinider",
+  discord: "https://discord.gg/cinider",
 } as const;
 
 export const organizationWithSocialsSchema = () => ({
