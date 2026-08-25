@@ -21,13 +21,13 @@ const TVPage = () => {
   return (
     <AppLayout>
       <SEO
-        title="TV Shows – MovieBox"
-        description="Stream trending TV series, on-air shows, top-rated dramas and live channels from around the world on MovieBox."
+        title="TV Shows – Cinider"
+        description="Stream trending TV series, on-air shows, top-rated dramas and live channels from around the world on Cinider."
         jsonLd={{
           "@type": "CollectionPage",
-          name: "TV Shows – MovieBox",
+          name: "TV Shows – Cinider",
           description: "Stream trending TV series, on-air shows, top-rated dramas and live channels from around the world.",
-          url: "https://movie-box.lovable.app/tv",
+          url: "https://cinider.lovable.app/tv",
         }}
       />
       <div className="px-[4%] pt-6 pb-4 flex items-end justify-between gap-4">

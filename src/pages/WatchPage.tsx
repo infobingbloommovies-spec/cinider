@@ -156,8 +156,8 @@ const WatchPage = () => {
   return (
     <div className="min-h-screen bg-background pb-4">
       <SEO
-        title={stream?.title ? `${stream.title} – MovieBox` : "Watch – MovieBox"}
-        description={(stream?.description || stream?.title || "Watch videos on MovieBox").slice(0, 160)}
+        title={stream?.title ? `${stream.title} – Cinider` : "Watch – Cinider"}
+        description={(stream?.description || stream?.title || "Watch videos on Cinider").slice(0, 160)}
         image={stream?.thumbnailUrl || undefined}
         canonicalPath={`/watch/${videoId}`}
       />

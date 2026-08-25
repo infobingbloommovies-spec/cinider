@@ -10,7 +10,7 @@ interface TmdbCardProps {
   rank?: number;
 }
 
-/** NowAnime/MovieBox-style compact poster card. */
+/** NowAnime/Cinider-style compact poster card. */
 const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
   const mediaType = type || item.media_type || (item.first_air_date ? "tv" : "movie");
   const to = `/${mediaType}/${item.id}`;

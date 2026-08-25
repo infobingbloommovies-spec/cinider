@@ -37,8 +37,8 @@ const DailyChallenge = () => {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "MovieBox",
-          text: "Stream free movies, TV & live channels on MovieBox!",
+          title: "Cinider",
+          text: "Stream free movies, TV & live channels on Cinider!",
           url: window.location.origin,
         });
         complete("share");
@@ -53,7 +53,7 @@ const DailyChallenge = () => {
     {
       id: "share",
       icon: Share2,
-      title: "Share MovieBox with a friend",
+      title: "Share Cinider with a friend",
       prize: "Ad-free for 1 hour",
       action: { label: "Share", onClick: handleShare },
     },

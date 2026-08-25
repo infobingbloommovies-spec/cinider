@@ -70,8 +70,8 @@ const DownloadPage = () => {
   return (
     <AppLayout>
       <SEO
-        title={mediaTitle ? `Download ${mediaTitle} – MovieBox` : "Download – MovieBox"}
-        description="Download movies and episodes for offline viewing on MovieBox."
+        title={mediaTitle ? `Download ${mediaTitle} – Cinider` : "Download – Cinider"}
+        description="Download movies and episodes for offline viewing on Cinider."
       />
       <div className="min-h-screen" style={{ background: "#0A0A0A" }}>
         <div className="max-w-[1180px] mx-auto w-full">

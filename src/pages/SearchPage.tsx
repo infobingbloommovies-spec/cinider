@@ -59,7 +59,7 @@ const SkeletonRow = () => (
 const BrandedLoadingState = ({ label = "Loading…" }: { label?: string }) => (
   <div className="space-y-2 pb-4">
     <div className="flex flex-col items-center justify-center gap-2 py-4">
-      <img src="/logo-compact.png" alt="MovieBox" className="h-12 w-12 animate-pulse rounded-xl" />
+      <img src="/logo-compact.png" alt="Cinider" className="h-12 w-12 animate-pulse rounded-xl" />
       <p className="text-[11px] uppercase tracking-[0.25em] text-white/50 font-semibold">{label}</p>
     </div>
     {Array.from({ length: 6 }).map((_, i) => <SkeletonRow key={i} />)}
@@ -316,8 +316,8 @@ const SearchPage = () => {
   return (
     <AppLayout>
       <SEO
-        title={searchQuery ? `${searchQuery} – Search – MovieBox` : "Explore – MovieBox"}
-        description={searchQuery ? `Search results for "${searchQuery}" on MovieBox.` : "Explore movies, TV series, anime and animation on MovieBox."}
+        title={searchQuery ? `${searchQuery} – Search – Cinider` : "Explore – Cinider"}
+        description={searchQuery ? `Search results for "${searchQuery}" on Cinider.` : "Explore movies, TV series, anime and animation on Cinider."}
       />
       <div className="px-5 pt-4" style={{ background: "#000" }}>
         {/* Search bar */}

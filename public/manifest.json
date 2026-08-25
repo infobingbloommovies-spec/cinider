@@ -1,6 +1,6 @@
 {
-  "name": "MovieBox HD - Box of Movies and TV Shows",
-  "short_name": "MovieBox HD",
+  "name": "Cinider - Box of Movies and TV Shows",
+  "short_name": "Cinider",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

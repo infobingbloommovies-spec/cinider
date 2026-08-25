@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 /* ==========================================
-   MASTER APP STYLE VARIABLES — MovieBox theme
+   MASTER APP STYLE VARIABLES — Cinider theme
    ========================================== */
 :root {
   --bg-pure: #060A12;
@@ -17,7 +17,7 @@
 
 @layer base {
   :root {
-    /* MovieBox dark cinematic palette — Netflix-red accent on pure black */
+    /* Cinider dark cinematic palette — Netflix-red accent on pure black */
     --background: 220 50% 5%;            /* #000000 */
     --foreground: 0 0% 100%;          /* #FFFFFF */
     --card: 218 44% 10%;                  /* #121212 */
@@ -139,7 +139,7 @@
     @apply inline-flex items-center gap-2 rounded-full bg-surface-2/90 px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface;
   }
 
-  /* Compact MovieBox poster used by TmdbCard hover */
+  /* Compact Cinider poster used by TmdbCard hover */
   .poster-hover-glow:hover {
     box-shadow: 0 15px 30px rgba(17, 135, 255, 0.30);
     border-color: #1187FF;

@@ -47,8 +47,8 @@ const TvWatchPage = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#0A0A0A" }}>
       <SEO
-        title={data ? `${data.name} S${seasonNum}E${episodeNum} – MovieBox` : "Watch TV – MovieBox"}
-        description={data?.overview?.slice(0, 160) || "Stream TV episodes in HD on MovieBox."}
+        title={data ? `${data.name} S${seasonNum}E${episodeNum} – Cinider` : "Watch TV – Cinider"}
+        description={data?.overview?.slice(0, 160) || "Stream TV episodes in HD on Cinider."}
         type="video.episode"
       />
       <div className="flex-1 max-w-[1180px] mx-auto w-full">

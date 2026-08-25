@@ -15,8 +15,8 @@ const FAQsPage = () => {
   return (
     <AppLayout>
       <SEO
-        title="FAQs & Questions – MovieBox Free Streaming Answers"
-        description="100+ answers about free streaming, movies, TV, anime, live TV, music and the MovieBox app. Watch anything, no sign-up."
+        title="FAQs & Questions – Cinider Free Streaming Answers"
+        description="100+ answers about free streaming, movies, TV, anime, live TV, music and the Cinider app. Watch anything, no sign-up."
         canonicalPath="/faqs"
         jsonLd={faqSchema(FAQS.map((f) => ({ q: f.q, a: f.a })))}
       />
@@ -26,7 +26,7 @@ const FAQsPage = () => {
           <h1 className="text-xl md:text-2xl font-bold text-white">FAQs &amp; Questions</h1>
         </div>
         <p className="text-[13px] text-white/65 mb-5 leading-relaxed">
-          100 quick answers about MovieBox — the free streaming app for movies, TV, anime,{" "}
+          100 quick answers about Cinider — the free streaming app for movies, TV, anime,{" "}
           <Link to="/live-tv" className="text-[#1187FF] hover:underline">live TV</Link>, music and podcasts. No subscription, no sign-up. Start at{" "}
           <Link to="/home" className="text-[#1187FF] hover:underline">/home</Link> or{" "}
           <Link to="/install" className="text-[#1187FF] hover:underline">install the app</Link>.

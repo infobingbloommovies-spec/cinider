@@ -72,8 +72,8 @@ const MovieDetailPage = () => {
   return (
     <AppLayout>
       <SEO
-        title={`${data.title}${year ? ` (${year})` : ""} | Watch Free on MovieBox`}
-        description={(data.overview || `Watch ${data.title} streaming free on MovieBox. Cast, reviews, trailers and more.`).slice(0, 160)}
+        title={`${data.title}${year ? ` (${year})` : ""} | Watch Free on Cinider`}
+        description={(data.overview || `Watch ${data.title} streaming free on Cinider. Cast, reviews, trailers and more.`).slice(0, 160)}
         type="video.movie"
         image={img(data.backdrop_path, "w780") || undefined}
         jsonLd={movieSchema({

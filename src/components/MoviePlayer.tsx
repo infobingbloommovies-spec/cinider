@@ -33,7 +33,7 @@ function smashyUrl(type: "movie" | "tv", tmdbId: string, season: number, episode
 }
 
 // Kept as a legacy type so existing pages that pass `serverId`/`onServerChange`
-// still typecheck. The value is ignored — MovieBox is the only source now.
+// still typecheck. The value is ignored — Cinider is the only source now.
 export type ServerId = "moviebox";
 
 interface Props {
@@ -133,7 +133,7 @@ const MoviePlayer = ({
     setSource(FASTSTREAM_DEFAULT_IDS.has(String(tmdbId)) ? "fast" : "app");
   }, [tmdbId]);
 
-  // Resolve MovieBox stream URLs whenever the title / episode changes.
+  // Resolve Cinider stream URLs whenever the title / episode changes.
   useEffect(() => {
     if (!title || source === "fast") return;
     let active = true;
@@ -410,7 +410,7 @@ const MoviePlayer = ({
       <div className="flex items-center gap-2 px-3 py-1.5 bg-background border-t border-border/60 flex-wrap">
         <div className="flex items-center gap-1.5">
           {([
-            { id: "app" as PlayerSource, label: "MovieBox" },
+            { id: "app" as PlayerSource, label: "Cinider" },
             { id: "fast" as PlayerSource, label: "FastStreams" },
           ]).map((s) => (
             <button
@@ -469,7 +469,7 @@ const MoviePlayer = ({
 
 // Loading overlay: backdrop of the movie/episode in the background with the
 // title, year and a bouncing three-dot animation on top. Shown while the
-// MovieBox resolver is running.
+// Cinider resolver is running.
 const MetadataLoader = ({
   title,
   year,
@@ -525,7 +525,7 @@ const MetadataLoader = ({
 };
 
 // Quality selector shown before playback starts. Filters to 1080p/720p/480p
-// when present; falls back to whatever MovieBox returned. Never shows file
+// when present; falls back to whatever Cinider returned. Never shows file
 // sizes per product requirement.
 const QualitySelector = ({
   downloads,
@@ -771,7 +771,7 @@ const SubtitleMenu = ({
   );
 };
 
-// Map MovieBox short language codes / labels to full human-readable names.
+// Map Cinider short language codes / labels to full human-readable names.
 // Falls back to Intl.DisplayNames when possible, then the raw value.
 function languageName(code: string): string {
   if (!code) return "Unknown";

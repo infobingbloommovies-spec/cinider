@@ -47,8 +47,8 @@ const MovieWatchPage = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#0A0A0A" }}>
       <SEO
-        title={data ? `Watch ${data.title} – MovieBox` : "Watch Movie – MovieBox"}
-        description={data?.overview?.slice(0, 160) || "Stream movies in HD on MovieBox."}
+        title={data ? `Watch ${data.title} – Cinider` : "Watch Movie – Cinider"}
+        description={data?.overview?.slice(0, 160) || "Stream movies in HD on Cinider."}
         type="video.movie"
       />
       <div className="flex-1 max-w-[1180px] mx-auto w-full">

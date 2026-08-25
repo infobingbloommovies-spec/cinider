@@ -66,14 +66,14 @@ const TVDetailPage = () => {
   return (
     <AppLayout>
       <SEO
-        title={`${data.name} – Watch on MovieBox`}
-        description={(data.overview || `Watch ${data.name} streaming on MovieBox. Episodes, cast, reviews and more.`).slice(0, 160)}
+        title={`${data.name} – Watch on Cinider`}
+        description={(data.overview || `Watch ${data.name} streaming on Cinider. Episodes, cast, reviews and more.`).slice(0, 160)}
         type="video.tv_show"
         image={img(data.backdrop_path, "w780") || undefined}
         jsonLd={{
           "@type": "TVSeries",
           name: data.name,
-          description: data.overview || `Watch ${data.name} on MovieBox.`,
+          description: data.overview || `Watch ${data.name} on Cinider.`,
           image: poster || undefined,
           datePublished: data.first_air_date || undefined,
           aggregateRating: data.vote_average > 0 ? {

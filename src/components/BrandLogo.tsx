@@ -17,7 +17,7 @@ const BrandLogo = ({ size = 56, withWordmark = true, wordmarkSize = "md", classN
     <div className={`flex flex-col items-center ${className}`}>
       <img
         src={"/logo-compact.png"}
-        alt="MovieBox"
+        alt="Cinider"
         style={{ width: size, height: size, objectFit: "contain" }}
       />
       {withWordmark && (
