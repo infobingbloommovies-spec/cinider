@@ -25,16 +25,17 @@ const BottomNav = () => {
             <li key={t.to} className="flex-1 min-w-0">
               <Link
                 to={t.to}
-                className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-0.5 pt-1.5 pb-1 text-[9px] font-medium transition ${
-                  active ? "text-[#FA6A1E]" : "text-white/60"
+                className={`relative flex min-h-[54px] flex-col items-center justify-center gap-1 px-1 pt-2 pb-1.5 text-[11px] font-semibold transition ${
+                  active ? "text-primary" : "text-white/60"
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.4 : 1.8} />
+                <Icon className="h-[24px] w-[24px]" strokeWidth={active ? 2.4 : 1.8} />
                 <span className="truncate max-w-full">{t.label}</span>
                 {active && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-5 rounded-full bg-[#FA6A1E]" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-full bg-primary" />
                 )}
               </Link>
+
             </li>
           );
         })}
