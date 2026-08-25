@@ -56,13 +56,13 @@ const GenrePage = () => {
   return (
     <AppLayout>
       <SEO
-        title={`${info.name} Movies – MovieBox`}
-        description={`Discover ${info.name.toLowerCase()} movies on MovieBox. Trending, top-rated and new releases all in one place.`}
+        title={`${info.name} Movies – Cinider`}
+        description={`Discover ${info.name.toLowerCase()} movies on Cinider. Trending, top-rated and new releases all in one place.`}
         jsonLd={{
           "@type": "CollectionPage",
-          name: `${info.name} Movies – MovieBox`,
-          description: `Discover ${info.name.toLowerCase()} movies on MovieBox.`,
-          url: `https://movie-box.lovable.app/genre/${genre}`,
+          name: `${info.name} Movies – Cinider`,
+          description: `Discover ${info.name.toLowerCase()} movies on Cinider.`,
+          url: `https://cinider.lovable.app/genre/${genre}`,
         }}
       />
       <div className="px-[4%] pt-6 pb-2">

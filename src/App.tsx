@@ -54,7 +54,7 @@ import LegalNotices from "./pages/LegalNotices";
 import Help from "./pages/Help";
 import Jobs from "./pages/Jobs";
 import Terms from "./pages/Terms";
-import OnlyOnBingBloom from "./pages/OnlyOnBingBloom";
+import OnlyOnCinider from "./pages/OnlyOnCinider";
 import Redeem from "./pages/Redeem";
 import SpeedTest from "./pages/SpeedTest";
 import AdChoices from "./pages/AdChoices";
@@ -112,7 +112,7 @@ const App = () => {
       try {
         await LocalNotifications.createChannel({
           id: "bingbloom-updates",
-          name: "MovieBox updates",
+          name: "Cinider updates",
           importance: 5,
           visibility: 1,
         });
@@ -123,8 +123,8 @@ const App = () => {
             notifications: [
               {
                 id: Date.now(),
-                title: "MovieBox update ready",
-                body: "Your app now uses the MovieBox brand everywhere and is ready to open.",
+                title: "Cinider update ready",
+                body: "Your app now uses the Cinider brand everywhere and is ready to open.",
                 schedule: { at: new Date(Date.now() + 1000) },
                 extra: { source: "native-update" },
               },
@@ -209,7 +209,7 @@ const App = () => {
           <Route path="/help" element={<Help />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/only-on-bingbloom" element={<OnlyOnBingBloom />} />
+          <Route path="/only-on-cinider" element={<OnlyOnCinider />} />
           <Route path="/redeem" element={<Redeem />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/speed-test" element={<SpeedTest />} />

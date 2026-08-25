@@ -9,7 +9,7 @@ const COLS = [
       { label: "Investor Relations", to: "/investors" },
       { label: "Jobs", to: "/jobs" },
       { label: "Media Center", to: "/media" },
-      { label: "Only on MovieBox", to: "/only-on-bingbloom" },
+      { label: "Only on Cinider", to: "/only-on-cinider" },
     ],
   },
   {
@@ -80,10 +80,10 @@ const Footer = () => (
       </div>
 
       <p className="mt-5 text-[10.5px] text-white/45">
-        MovieBox Inc. · 811 Grand St, Alameda, CA 94501, USA
+        Cinider Inc. · 811 Grand St, Alameda, CA 94501, USA
       </p>
       <p className="mt-1 text-[10.5px] text-white/40">
-        © {new Date().getFullYear()} MovieBox Inc. All rights reserved. Box of Movies and TV Shows
+        © {new Date().getFullYear()} Cinider Inc. All rights reserved. Box of Movies and TV Shows
       </p>
     </div>
   </footer>

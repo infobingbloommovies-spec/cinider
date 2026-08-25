@@ -10,7 +10,7 @@ interface TmdbCardProps {
   rank?: number;
 }
 
-/** NowAnime/MovieBox-style compact poster card. */
+/** NowAnime/Cinider-style compact poster card. */
 const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
   const mediaType = type || item.media_type || (item.first_air_date ? "tv" : "movie");
   const to = `/${mediaType}/${item.id}`;
@@ -28,7 +28,7 @@ const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
       className={`group flex-shrink-0 snap-start ${sizingClass}`}
       style={inlineStyle}
     >
-      <div className="aspect-[2/3] rounded-xl overflow-hidden relative bg-surface-2 border border-border shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:border-primary group-hover:shadow-[0_15px_40px_rgba(17,135,255,0.4)]">
+      <div className="aspect-[2/3] rounded-xl overflow-hidden relative bg-surface-2 border border-border shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:border-primary group-hover:shadow-[0_15px_40px_rgba(250,106,30,0.4)]">
         <img
           src={poster}
           alt={item.title}

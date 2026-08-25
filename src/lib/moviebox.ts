@@ -1,4 +1,4 @@
-// Client helper for the "Fast Downloads" source (MovieBox via the
+// Client helper for the "Fast Downloads" source (Cinider via the
 // moviebox-resolve edge function). Resolves direct MP4 URLs and wraps them in
 // the proxy edge function so the browser can fetch them (the CDN requires a
 // Referer header the browser cannot set).
@@ -58,7 +58,7 @@ export async function resolveMovieboxDownloads(args: ResolveArgs): Promise<Movie
 }
 
 // ---------- Cache ----------
-// Cache successful MovieBox resolves per (title, year, type, season, episode)
+// Cache successful Cinider resolves per (title, year, type, season, episode)
 // for 6 hours. Cuts the "loading stream" wait on repeat plays (autoplay next
 // episode, back/forward navigation) from ~2-4s down to instant.
 const CACHE_PREFIX = "bb:mb:v1:";
@@ -97,7 +97,7 @@ function writeCache(key: string, value: MovieboxResult) {
   }
 }
 
-// Wrap a MovieBox CDN URL through the proxy edge function (adds the required
+// Wrap a Cinider CDN URL through the proxy edge function (adds the required
 // Referer + permissive CORS so the browser can download/stream it).
 export function movieboxProxyUrl(url: string): string {
   const ref = import.meta.env.VITE_SUPABASE_PROJECT_ID;

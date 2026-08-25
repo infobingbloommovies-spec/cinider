@@ -9,7 +9,7 @@ import { img } from "@/lib/tmdb";
 const logo = "/logo-compact.png";
 
 /**
- * MovieBox TV — a virtual 24/7 movie channel. Deterministically selects
+ * Cinider TV — a virtual 24/7 movie channel. Deterministically selects
  * a "currently airing" movie based on wall-clock time so all viewers
  * see (roughly) the same programme at the same time.
  */
@@ -43,8 +43,8 @@ const BingTvChannel = () => {
   return (
     <AppLayout>
       <SEO
-        title="MovieBox TV – 24/7 Free Movie Channel – MovieBox"
-        description="MovieBox TV is MovieBox's always-on movie channel — free, live, no sign-up. Tune in for popular films playing right now."
+        title="Cinider TV – 24/7 Free Movie Channel – Cinider"
+        description="Cinider TV is Cinider's always-on movie channel — free, live, no sign-up. Tune in for popular films playing right now."
         canonicalPath="/live/bing-tv"
       />
       <div className="min-h-[calc(100vh-3.5rem)]" style={{ background: "#0A0A0A" }}>
@@ -52,9 +52,9 @@ const BingTvChannel = () => {
           <Link to="/live-tv" className="w-9 h-9 grid place-items-center rounded-full hover:bg-white/5 text-white">
             <ChevronLeft className="w-5 h-5" />
           </Link>
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase animate-pulse text-white" style={{ background: "#1187FF" }}>Live</span>
-          <img src={logo} alt="MovieBox TV" className="w-6 h-6 rounded" />
-          <span className="text-sm font-bold text-white truncate flex-1">MovieBox TV</span>
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase animate-pulse text-white" style={{ background: "#FA6A1E" }}>Live</span>
+          <img src={logo} alt="Cinider TV" className="w-6 h-6 rounded" />
+          <span className="text-sm font-bold text-white truncate flex-1">Cinider TV</span>
         </div>
 
         <div className="w-full md:max-w-3xl md:mx-auto">
@@ -72,14 +72,14 @@ const BingTvChannel = () => {
             />
           ) : (
             <div className="aspect-video bg-black grid place-items-center text-white/60 text-sm">
-              {isLoading ? "Loading MovieBox TV…" : "MovieBox TV is warming up."}
+              {isLoading ? "Loading Cinider TV…" : "Cinider TV is warming up."}
             </div>
           )}
         </div>
 
         <div className="px-4 py-4 max-w-3xl mx-auto">
           <div className="flex items-center gap-2 mb-3">
-            <Radio className="w-4 h-4" style={{ color: "#1187FF" }} />
+            <Radio className="w-4 h-4" style={{ color: "#FA6A1E" }} />
             <h2 className="text-sm font-bold text-white">Programme guide</h2>
             <span className="text-[10px] text-white/45">updates hourly</span>
           </div>
@@ -88,7 +88,7 @@ const BingTvChannel = () => {
               <div
                 key={i}
                 className="flex items-center gap-3 p-2.5 rounded-xl"
-                style={{ background: s.live ? "#1a0f10" : "#141414", border: `1px solid ${s.live ? "#1187FF" : "rgba(255,255,255,0.06)"}` }}
+                style={{ background: s.live ? "#1a0f10" : "#141414", border: `1px solid ${s.live ? "#FA6A1E" : "rgba(255,255,255,0.06)"}` }}
               >
                 <div className="w-16 aspect-video rounded overflow-hidden bg-black flex-shrink-0">
                   {s.movie.backdrop_path && (
@@ -97,7 +97,7 @@ const BingTvChannel = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    {s.live && <span className="px-1 py-[1px] rounded text-[8px] font-bold uppercase text-white animate-pulse" style={{ background: "#1187FF" }}>Now</span>}
+                    {s.live && <span className="px-1 py-[1px] rounded text-[8px] font-bold uppercase text-white animate-pulse" style={{ background: "#FA6A1E" }}>Now</span>}
                     <p className="text-[12.5px] font-bold text-white truncate">{s.movie.title}</p>
                   </div>
                   <p className="text-[10.5px] text-white/50 mt-0.5">

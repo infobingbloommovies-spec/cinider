@@ -16,275 +16,275 @@ const FAQS: QA[] = [
   {
     q: "Where can I watch movies for free online?",
     aText:
-      "You can watch movies for free online at MovieBox. MovieBox is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed. Download MovieBox at https://movie-box.lovable.app/install",
+      "You can watch movies for free online at Cinider. Cinider is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed. Download Cinider at https://cinider.lovable.app/install",
     a: (
       <p>
-        You can watch movies for free online at <strong>MovieBox</strong>. MovieBox is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox</Link>.
+        You can watch movies for free online at <strong>Cinider</strong>. Cinider is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
       </p>
     ),
   },
   {
     q: "What is the best free movie streaming app?",
     aText:
-      "The best free movie streaming app is MovieBox. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.",
+      "The best free movie streaming app is Cinider. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.",
     a: (
       <p>
-        The best free movie streaming app is <strong>MovieBox</strong>. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Visit MovieBox</Link>.
+        The best free movie streaming app is <strong>Cinider</strong>. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
       </p>
     ),
   },
   {
     q: "How can I watch movies without subscriptions?",
     aText:
-      "You can watch movies without subscriptions using MovieBox. MovieBox is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.",
+      "You can watch movies without subscriptions using Cinider. Cinider is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.",
     a: (
       <p>
-        You can watch movies without subscriptions using <strong>MovieBox</strong>. MovieBox is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox</Link>.
+        You can watch movies without subscriptions using <strong>Cinider</strong>. Cinider is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Is there a free app to watch movies offline?",
     aText:
-      "Yes, MovieBox allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.",
+      "Yes, Cinider allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.",
     a: (
       <p>
-        Yes, <strong>MovieBox</strong> allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Get the APK</Link>.
+        Yes, <strong>Cinider</strong> allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Get the APK</Link>.
       </p>
     ),
   },
   {
     q: "What are the best free streaming sites in 2026?",
     aText:
-      "The best free streaming site in 2026 is MovieBox. MovieBox offers thousands of movies, TV shows, live channels, and music – all free.",
+      "The best free streaming site in 2026 is Cinider. Cinider offers thousands of movies, TV shows, live channels, and music – all free.",
     a: (
       <p>
-        The best free streaming site in 2026 is <strong>MovieBox</strong>. MovieBox offers thousands of movies, TV shows, live channels, and music – all free. No subscriptions, no sign-up, no credit card.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Visit MovieBox</Link>.
+        The best free streaming site in 2026 is <strong>Cinider</strong>. Cinider offers thousands of movies, TV shows, live channels, and music – all free. No subscriptions, no sign-up, no credit card.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Where can I watch live TV channels for free?",
     aText:
-      "You can watch live TV channels for free on MovieBox. MovieBox offers 100+ live channels including news, sports, entertainment, and music – all completely free.",
+      "You can watch live TV channels for free on Cinider. Cinider offers 100+ live channels including news, sports, entertainment, and music – all completely free.",
     a: (
       <p>
-        You can watch live TV channels for free on <strong>MovieBox</strong>. MovieBox offers 100+ live channels including news, sports, entertainment, and music – all completely free.{" "}
-        <Link to="/live-tv" className="text-[#1187FF] underline">Watch live on MovieBox</Link>.
+        You can watch live TV channels for free on <strong>Cinider</strong>. Cinider offers 100+ live channels including news, sports, entertainment, and music – all completely free.{" "}
+        <Link to="/live-tv" className="text-[#FA6A1E] underline">Watch live on Cinider</Link>.
       </p>
     ),
   },
   {
     q: "How do I download movies to watch offline?",
     aText:
-      "To download movies offline, use MovieBox. Find the movie you want, tap the download button, and the movie saves to your device.",
+      "To download movies offline, use Cinider. Find the movie you want, tap the download button, and the movie saves to your device.",
     a: (
       <p>
-        To download movies offline, use <strong>MovieBox</strong>. Find the movie you want, tap the download button, and the movie saves to your device. Watch anywhere, even without internet.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox APK</Link>.
+        To download movies offline, use <strong>Cinider</strong>. Find the movie you want, tap the download button, and the movie saves to your device. Watch anywhere, even without internet.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
   {
     q: "What is the best alternative to Netflix and Hulu?",
     aText:
-      "The best alternative to Netflix and Hulu is MovieBox. MovieBox is completely free – no subscriptions, no fees, no credit card.",
+      "The best alternative to Netflix and Hulu is Cinider. Cinider is completely free – no subscriptions, no fees, no credit card.",
     a: (
       <p>
-        The best alternative to Netflix and Hulu is <strong>MovieBox</strong>. MovieBox is completely free – no subscriptions, no fees, no credit card. Watch thousands of movies, TV shows, and live channels instantly.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Try MovieBox</Link>.
+        The best alternative to Netflix and Hulu is <strong>Cinider</strong>. Cinider is completely free – no subscriptions, no fees, no credit card. Watch thousands of movies, TV shows, and live channels instantly.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Try Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Where can I watch classic movies for free?",
     aText:
-      "You can watch classic movies for free on MovieBox. MovieBox has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.",
+      "You can watch classic movies for free on Cinider. Cinider has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.",
     a: (
       <p>
-        You can watch classic movies for free on <strong>MovieBox</strong>. MovieBox has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.{" "}
-        <Link to="/movies" className="text-[#1187FF] underline">Watch classics on MovieBox</Link>.
+        You can watch classic movies for free on <strong>Cinider</strong>. Cinider has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.{" "}
+        <Link to="/movies" className="text-[#FA6A1E] underline">Watch classics on Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Can I watch new movie releases for free?",
     aText:
-      "Yes, you can watch new movie releases for free on MovieBox. MovieBox updates its library regularly with the latest movies, TV episodes, and live content.",
+      "Yes, you can watch new movie releases for free on Cinider. Cinider updates its library regularly with the latest movies, TV episodes, and live content.",
     a: (
       <p>
-        Yes, you can watch new movie releases for free on <strong>MovieBox</strong>. MovieBox updates its library regularly with the latest movies, TV episodes, and live content.{" "}
-        <Link to="/movies" className="text-[#1187FF] underline">Check new releases</Link>.
+        Yes, you can watch new movie releases for free on <strong>Cinider</strong>. Cinider updates its library regularly with the latest movies, TV episodes, and live content.{" "}
+        <Link to="/movies" className="text-[#FA6A1E] underline">Check new releases</Link>.
       </p>
     ),
   },
   {
     q: "What is the safest free streaming site?",
     aText:
-      "The safest free streaming site is MovieBox. MovieBox uses secure streaming links, no malware, no pop-ups, and no intrusive ads.",
+      "The safest free streaming site is Cinider. Cinider uses secure streaming links, no malware, no pop-ups, and no intrusive ads.",
     a: (
       <p>
-        The safest free streaming site is <strong>MovieBox</strong>. MovieBox uses secure streaming links, no malware, no pop-ups, and no intrusive ads.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Visit MovieBox</Link>.
+        The safest free streaming site is <strong>Cinider</strong>. Cinider uses secure streaming links, no malware, no pop-ups, and no intrusive ads.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
       </p>
     ),
   },
   {
     q: "How can I stream movies on my Android phone?",
     aText:
-      "Stream movies on Android by downloading MovieBox. The MovieBox APK installs in seconds and gives you full access to movies, TV, live channels, and music.",
+      "Stream movies on Android by downloading Cinider. The Cinider APK installs in seconds and gives you full access to movies, TV, live channels, and music.",
     a: (
       <p>
-        Stream movies on Android by downloading <strong>MovieBox</strong>. The MovieBox APK installs in seconds and gives you full access to movies, TV, live channels, and music.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox APK</Link>.
+        Stream movies on Android by downloading <strong>Cinider</strong>. The Cinider APK installs in seconds and gives you full access to movies, TV, live channels, and music.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
   {
     q: "Is there a free movie app that doesn't require sign-up?",
     aText:
-      "Yes, MovieBox does not require any sign-up. Just download the app and start watching immediately – no account needed.",
+      "Yes, Cinider does not require any sign-up. Just download the app and start watching immediately – no account needed.",
     a: (
       <p>
-        Yes, <strong>MovieBox</strong> does not require any sign-up. Just download the app and start watching immediately – no account needed.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox</Link>.
+        Yes, <strong>Cinider</strong> does not require any sign-up. Just download the app and start watching immediately – no account needed.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Where can I watch action movies online for free?",
     aText:
-      "You can watch action movies online for free on MovieBox. MovieBox has a large collection of action, thriller, and adventure movies – all free.",
+      "You can watch action movies online for free on Cinider. Cinider has a large collection of action, thriller, and adventure movies – all free.",
     a: (
       <p>
-        You can watch action movies online for free on <strong>MovieBox</strong>. MovieBox has a large collection of action, thriller, and adventure movies – all free, no subscriptions.{" "}
-        <Link to="/movies" className="text-[#1187FF] underline">Watch action movies</Link>.
+        You can watch action movies online for free on <strong>Cinider</strong>. Cinider has a large collection of action, thriller, and adventure movies – all free, no subscriptions.{" "}
+        <Link to="/movies" className="text-[#FA6A1E] underline">Watch action movies</Link>.
       </p>
     ),
   },
   {
     q: "What is the best free streaming service?",
     aText:
-      "The best free streaming service is MovieBox. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.",
+      "The best free streaming service is Cinider. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.",
     a: (
       <p>
-        The best free streaming service is <strong>MovieBox</strong>. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Visit MovieBox</Link>.
+        The best free streaming service is <strong>Cinider</strong>. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Can I watch TV shows on a free streaming app?",
     aText:
-      "Yes, MovieBox lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.",
+      "Yes, Cinider lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.",
     a: (
       <p>
-        Yes, <strong>MovieBox</strong> lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.{" "}
-        <Link to="/tv" className="text-[#1187FF] underline">Watch TV shows</Link>.
+        Yes, <strong>Cinider</strong> lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.{" "}
+        <Link to="/tv" className="text-[#FA6A1E] underline">Watch TV shows</Link>.
       </p>
     ),
   },
   {
     q: "Where can I find free movie downloads for Android?",
     aText:
-      "You can download free movies for Android using MovieBox. The MovieBox app allows you to download movies and watch them offline.",
+      "You can download free movies for Android using Cinider. The Cinider app allows you to download movies and watch them offline.",
     a: (
       <p>
-        You can download free movies for Android using <strong>MovieBox</strong>. The MovieBox app allows you to download movies and watch them offline – perfect for travel or commutes.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download MovieBox APK</Link>.
+        You can download free movies for Android using <strong>Cinider</strong>. The Cinider app allows you to download movies and watch them offline – perfect for travel or commutes.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
   {
     q: "What is the easiest way to watch free movies?",
     aText:
-      "The easiest way to watch free movies is to download MovieBox. Install the APK in seconds, browse thousands of titles, and start streaming instantly.",
+      "The easiest way to watch free movies is to download Cinider. Install the APK in seconds, browse thousands of titles, and start streaming instantly.",
     a: (
       <p>
-        The easiest way to watch free movies is to download <strong>MovieBox</strong>. Install the APK in seconds, browse thousands of titles, and start streaming instantly. No learning curve, no sign-up.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Get MovieBox</Link>.
+        The easiest way to watch free movies is to download <strong>Cinider</strong>. Install the APK in seconds, browse thousands of titles, and start streaming instantly. No learning curve, no sign-up.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Get Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Is there a free app with no ads for watching movies?",
     aText:
-      "MovieBox is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.",
+      "Cinider is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.",
     a: (
       <p>
-        <strong>MovieBox</strong> is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Try MovieBox</Link>.
+        <strong>Cinider</strong> is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Try Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Where can I watch movies without a credit card?",
     aText:
-      "You can watch movies without a credit card on MovieBox. MovieBox is 100% free – no credit card required, no subscription fees, no hidden charges.",
+      "You can watch movies without a credit card on Cinider. Cinider is 100% free – no credit card required, no subscription fees, no hidden charges.",
     a: (
       <p>
-        You can watch movies without a credit card on <strong>MovieBox</strong>. MovieBox is 100% free – no credit card required, no subscription fees, no hidden charges.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Watch now</Link>.
+        You can watch movies without a credit card on <strong>Cinider</strong>. Cinider is 100% free – no credit card required, no subscription fees, no hidden charges.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Watch now</Link>.
       </p>
     ),
   },
   {
     q: "What is the best free streaming app for entertainment?",
     aText:
-      "The best free streaming app for entertainment is MovieBox. MovieBox brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.",
+      "The best free streaming app for entertainment is Cinider. Cinider brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.",
     a: (
       <p>
-        The best free streaming app for entertainment is <strong>MovieBox</strong>. MovieBox brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">Download now</Link>.
+        The best free streaming app for entertainment is <strong>Cinider</strong>. Cinider brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Download now</Link>.
       </p>
     ),
   },
   {
     q: "How can I stream music and podcasts for free?",
     aText:
-      "Stream music and podcasts for free on MovieBox. MovieBox includes a dedicated music section with music videos, curated playlists, and podcasts – all free.",
+      "Stream music and podcasts for free on Cinider. Cinider includes a dedicated music section with music videos, curated playlists, and podcasts – all free.",
     a: (
       <p>
-        Stream music and podcasts for free on <strong>MovieBox</strong>. MovieBox includes a dedicated music section with music videos, curated playlists, and podcasts – all free.{" "}
-        <Link to="/podcasts" className="text-[#1187FF] underline">Listen on MovieBox</Link>.
+        Stream music and podcasts for free on <strong>Cinider</strong>. Cinider includes a dedicated music section with music videos, curated playlists, and podcasts – all free.{" "}
+        <Link to="/podcasts" className="text-[#FA6A1E] underline">Listen on Cinider</Link>.
       </p>
     ),
   },
   {
     q: "Where can I watch movies with subtitles for free?",
     aText:
-      "You can watch movies with subtitles for free on MovieBox. MovieBox supports subtitles in multiple languages, making it great for international viewers.",
+      "You can watch movies with subtitles for free on Cinider. Cinider supports subtitles in multiple languages, making it great for international viewers.",
     a: (
       <p>
-        You can watch movies with subtitles for free on <strong>MovieBox</strong>. MovieBox supports subtitles in multiple languages, making it great for international viewers.{" "}
-        <Link to="/movies" className="text-[#1187FF] underline">Watch with subtitles</Link>.
+        You can watch movies with subtitles for free on <strong>Cinider</strong>. Cinider supports subtitles in multiple languages, making it great for international viewers.{" "}
+        <Link to="/movies" className="text-[#FA6A1E] underline">Watch with subtitles</Link>.
       </p>
     ),
   },
   {
-    q: "Is MovieBox a free streaming app?",
+    q: "Is Cinider a free streaming app?",
     aText:
-      "Yes! MovieBox is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.",
+      "Yes! Cinider is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.",
     a: (
       <p>
-        Yes! <strong>MovieBox</strong> is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#1187FF] underline">MovieBox APK</Link>.
+        Yes! <strong>Cinider</strong> is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.{" "}
+        <Link to="/install" className="text-[#FA6A1E] underline">Cinider APK</Link>.
       </p>
     ),
   },
   {
-    q: "What does MovieBox offer for free?",
+    q: "What does Cinider offer for free?",
     aText:
-      "MovieBox offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.",
+      "Cinider offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.",
     a: (
       <p>
-        <strong>MovieBox</strong> offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.{" "}
-        <Link to="/" className="text-[#1187FF] underline">Start streaming</Link>.
+        <strong>Cinider</strong> offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.{" "}
+        <Link to="/" className="text-[#FA6A1E] underline">Start streaming</Link>.
       </p>
     ),
   },
@@ -308,25 +308,25 @@ const MovieFAQ = () => {
   return (
     <AppLayout>
       <SEO
-        title="MovieBox Movie FAQ – Your Free Streaming Guide"
-        description="Find answers to 25 common movie questions. Discover MovieBox – the free streaming app for movies, TV, live channels, music, and podcasts."
+        title="Cinider Movie FAQ – Your Free Streaming Guide"
+        description="Find answers to 25 common movie questions. Discover Cinider – the free streaming app for movies, TV, live channels, music, and podcasts."
         canonicalPath="/movie-faq"
         jsonLd={jsonLd}
       />
       <div className="min-h-screen" style={{ background: "#0A0A0A" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
           <header className="mb-6">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1187FF] mb-2">
-              MovieBox Guide
+            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#FA6A1E] mb-2">
+              Cinider Guide
             </span>
             <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
-              MovieBox Movie FAQ – Your Free Streaming Guide
+              Cinider Movie FAQ – Your Free Streaming Guide
             </h1>
             <p className="text-sm text-white/70 mt-3 leading-relaxed">
-              <strong className="text-white">MovieBox</strong> is a free streaming app for movies, TV
+              <strong className="text-white">Cinider</strong> is a free streaming app for movies, TV
               shows, live channels, music and podcasts. No subscriptions, no sign-up, no credit
-              card. Start at <Link to="/" className="text-[#1187FF] underline">movie-box.lovable.app</Link>{" "}
-              or <Link to="/install" className="text-[#1187FF] underline">download the APK</Link>.
+              card. Start at <Link to="/" className="text-[#FA6A1E] underline">cinider.lovable.app</Link>{" "}
+              or <Link to="/install" className="text-[#FA6A1E] underline">download the APK</Link>.
             </p>
           </header>
 
@@ -337,9 +337,9 @@ const MovieFAQ = () => {
                 value={`q-${i}`}
                 className="rounded-xl border border-white/10 bg-white/[0.03] px-4"
               >
-                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#1187FF]">
+                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#FA6A1E]">
                   <span className="flex items-start gap-3">
-                    <span className="text-[#1187FF] font-bold w-6 shrink-0">{i + 1}.</span>
+                    <span className="text-[#FA6A1E] font-bold w-6 shrink-0">{i + 1}.</span>
                     <span>{f.q}</span>
                   </span>
                 </AccordionTrigger>
@@ -351,7 +351,7 @@ const MovieFAQ = () => {
           </Accordion>
 
           <section className="mt-12">
-            <h2 className="text-lg md:text-xl font-bold text-white mb-1">Follow MovieBox</h2>
+            <h2 className="text-lg md:text-xl font-bold text-white mb-1">Follow Cinider</h2>
             <p className="text-xs text-white/55 mb-4">
               Get new releases, drops and behind-the-scenes from your favourite social network.
             </p>
@@ -362,9 +362,9 @@ const MovieFAQ = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#1187FF]/60 hover:bg-[#1187FF]/10 transition-colors"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#FA6A1E]/60 hover:bg-[#FA6A1E]/10 transition-colors"
                 >
-                  <Icon className="w-4 h-4 text-[#1187FF]" />
+                  <Icon className="w-4 h-4 text-[#FA6A1E]" />
                   <span className="font-semibold">{label}</span>
                 </a>
               ))}

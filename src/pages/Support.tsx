@@ -3,7 +3,7 @@ import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 
 const FAQS = [
-  { q: "Is MovieBox free?", a: "Yes. MovieBox is free to use and supported by ads." },
+  { q: "Is Cinider free?", a: "Yes. Cinider is free to use and supported by ads." },
   { q: "Can I download movies for offline?", a: "Yes — use the Download button on any title to save it for offline." },
   { q: "How do I install the Android app?", a: "Visit /install and tap Install. Allow installation from unknown sources if prompted." },
   { q: "Where do I report a problem?", a: "Send an email to info.bingbloom@gmail.com or use the form on /contact." },
@@ -11,7 +11,7 @@ const FAQS = [
 
 const Support = () => (
   <AppLayout>
-    <SEO title="Help Center – MovieBox" description="Get help with MovieBox — FAQs, support and contact information." />
+    <SEO title="Help Center – Cinider" description="Get help with Cinider — FAQs, support and contact information." />
     <div className="max-w-2xl mx-auto px-5 py-6 text-white">
       <h1 className="text-2xl font-extrabold">Help Center</h1>
       <p className="text-[13px] text-white/55 mt-1">Answers, guides and ways to reach us.</p>
@@ -25,7 +25,7 @@ const Support = () => (
         ))}
       </div>
 
-      <Link to="/contact" className="mt-5 inline-block px-5 py-3 rounded-xl text-white font-semibold" style={{ background: "#1187FF" }}>
+      <Link to="/contact" className="mt-5 inline-block px-5 py-3 rounded-xl text-white font-semibold" style={{ background: "#FA6A1E" }}>
         Contact Support
       </Link>
     </div>

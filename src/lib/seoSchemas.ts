@@ -1,11 +1,11 @@
 // JSON-LD schema builders. Pass results to <SEO jsonLd={...}>.
 // Output objects omit "@context" because the SEO component prepends it.
 
-export const SITE_URL = "https://movie-box.lovable.app";
+export const SITE_URL = "https://cinider.lovable.app";
 
 export const websiteSchema = () => ({
   "@type": "WebSite",
-  name: "MovieBox",
+  name: "Cinider",
   url: SITE_URL,
   description: "Free streaming of movies, TV, anime, live channels, music and podcasts.",
   potentialAction: {
@@ -17,23 +17,23 @@ export const websiteSchema = () => ({
 
 export const organizationSchema = () => ({
   "@type": "Organization",
-  name: "MovieBox",
+  name: "Cinider",
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
 });
 
 export const SOCIAL_LINKS = {
-  twitter: "https://twitter.com/bingbloom",
-  instagram: "https://instagram.com/bingbloom",
-  tiktok: "https://tiktok.com/@bingbloom",
-  reddit: "https://reddit.com/r/bingbloom",
-  telegram: "https://t.me/bingbloom",
-  discord: "https://discord.gg/bingbloom",
+  twitter: "https://twitter.com/cinider",
+  instagram: "https://instagram.com/cinider",
+  tiktok: "https://tiktok.com/@cinider",
+  reddit: "https://reddit.com/r/cinider",
+  telegram: "https://t.me/cinider",
+  discord: "https://discord.gg/cinider",
 } as const;
 
 export const organizationWithSocialsSchema = () => ({
   "@type": "Organization",
-  name: "MovieBox",
+  name: "Cinider",
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
   sameAs: Object.values(SOCIAL_LINKS),
@@ -41,7 +41,7 @@ export const organizationWithSocialsSchema = () => ({
 
 export const softwareApplicationSchema = () => ({
   "@type": "SoftwareApplication",
-  name: "MovieBox",
+  name: "Cinider",
   operatingSystem: "Android",
   applicationCategory: "MultimediaApplication",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -111,5 +111,5 @@ export const articleSchema = (a: {
   description: a.description,
   image: a.image,
   datePublished: a.datePublished,
-  author: { "@type": "Organization", name: a.author || "MovieBox" },
+  author: { "@type": "Organization", name: a.author || "Cinider" },
 });
