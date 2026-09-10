@@ -23,7 +23,7 @@ const WhatsAppIcon = () => (
 
 const socials = [
   { name: "TikTok", handle: "@bing_bloom", url: "https://www.tiktok.com/@bing_bloom", Icon: TikTokIcon, bg: "linear-gradient(135deg,#25F4EE 0%,#000 50%,#FE2C55 100%)" },
-  { name: "Instagram", handle: "@bingbloom.co", url: "https://instagram.com/bingbloom.co", Icon: InstagramIcon, bg: "linear-gradient(135deg,#F58529 0%,#DD2A7B 40%,#8134AF 70%,#515BD4 100%)" },
+  { name: "Instagram", handle: "@cinider", url: "https://instagram.com/cinider", Icon: InstagramIcon, bg: "linear-gradient(135deg,#F58529 0%,#DD2A7B 40%,#8134AF 70%,#515BD4 100%)" },
   { name: "WhatsApp", handle: "Cinider channel", url: "https://whatsapp.com/channel/0029VbD2CdHEwEjtJ5Utbo2n", Icon: WhatsAppIcon, bg: "linear-gradient(135deg,#25D366 0%,#128C7E 100%)" },
 ];
 
