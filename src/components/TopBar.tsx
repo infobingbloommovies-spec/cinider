@@ -69,14 +69,19 @@ const TopBar = () => {
           </button>
 
           {/* Logo */}
-          <Link to="/home" className="flex md:hidden items-center gap-1.5 flex-shrink-0">
+          <Link to="/home" className="flex md:hidden items-center gap-2 flex-shrink-0">
             <img
               src={"/logo-compact.png"}
               alt="Cinider"
-              className="h-7 w-7"
+              className="h-8 w-8 object-contain"
               style={{ filter: "drop-shadow(0 0 8px rgba(242,52,95,0.55))" }}
             />
-            <span className="hidden sm:inline text-base font-extrabold text-gradient-bb tracking-tight">Cinider</span>
+            <span className="flex flex-col leading-none">
+              <span className="text-[17px] font-extrabold tracking-tight text-foreground">
+                Cin<span className="text-primary">ider</span>
+              </span>
+              <span className="text-[9px] text-muted-foreground mt-0.5">box of movies &amp; shows</span>
+            </span>
           </Link>
 
           {/* Desktop search input */}
