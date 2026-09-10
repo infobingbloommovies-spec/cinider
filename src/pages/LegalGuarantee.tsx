@@ -22,7 +22,7 @@ const sections = [
     "Report issues and receive support",
   ]},
   { heading: "Limitation of Liability", paragraphs: ["To the fullest extent permitted by law, Cinider Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the service."] },
-  { heading: "Questions?", paragraphs: ["Contact legal@bingbloom.com."] },
+  { heading: "Questions?", paragraphs: ["Contact legal@cinider.com."] },
 ];
 export default function LegalGuarantee() {
   return <LegalPage title="Legal Guarantee" description="Cinider's commitments on service quality, content, privacy and user rights." intro="Cinider is committed to providing a reliable, legal, and transparent streaming service. Here's what we guarantee to our users." sections={sections} />;

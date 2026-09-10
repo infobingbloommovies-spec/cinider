@@ -13,7 +13,7 @@ const sections = [
     { title: "Marketing & Growth", bullets: ["Growth Marketer", "Social Media Manager", "Community Manager"] },
     { title: "Customer Experience", bullets: ["Support Specialist", "User Feedback Analyst"] },
   ]},
-  { heading: "How to Apply", paragraphs: ["Send your resume and a brief introduction to jobs@bingbloom.com. Include the position title in the subject line."] },
+  { heading: "How to Apply", paragraphs: ["Send your resume and a brief introduction to jobs@cinider.com. Include the position title in the subject line."] },
   { heading: "Remote Work", paragraphs: ["Cinider is a remote-first company with team members across the globe."] },
   { heading: "Diversity and Inclusion", paragraphs: ["We welcome applicants from all backgrounds, regardless of race, color, religion, gender, sexual orientation, national origin, age, disability, or veteran status."] },
 ];

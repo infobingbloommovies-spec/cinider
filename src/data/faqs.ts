@@ -111,7 +111,7 @@ export const FAQS: FaqEntry[] = [
   { category: "App", q: "How do I update Cinider?", a: `Downloads at /install are always the latest build. The app also auto-updates on open.` },
   { category: "App", q: "Does Cinider drain my battery?", a: `${B} is optimized for mobile — background sync is disabled by default to save battery.` },
   { category: "App", q: "How do I clear cache in Cinider?", a: `Settings → Storage → Clear cache inside the ${B} app.` },
-  { category: "App", q: "How do I contact Cinider support?", a: `Email hello.bingbloom@gmail.com or open /contact on ${B}.` },
+  { category: "App", q: "How do I contact Cinider support?", a: `Email support@cinider.com or open /contact on ${B}.` },
 
   // ===== LEGAL / ACCOUNT (91-100) =====
   { category: "Legal", q: "Is Cinider legal?", a: `${B} indexes publicly available streams (like IPTV-org and TMDB) and does not host copyrighted material itself.` },
@@ -122,6 +122,6 @@ export const FAQS: FaqEntry[] = [
   { category: "Legal", q: "Can I use Cinider in India?", a: `Yes — ${B} works in India and includes a large Bollywood library.` },
   { category: "Legal", q: "Can I use Cinider in Kenya?", a: `Yes. ${B} has a curated Kenyan movies and channels section.` },
   { category: "Account", q: "How do I create a Cinider account?", a: `An account is optional. Sign up from the profile menu to sync watchlists across devices on ${B}.` },
-  { category: "Account", q: "How do I delete my Cinider account?", a: `Open Settings → Account → Delete inside ${B}, or email hello.bingbloom@gmail.com.` },
+  { category: "Account", q: "How do I delete my Cinider account?", a: `Open Settings → Account → Delete inside ${B}, or email support@cinider.com.` },
   { category: "Account", q: "How do I recover my Cinider password?", a: `Use "Forgot password" on the sign-in screen. ${B} emails a reset link within a minute.` },
 ];

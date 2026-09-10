@@ -14,7 +14,7 @@ const sections = [
   ]},
   { heading: "Account & Settings", groups: [
     { title: "How do I create an account?", paragraphs: ["Tap Sign In, enter your phone number, and verify the one-time code we text you. That's it — you're in."] },
-    { title: "I lost access to my phone number.", paragraphs: ["Contact support@bingbloom.com from the email you originally used and we'll help recover access."] },
+    { title: "I lost access to my phone number.", paragraphs: ["Contact support@cinider.com from the email you originally used and we'll help recover access."] },
     { title: "How do I update my account information?", paragraphs: ["Go to your Profile page, then Settings, to update notification preferences and your display name."] },
   ]},
   { heading: "Troubleshooting", groups: [
@@ -25,7 +25,7 @@ const sections = [
   { heading: "Content & Features", groups: [
     { title: "What content does Cinider offer?", paragraphs: ["Movies, TV series, live TV, anime, music videos and podcasts — from Hollywood blockbusters to indie films and the latest episodes."] },
     { title: "How often is new content added?", paragraphs: ["New content is added daily. Check the New Releases row regularly to stay updated."] },
-    { title: "Can I request a movie or TV show?", paragraphs: ["Absolutely. Email hello.bingbloom@gmail.com and we review every suggestion."] },
+    { title: "Can I request a movie or TV show?", paragraphs: ["Absolutely. Email support@cinider.com and we review every suggestion."] },
   ]},
   { heading: "Billing & Payments", groups: [
     { title: "Is Cinider really free?", paragraphs: ["Yes — 100% free. Revenue comes from non-intrusive banner advertisements."] },
@@ -33,7 +33,7 @@ const sections = [
   ]},
   { heading: "Privacy & Legal", groups: [
     { title: "How does Cinider use my data?", paragraphs: ["See our Privacy Policy for detailed information on how we collect, use and protect your personal information."] },
-    { title: "How do I delete my account?", paragraphs: ["Email support@bingbloom.com and our team will process the deletion."] },
+    { title: "How do I delete my account?", paragraphs: ["Email support@cinider.com and our team will process the deletion."] },
   ]},
 ];
 

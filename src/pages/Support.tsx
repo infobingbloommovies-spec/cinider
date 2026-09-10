@@ -6,7 +6,7 @@ const FAQS = [
   { q: "Is Cinider free?", a: "Yes. Cinider is free to use and supported by ads." },
   { q: "Can I download movies for offline?", a: "Yes — use the Download button on any title to save it for offline." },
   { q: "How do I install the Android app?", a: "Visit /install and tap Install. Allow installation from unknown sources if prompted." },
-  { q: "Where do I report a problem?", a: "Send an email to info.bingbloom@gmail.com or use the form on /contact." },
+  { q: "Where do I report a problem?", a: "Send an email to support@cinider.com or use the form on /contact." },
 ];
 
 const Support = () => (
@@ -25,7 +25,7 @@ const Support = () => (
         ))}
       </div>
 
-      <Link to="/contact" className="mt-5 inline-block px-5 py-3 rounded-xl text-white font-semibold" style={{ background: "#FA6A1E" }}>
+      <Link to="/contact" className="mt-5 inline-block px-5 py-3 rounded-xl text-white font-semibold" style={{ background: "#F2345F" }}>
         Contact Support
       </Link>
     </div>

@@ -35,14 +35,14 @@ const StepProgress = ({ current, total = 5, showBack = true, backTo }: Props) =>
               <div
                 className={`w-7 h-7 rounded-full grid place-items-center text-[11px] font-bold border ${
                   active
-                    ? "text-white border-[#FA6A1E] bg-[#FA6A1E]/15"
+                    ? "text-white border-[#F2345F] bg-[#F2345F]/15"
                     : done
-                    ? "text-white border-[#FA6A1E] bg-[#FA6A1E]"
+                    ? "text-white border-[#F2345F] bg-[#F2345F]"
                     : "text-white/40 border-white/20 bg-transparent"
                 }`}
                 style={
                   active
-                    ? { boxShadow: "0 0 12px rgba(250,106,30,0.7)" }
+                    ? { boxShadow: "0 0 12px rgba(242,52,95,0.7)" }
                     : undefined
                 }
               >
@@ -50,7 +50,7 @@ const StepProgress = ({ current, total = 5, showBack = true, backTo }: Props) =>
               </div>
               {n < total && (
                 <div
-                  className={`w-7 h-px ${n < current ? "bg-[#FA6A1E]" : "bg-white/15"}`}
+                  className={`w-7 h-px ${n < current ? "bg-[#F2345F]" : "bg-white/15"}`}
                 />
               )}
             </div>

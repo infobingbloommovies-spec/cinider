@@ -8,9 +8,9 @@
    MASTER APP STYLE VARIABLES — Cinider theme
    ========================================== */
 :root {
-  --bg-pure: #0B0806;
+  --bg-pure: #0B0608;
   --bg-card: #1A1210;
-  --accent: #fa6a1e;
+  --accent: #f2345f;
   --text-main: #ffffff;
   --text-muted: #a3a3a3;
 }
@@ -18,48 +18,48 @@
 @layer base {
   :root {
     /* Cinider warm cinematic palette — orange→red gradient on near-black */
-    --background: 20 30% 4%;
+    --background: 340 25% 4%;
     --foreground: 0 0% 100%;
-    --card: 18 26% 8%;
+    --card: 340 18% 8%;
     --card-foreground: 0 0% 90%;
-    --popover: 18 26% 9%;
+    --popover: 340 18% 9%;
     --popover-foreground: 0 0% 95%;
-    --primary: 21 96% 55%;             /* #FA6A1E */
+    --primary: 347 88% 58%;             /* #F2345F */
     --primary-foreground: 0 0% 100%;
-    --secondary: 18 24% 12%;
+    --secondary: 340 15% 12%;
     --secondary-foreground: 0 0% 95%;
-    --muted: 18 22% 11%;
+    --muted: 340 14% 11%;
     --muted-foreground: 0 0% 64%;
-    --accent: 38 100% 55%;             /* #FFA71A */
-    --accent-foreground: 20 30% 6%;
+    --accent: 24 100% 55%;             /* #FF7A1A */
+    --accent-foreground: 340 25% 6%;
     --destructive: 8 84% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 20 20% 16%;
-    --input: 20 20% 15%;
-    --ring: 21 96% 55%;
+    --border: 340 12% 16%;
+    --input: 340 12% 15%;
+    --ring: 347 88% 58%;
     --radius: 0.75rem;
 
-    --surface: 20 26% 6%;
-    --surface-2: 18 24% 12%;
+    --surface: 340 20% 6%;
+    --surface-2: 340 15% 12%;
 
     /* Legacy bb tokens — all aliased to the Cinider orange for compat */
-    --bb-purple: 21 96% 55%;
-    --bb-cyan: 38 100% 55%;
-    --bb-pink: 21 96% 55%;
-    --bb-gold: 38 100% 55%;
-    --bb-indigo: 21 96% 55%;
-    --bb-emerald: 38 100% 55%;
+    --bb-purple: 347 88% 58%;
+    --bb-cyan: 24 100% 55%;
+    --bb-pink: 347 88% 58%;
+    --bb-gold: 24 100% 55%;
+    --bb-indigo: 347 88% 58%;
+    --bb-emerald: 24 100% 55%;
     --bb-rose: 8 84% 55%;
-    --bb-amber: 38 100% 55%;
+    --bb-amber: 24 100% 55%;
 
-    --sidebar-background: 20 28% 5%;
+    --sidebar-background: 340 22% 5%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 21 96% 55%;
+    --sidebar-primary: 347 88% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 18 24% 13%;
+    --sidebar-accent: 340 15% 13%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 20 20% 16%;
-    --sidebar-ring: 21 96% 55%;
+    --sidebar-border: 340 12% 16%;
+    --sidebar-ring: 347 88% 58%;
   }
 
 
@@ -70,19 +70,19 @@
     --card-foreground: 0 0% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 8%;
-    --primary: 21 96% 55%;
+    --primary: 347 88% 58%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 93%;
     --secondary-foreground: 0 0% 8%;
     --muted: 0 0% 95%;
     --muted-foreground: 0 0% 40%;
-    --accent: 38 100% 55%;
+    --accent: 24 100% 55%;
     --accent-foreground: 220 50% 6%;
     --destructive: 8 84% 55%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 21 96% 55%;
+    --ring: 347 88% 58%;
     --surface: 0 0% 96%;
     --surface-2: 0 0% 92%;
   }
@@ -120,7 +120,7 @@
 
   .bg-app {
     background:
-      radial-gradient(ellipse at top, hsla(21, 96%, 55%, 0.08), transparent 60%),
+      radial-gradient(ellipse at top, hsla(347, 88%, 58%, 0.08), transparent 60%),
       hsl(var(--background));
   }
   .bg-surface { background-color: hsl(var(--surface)); }
@@ -142,50 +142,50 @@
 
   /* Compact Cinider poster used by TmdbCard hover */
   .poster-hover-glow:hover {
-    box-shadow: 0 15px 30px rgba(250, 106, 30, 0.30);
-    border-color: #FA6A1E;
+    box-shadow: 0 15px 30px rgba(242,52,95, 0.30);
+    border-color: #F2345F;
   }
 
   /* Back-compat: kept so existing imports don't break */
   .card-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
-  .card-hover:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(250,106,30,0.25); z-index: 10; }
+  .card-hover:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(242,52,95,0.25); z-index: 10; }
   .gradient-bb,
   .gradient-bb-warm,
   .gradient-bb-gold,
-  .gradient-bb-emerald { background: linear-gradient(135deg, hsl(21 96% 55%), hsl(38 100% 55%)); }
+  .gradient-bb-emerald { background: linear-gradient(135deg, hsl(347 88% 58%), hsl(24 100% 55%)); }
   .text-gradient-bb {
-    background: linear-gradient(135deg, hsl(38 100% 60%) 0%, hsl(21 96% 58%) 100%);
+    background: linear-gradient(135deg, hsl(24 100% 60%) 0%, hsl(347 88% 58%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   .glass {
-    background: hsla(20, 26%, 8%, 0.72);
+    background: hsla(340, 20%, 8%, 0.72);
     backdrop-filter: blur(16px);
-    border: 1px solid hsla(21, 80%, 60%, 0.18);
+    border: 1px solid hsla(347, 80%, 60%, 0.18);
   }
   .glass-light {
-    background: hsla(18, 24%, 12%, 0.55);
+    background: hsla(340, 15%, 12%, 0.55);
     backdrop-filter: blur(12px);
   }
   .glow-purple,
   .glow-cyan,
-  .glow-bb { box-shadow: 0 0 24px hsla(21, 96%, 55%, 0.45); }
+  .glow-bb { box-shadow: 0 0 24px hsla(347, 88%, 58%, 0.45); }
 }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 hsla(21, 96%, 55%, 0.4); }
-  50% { box-shadow: 0 0 0 8px hsla(21, 96%, 55%, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 hsla(347, 88%, 58%, 0.4); }
+  50% { box-shadow: 0 0 0 8px hsla(347, 88%, 58%, 0); }
 }
 
 @keyframes neonPulse {
-  0%, 100% { box-shadow: 0 0 14px 2px rgba(250,106,30,0.55), 0 0 30px 4px rgba(250,106,30,0.35), inset 0 0 12px rgba(250,106,30,0.35); }
-  50%      { box-shadow: 0 0 22px 4px rgba(250,106,30,0.85), 0 0 46px 8px rgba(250,106,30,0.55), inset 0 0 18px rgba(250,106,30,0.5); }
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(242,52,95,0.55), 0 0 30px 4px rgba(242,52,95,0.35), inset 0 0 12px rgba(242,52,95,0.35); }
+  50%      { box-shadow: 0 0 22px 4px rgba(242,52,95,0.85), 0 0 46px 8px rgba(242,52,95,0.55), inset 0 0 18px rgba(242,52,95,0.5); }
 }
 .neon-playing {
   animation: neonPulse 1.8s ease-in-out infinite;
-  border: 1.5px solid rgba(250,106,30,0.85);
+  border: 1.5px solid rgba(242,52,95,0.85);
 }
 
 /* Player fullscreen: ensure the iframe fills the entire viewport when the

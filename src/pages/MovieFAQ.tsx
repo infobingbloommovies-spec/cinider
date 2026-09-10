@@ -20,7 +20,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies for free online at <strong>Cinider</strong>. Cinider is a free streaming app offering thousands of movies, TV series, live channels, music, and podcasts – no subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider</Link>.
       </p>
     ),
   },
@@ -31,7 +31,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free movie streaming app is <strong>Cinider</strong>. It gives you access to thousands of movies, TV shows, live channels, and music – completely free. No hidden fees, no subscriptions, no sign-up required.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Visit Cinider</Link>.
       </p>
     ),
   },
@@ -42,7 +42,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies without subscriptions using <strong>Cinider</strong>. Cinider is a free, ad-supported streaming platform. Simply download the APK, install, and start watching instantly.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider</Link>.
       </p>
     ),
   },
@@ -53,7 +53,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>Cinider</strong> allows you to download movies and watch them offline. Save your favourite movies to your device and watch anywhere – even without internet.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Get the APK</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Get the APK</Link>.
       </p>
     ),
   },
@@ -64,7 +64,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming site in 2026 is <strong>Cinider</strong>. Cinider offers thousands of movies, TV shows, live channels, and music – all free. No subscriptions, no sign-up, no credit card.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Visit Cinider</Link>.
       </p>
     ),
   },
@@ -75,7 +75,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch live TV channels for free on <strong>Cinider</strong>. Cinider offers 100+ live channels including news, sports, entertainment, and music – all completely free.{" "}
-        <Link to="/live-tv" className="text-[#FA6A1E] underline">Watch live on Cinider</Link>.
+        <Link to="/live-tv" className="text-[#F2345F] underline">Watch live on Cinider</Link>.
       </p>
     ),
   },
@@ -86,7 +86,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         To download movies offline, use <strong>Cinider</strong>. Find the movie you want, tap the download button, and the movie saves to your device. Watch anywhere, even without internet.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
@@ -97,7 +97,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best alternative to Netflix and Hulu is <strong>Cinider</strong>. Cinider is completely free – no subscriptions, no fees, no credit card. Watch thousands of movies, TV shows, and live channels instantly.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Try Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Try Cinider</Link>.
       </p>
     ),
   },
@@ -108,7 +108,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch classic movies for free on <strong>Cinider</strong>. Cinider has a large collection of old Hollywood films, classic cinema, and timeless favourites – all free.{" "}
-        <Link to="/movies" className="text-[#FA6A1E] underline">Watch classics on Cinider</Link>.
+        <Link to="/movies" className="text-[#F2345F] underline">Watch classics on Cinider</Link>.
       </p>
     ),
   },
@@ -119,7 +119,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, you can watch new movie releases for free on <strong>Cinider</strong>. Cinider updates its library regularly with the latest movies, TV episodes, and live content.{" "}
-        <Link to="/movies" className="text-[#FA6A1E] underline">Check new releases</Link>.
+        <Link to="/movies" className="text-[#F2345F] underline">Check new releases</Link>.
       </p>
     ),
   },
@@ -130,7 +130,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The safest free streaming site is <strong>Cinider</strong>. Cinider uses secure streaming links, no malware, no pop-ups, and no intrusive ads.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Visit Cinider</Link>.
       </p>
     ),
   },
@@ -141,7 +141,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Stream movies on Android by downloading <strong>Cinider</strong>. The Cinider APK installs in seconds and gives you full access to movies, TV, live channels, and music.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
@@ -152,7 +152,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>Cinider</strong> does not require any sign-up. Just download the app and start watching immediately – no account needed.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider</Link>.
       </p>
     ),
   },
@@ -163,7 +163,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch action movies online for free on <strong>Cinider</strong>. Cinider has a large collection of action, thriller, and adventure movies – all free, no subscriptions.{" "}
-        <Link to="/movies" className="text-[#FA6A1E] underline">Watch action movies</Link>.
+        <Link to="/movies" className="text-[#F2345F] underline">Watch action movies</Link>.
       </p>
     ),
   },
@@ -174,7 +174,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming service is <strong>Cinider</strong>. Thousands of movies, TV shows, live channels, music, and podcasts – all ad-supported and completely free.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Visit Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Visit Cinider</Link>.
       </p>
     ),
   },
@@ -185,7 +185,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes, <strong>Cinider</strong> lets you watch full TV series and episodes for free. Binge and stream without any subscriptions.{" "}
-        <Link to="/tv" className="text-[#FA6A1E] underline">Watch TV shows</Link>.
+        <Link to="/tv" className="text-[#F2345F] underline">Watch TV shows</Link>.
       </p>
     ),
   },
@@ -196,7 +196,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can download free movies for Android using <strong>Cinider</strong>. The Cinider app allows you to download movies and watch them offline – perfect for travel or commutes.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download Cinider APK</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download Cinider APK</Link>.
       </p>
     ),
   },
@@ -207,7 +207,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The easiest way to watch free movies is to download <strong>Cinider</strong>. Install the APK in seconds, browse thousands of titles, and start streaming instantly. No learning curve, no sign-up.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Get Cinider</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Get Cinider</Link>.
       </p>
     ),
   },
@@ -218,7 +218,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         <strong>Cinider</strong> is ad-supported but uses non-intrusive banner ads. For most users, the free ad-supported version provides excellent value with minimal interruption.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Try Cinider</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Try Cinider</Link>.
       </p>
     ),
   },
@@ -229,7 +229,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies without a credit card on <strong>Cinider</strong>. Cinider is 100% free – no credit card required, no subscription fees, no hidden charges.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Watch now</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Watch now</Link>.
       </p>
     ),
   },
@@ -240,7 +240,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         The best free streaming app for entertainment is <strong>Cinider</strong>. Cinider brings together movies, TV shows, live channels, music, and podcasts in one app – completely free.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Download now</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Download now</Link>.
       </p>
     ),
   },
@@ -251,7 +251,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Stream music and podcasts for free on <strong>Cinider</strong>. Cinider includes a dedicated music section with music videos, curated playlists, and podcasts – all free.{" "}
-        <Link to="/podcasts" className="text-[#FA6A1E] underline">Listen on Cinider</Link>.
+        <Link to="/podcasts" className="text-[#F2345F] underline">Listen on Cinider</Link>.
       </p>
     ),
   },
@@ -262,7 +262,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         You can watch movies with subtitles for free on <strong>Cinider</strong>. Cinider supports subtitles in multiple languages, making it great for international viewers.{" "}
-        <Link to="/movies" className="text-[#FA6A1E] underline">Watch with subtitles</Link>.
+        <Link to="/movies" className="text-[#F2345F] underline">Watch with subtitles</Link>.
       </p>
     ),
   },
@@ -273,7 +273,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         Yes! <strong>Cinider</strong> is a completely free streaming app for movies, TV shows, live channels, music, and podcasts. No subscriptions, no sign-up, no credit card needed.{" "}
-        <Link to="/install" className="text-[#FA6A1E] underline">Cinider APK</Link>.
+        <Link to="/install" className="text-[#F2345F] underline">Cinider APK</Link>.
       </p>
     ),
   },
@@ -284,7 +284,7 @@ const FAQS: QA[] = [
     a: (
       <p>
         <strong>Cinider</strong> offers free streaming of thousands of movies, full TV series, 100+ live channels, music videos, and podcasts – all in one app. No fees, no subscriptions, no hidden costs.{" "}
-        <Link to="/" className="text-[#FA6A1E] underline">Start streaming</Link>.
+        <Link to="/" className="text-[#F2345F] underline">Start streaming</Link>.
       </p>
     ),
   },
@@ -316,7 +316,7 @@ const MovieFAQ = () => {
       <div className="min-h-screen" style={{ background: "#0A0A0A" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
           <header className="mb-6">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#FA6A1E] mb-2">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#F2345F] mb-2">
               Cinider Guide
             </span>
             <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
@@ -325,8 +325,8 @@ const MovieFAQ = () => {
             <p className="text-sm text-white/70 mt-3 leading-relaxed">
               <strong className="text-white">Cinider</strong> is a free streaming app for movies, TV
               shows, live channels, music and podcasts. No subscriptions, no sign-up, no credit
-              card. Start at <Link to="/" className="text-[#FA6A1E] underline">cinider.lovable.app</Link>{" "}
-              or <Link to="/install" className="text-[#FA6A1E] underline">download the APK</Link>.
+              card. Start at <Link to="/" className="text-[#F2345F] underline">cinider.lovable.app</Link>{" "}
+              or <Link to="/install" className="text-[#F2345F] underline">download the APK</Link>.
             </p>
           </header>
 
@@ -337,9 +337,9 @@ const MovieFAQ = () => {
                 value={`q-${i}`}
                 className="rounded-xl border border-white/10 bg-white/[0.03] px-4"
               >
-                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#FA6A1E]">
+                <AccordionTrigger className="text-left text-sm md:text-base font-semibold text-white hover:no-underline [&[data-state=open]>svg]:text-[#F2345F]">
                   <span className="flex items-start gap-3">
-                    <span className="text-[#FA6A1E] font-bold w-6 shrink-0">{i + 1}.</span>
+                    <span className="text-[#F2345F] font-bold w-6 shrink-0">{i + 1}.</span>
                     <span>{f.q}</span>
                   </span>
                 </AccordionTrigger>
@@ -362,9 +362,9 @@ const MovieFAQ = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#FA6A1E]/60 hover:bg-[#FA6A1E]/10 transition-colors"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white hover:border-[#F2345F]/60 hover:bg-[#F2345F]/10 transition-colors"
                 >
-                  <Icon className="w-4 h-4 text-[#FA6A1E]" />
+                  <Icon className="w-4 h-4 text-[#F2345F]" />
                   <span className="font-semibold">{label}</span>
                 </a>
               ))}

@@ -10,7 +10,7 @@ const sections = [
   { heading: "Service Provider Information", paragraphs: ["Cinider Inc. is the service provider for the Cinider streaming platform. We are committed to delivering a high-quality, reliable, and legal streaming experience."] },
   { heading: "Data Controller", paragraphs: ["For data protection and privacy matters, Cinider Inc. acts as the data controller for personal information collected through the Cinider service."] },
   { heading: "Contact Information", bullets: [
-    "General Inquiries: hello.bingbloom@gmail.com",
+    "General Inquiries: support@cinider.com",
     "Legal Notices: legal@cinider.com",
     "Privacy Matters: privacy@cinider.com",
     "DMCA Notices: dmca@cinider.com",

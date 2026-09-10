@@ -7,7 +7,7 @@ const AppUpdateNotice = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const dismissed = window.localStorage.getItem("bingbloom-update-notice-dismissed");
+    const dismissed = window.localStorage.getItem("cinider-update-notice-dismissed");
     if (dismissed) return;
 
     setVisible(true);
@@ -28,7 +28,7 @@ const AppUpdateNotice = () => {
   };
 
   const dismiss = () => {
-    window.localStorage.setItem("bingbloom-update-notice-dismissed", "true");
+    window.localStorage.setItem("cinider-update-notice-dismissed", "true");
     setVisible(false);
   };
 

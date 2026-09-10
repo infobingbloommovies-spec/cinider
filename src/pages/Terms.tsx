@@ -11,7 +11,7 @@ const sections = [
   { heading: "9. Limitation of Liability", paragraphs: ["To the fullest extent permitted by law, Cinider Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages."] },
   { heading: "10. Governing Law", paragraphs: ["These Terms are governed by the laws of the State of Delaware, USA."] },
   { heading: "11. Changes to Terms", paragraphs: ["We may update these Terms from time to time. Continued use of the service after changes constitutes acceptance."] },
-  { heading: "12. Contact", paragraphs: ["For questions about these Terms, contact us at legal@bingbloom.com."] },
+  { heading: "12. Contact", paragraphs: ["For questions about these Terms, contact us at legal@cinider.com."] },
 ];
 export default function Terms() {
   return <LegalPage title="Terms of Use" description="The legal agreement governing your use of Cinider." updated="June 2026" sections={sections} />;

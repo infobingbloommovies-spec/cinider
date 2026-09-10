@@ -5,7 +5,7 @@ import { Wrench } from "lucide-react";
 
 // Show ONLY today (annual maintenance apology)
 const SHOW_DATE = "2026-07-04";
-const KEY = `bingbloom_maintenance_notice_${SHOW_DATE}`;
+const KEY = `cinider_maintenance_notice_${SHOW_DATE}`;
 
 const MaintenanceNotice = () => {
   const [open, setOpen] = useState(false);

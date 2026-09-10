@@ -4,7 +4,7 @@ import { ChevronLeft, Download, Star, Share2, Shield, Smartphone, Check, Chevron
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
-import apkAsset from "@/assets/bingbloom-app.apk.asset.json";
+import apkAsset from "@/assets/cinider-app.apk.asset.json";
 
 const SCREENSHOTS = [
   "https://image.tmdb.org/t/p/w300/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
@@ -50,7 +50,7 @@ const InstallAppPage = () => {
         </Link>
 
         <div className="flex items-start gap-3 mb-4">
-          <img src={"/logo-compact.png"} alt="Cinider" className="w-14 h-14 rounded-2xl flex-shrink-0 shadow-lg" style={{ filter: "drop-shadow(0 0 14px rgba(250,106,30,0.45))" }} />
+          <img src={"/logo-compact.png"} alt="Cinider" className="w-14 h-14 rounded-2xl flex-shrink-0 shadow-lg" style={{ filter: "drop-shadow(0 0 14px rgba(242,52,95,0.45))" }} />
           <div className="flex-1 min-w-0">
             <h1 className="text-base font-bold text-foreground leading-tight">Cinider</h1>
             <p className="text-[11px] text-primary font-medium">Cinider Studios</p>

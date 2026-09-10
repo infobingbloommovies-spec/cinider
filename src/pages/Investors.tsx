@@ -13,7 +13,7 @@ const sections = [
     "Cross-platform accessibility on any device",
     "Community-driven features like watchlists and social sharing",
   ]},
-  { heading: "Investor Inquiries", paragraphs: ["For investor relations inquiries, please email investors@bingbloom.com."] },
+  { heading: "Investor Inquiries", paragraphs: ["For investor relations inquiries, please email investors@cinider.com."] },
   { heading: "Financial Documents", paragraphs: ["As we continue to grow, we will make financial documents and disclosures available here. Please check back regularly for updates."] },
 ];
 export default function Investors() {
