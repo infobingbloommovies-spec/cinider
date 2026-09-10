@@ -7,7 +7,7 @@ const sections = [
     "Enter the code in your Account → Redeem",
     "Click Redeem — your balance is added immediately",
   ]},
-  { heading: "Need Help?", paragraphs: ["If you're having trouble with your gift card, please contact support@bingbloom.com."] },
+  { heading: "Need Help?", paragraphs: ["If you're having trouble with your gift card, please contact support@cinider.com."] },
 ];
 export default function Redeem() {
   return <LegalPage title="Redeem Gift Cards" description="Redeem your Cinider gift card or promo code." intro="Enter your gift card or promo code in your account to add credit to your Cinider balance." sections={sections} cta={{ label: "Open Account", href: "/profile" }} />;

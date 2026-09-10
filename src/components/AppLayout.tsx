@@ -16,7 +16,7 @@ interface AppLayoutProps {
 const NO_END_AD = [
   "/my-downloads", "/profile", "/signin", "/welcome", "/onboarding",
   "/faq", "/investors", "/ways-to-watch", "/corporate", "/legal-notices",
-  "/help", "/jobs", "/terms", "/contact", "/only-on-bingbloom",
+  "/help", "/jobs", "/terms", "/contact", "/only-on-cinider",
   "/redeem", "/privacy", "/speed-test", "/ad-choices", "/media",
   "/gift-cards", "/cookie-preferences", "/legal-guarantee", "/follow-us",
   "/install", "/search",

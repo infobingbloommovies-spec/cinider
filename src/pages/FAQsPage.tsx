@@ -69,7 +69,7 @@ const FAQsPage = () => {
         <div className="mt-8 rounded-xl border border-white/10 bg-[#141414] p-4">
           <h2 className="text-sm font-bold text-white mb-2">Still have questions?</h2>
           <p className="text-[12px] text-white/70">
-            Email <a href="mailto:hello.bingbloom@gmail.com" className="text-[#FA6A1E] hover:underline">hello.bingbloom@gmail.com</a> or open the{" "}
+            Email <a href="mailto:support@cinider.com" className="text-[#FA6A1E] hover:underline">support@cinider.com</a> or open the{" "}
             <Link to="/contact" className="text-[#FA6A1E] hover:underline">contact page</Link>. See also the{" "}
             <Link to="/movie-faq" className="text-[#FA6A1E] hover:underline">Movie FAQ</Link>.
           </p>

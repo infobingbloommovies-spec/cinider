@@ -15,7 +15,7 @@ const sections = [
   { heading: "Data Security", paragraphs: ["We implement reasonable administrative, logical, physical, and managerial measures to safeguard your information."] },
   { heading: "Data Retention", paragraphs: ["We keep your personal information only as long as necessary for the purposes we collected it for."] },
   { heading: "Your Rights", bullets: ["Access information we hold about you", "Request correction of inaccurate information", "Request deletion of your information", "Opt out of marketing communications"] },
-  { heading: "Contact Us", paragraphs: ["For privacy questions or to exercise your rights, contact privacy@bingbloom.com."] },
+  { heading: "Contact Us", paragraphs: ["For privacy questions or to exercise your rights, contact privacy@cinider.com."] },
 ];
 export default function PrivacyPage() {
   return <LegalPage title="Privacy Policy" description="How Cinider collects, uses and protects your personal information." updated="June 2026" sections={sections} />;

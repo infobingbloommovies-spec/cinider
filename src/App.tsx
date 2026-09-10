@@ -82,7 +82,7 @@ const queryClient = new QueryClient({
 
 const persister = createSyncStoragePersister({
   storage: typeof window !== "undefined" ? window.localStorage : undefined,
-  key: "moviebox-query-cache",
+  key: "cinider-query-cache",
   throttleTime: 1000,
 });
 
@@ -90,7 +90,7 @@ const persister = createSyncStoragePersister({
 // (a stuck restore would leave every list empty).
 if (typeof window !== "undefined") {
   try {
-    window.localStorage.removeItem("bingbloom-query-cache"); // legacy cache from the proxy era
+    window.localStorage.removeItem("cinider-query-cache"); // legacy cache from the proxy era
     persistQueryClient({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       queryClient: queryClient as any,
@@ -106,12 +106,12 @@ if (typeof window !== "undefined") {
 const App = () => {
   useEffect(() => {
     const sendNativeUpdateNotice = async () => {
-      const dismissed = window.localStorage.getItem("bingbloom-native-notice-sent");
+      const dismissed = window.localStorage.getItem("cinider-native-notice-sent");
       if (dismissed) return;
 
       try {
         await LocalNotifications.createChannel({
-          id: "bingbloom-updates",
+          id: "cinider-updates",
           name: "Cinider updates",
           importance: 5,
           visibility: 1,
@@ -130,10 +130,10 @@ const App = () => {
               },
             ],
           });
-          window.localStorage.setItem("bingbloom-native-notice-sent", "true");
+          window.localStorage.setItem("cinider-native-notice-sent", "true");
         }
       } catch {
-        window.localStorage.setItem("bingbloom-native-notice-sent", "true");
+        window.localStorage.setItem("cinider-native-notice-sent", "true");
       }
     };
 

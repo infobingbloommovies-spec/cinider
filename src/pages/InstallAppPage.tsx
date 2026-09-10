@@ -4,7 +4,7 @@ import { ChevronLeft, Download, Star, Share2, Shield, Smartphone, Check, Chevron
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
-import apkAsset from "@/assets/bingbloom-app.apk.asset.json";
+import apkAsset from "@/assets/cinider-app.apk.asset.json";
 
 const SCREENSHOTS = [
   "https://image.tmdb.org/t/p/w300/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",

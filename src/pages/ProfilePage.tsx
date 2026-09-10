@@ -105,13 +105,13 @@ const ProfilePage = () => {
           })}
 
           <a
-            href="mailto:hello.bingbloom@gmail.com"
+            href="mailto:support@cinider.com"
             className="w-full flex items-center gap-3 p-3 bg-card rounded-xl hover:bg-secondary transition-colors border border-border/30"
           >
             <Mail className="w-4 h-4 text-primary" />
             <div className="flex-1 text-left">
               <p className="text-xs font-medium text-foreground">Contact Us</p>
-              <p className="text-[10px] text-muted-foreground">hello.bingbloom@gmail.com</p>
+              <p className="text-[10px] text-muted-foreground">support@cinider.com</p>
             </div>
             <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           </a>

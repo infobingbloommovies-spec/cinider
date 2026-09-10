@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 const CHANNEL_URL = "https://whatsapp.com/channel/0029VbD2CdHEwEjtJ5Utbo2n";
-const STORAGE_KEY = "bingbloom-whatsapp-popup-dismissed";
+const STORAGE_KEY = "cinider-whatsapp-popup-dismissed";
 const SHOW_AFTER_MS = 4000;
 const REMIND_AFTER_MS = 1000 * 60 * 60 * 24 * 3; // 3 days
 

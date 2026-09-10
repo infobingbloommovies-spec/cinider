@@ -50,8 +50,8 @@ const COLS = [
 const Footer = () => (
   <footer className="border-t border-white/10 bg-black/95 text-white/55 pb-20 md:pb-6">
     <div className="max-w-6xl mx-auto px-5 pt-4">
-      <a href="mailto:hello.bingbloom@gmail.com" className="text-[12px] underline hover:text-white">
-        Questions? Email hello.bingbloom@gmail.com
+      <a href="mailto:support@cinider.com" className="text-[12px] underline hover:text-white">
+        Questions? Email support@cinider.com
       </a>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-5 mt-5 text-[12px]">
