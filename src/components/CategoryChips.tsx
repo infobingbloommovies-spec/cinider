@@ -28,7 +28,7 @@ const CategoryChips = () => {
               to={c.to}
               className={`shrink-0 rounded-xl border px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 ${
                 active
-                  ? "border-primary bg-gradient-to-br from-primary to-destructive text-primary-foreground shadow-[0_8px_25px_rgba(250,106,30,0.4)]"
+                  ? "border-primary bg-gradient-to-br from-primary to-destructive text-primary-foreground shadow-[0_8px_25px_rgba(242,52,95,0.4)]"
                   : "border-primary/30 bg-primary/10 text-foreground/80 hover:border-primary hover:bg-primary/20 hover:text-primary"
               }`}
             >

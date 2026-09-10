@@ -15,7 +15,7 @@ const DownloadConfirmDialog = ({ open, onOpenChange, title, url, onContinue }: P
       <DialogContent className="max-w-sm bg-[#0f0f10] border-white/10 text-white">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <ShieldAlert className="w-4 h-4 text-[#FA6A1E]" />
+            <ShieldAlert className="w-4 h-4 text-[#F2345F]" />
             <DialogTitle className="text-sm font-bold">You're leaving Cinider</DialogTitle>
           </div>
           <DialogDescription className="text-[11px] text-white/65 leading-relaxed">
@@ -36,7 +36,7 @@ const DownloadConfirmDialog = ({ open, onOpenChange, title, url, onContinue }: P
           <button
             onClick={onContinue}
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-bold text-white hover:opacity-90"
-            style={{ background: "#FA6A1E" }}
+            style={{ background: "#F2345F" }}
           >
             Continue <ExternalLink className="w-3 h-3" />
           </button>

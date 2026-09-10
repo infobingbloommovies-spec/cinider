@@ -55,7 +55,7 @@ const SideNav = () => (
         src="/logo-compact.png"
         alt="Cinider"
         className="h-8 w-8"
-        style={{ filter: "drop-shadow(0 0 8px rgba(250,106,30,0.55))" }}
+        style={{ filter: "drop-shadow(0 0 8px rgba(242,52,95,0.55))" }}
       />
       <span className="text-base font-extrabold text-gradient-bb tracking-tight">Cinider</span>
     </Link>
