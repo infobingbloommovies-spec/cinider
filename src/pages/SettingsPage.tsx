@@ -1,9 +1,11 @@
-import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Lock, Info, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Lock, Info, Trash2, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 import { useSettings, AppSettings } from "@/hooks/useSettings";
+import { getMellowTelConsent, MELLOWTEL_CONSENT_EVENT, setMellowTelConsent } from "@/lib/mellowtel";
 
 interface SettingToggleProps {
   icon: React.ElementType;
@@ -65,6 +67,13 @@ const SettingSelect = ({ icon: Icon, label, description, value, options, onChang
 
 const SettingsPage = () => {
   const { settings, update } = useSettings();
+  const [supportsCinider, setSupportsCinider] = useState(() => getMellowTelConsent() === "accepted");
+
+  useEffect(() => {
+    const sync = () => setSupportsCinider(getMellowTelConsent() === "accepted");
+    window.addEventListener(MELLOWTEL_CONSENT_EVENT, sync);
+    return () => window.removeEventListener(MELLOWTEL_CONSENT_EVENT, sync);
+  }, []);
 
   const set = <K extends keyof AppSettings>(key: K, label: string) => (val: AppSettings[K]) => {
     update(key, val);
@@ -75,6 +84,12 @@ const SettingsPage = () => {
     if ('caches' in window) { caches.keys().then(names => names.forEach(n => caches.delete(n))); }
     localStorage.removeItem("continue_watching");
     toast.success("Cache cleared");
+  };
+
+  const updateSupport = (enabled: boolean) => {
+    setMellowTelConsent(enabled ? "accepted" : "declined");
+    setSupportsCinider(enabled);
+    toast.success(enabled ? "Support sharing enabled" : "Support sharing disabled");
   };
 
   return (
@@ -104,6 +119,15 @@ const SettingsPage = () => {
           <SettingToggle icon={Clock} label="Watch History" description="Save viewing history" value={settings.history} onChange={set("history", "History")} />
           <SettingToggle icon={Shield} label="Parental Controls" description="Restrict mature content" value={settings.parentalControl} onChange={set("parentalControl", "Parental controls")} />
           <SettingSelect icon={Globe} label="Language" description="Display language" value={settings.language} options={["English", "Spanish", "French", "German", "Japanese", "Korean"]} onChange={set("language", "Language")} />
+
+          <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Support Cinider</p>
+          <SettingToggle
+            icon={Zap}
+            label="Support Cinider"
+            description="Share a small amount of unused bandwidth through MellowTel"
+            value={supportsCinider}
+            onChange={updateSupport}
+          />
 
           <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Storage</p>
           <button onClick={clearCache} className="w-full flex items-center gap-3 p-3 rounded-xl bg-card hover:bg-destructive/10 transition-colors border border-border/30">
