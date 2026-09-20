@@ -3,8 +3,6 @@ import {
   Home, Film, Tv, Clapperboard, Palette, Camera, Radio, Mic2,
   Download, Bookmark, Heart, Settings, Library, Search,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { openMellowTelConsent } from "@/lib/mellowtel";
 
 const browse = [
   { to: "/home", label: "Home", icon: Home },
@@ -52,28 +50,15 @@ const Group = ({ title, items }: { title: string; items: typeof browse }) => (
 /** Fixed desktop sidebar shell — streaming-platform navigation. */
 const SideNav = () => (
   <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-40 w-[220px] flex-col border-r border-primary/20 bg-gradient-to-b from-background to-surface-2">
-    <div className="flex h-14 items-center gap-2 border-b border-border/60 px-4">
-      <Link to="/home" className="flex min-w-0 flex-1 items-center gap-2">
-        <img
-          src="/logo-compact.png"
-          alt="Cinider"
-          className="h-8 w-8"
-          style={{ filter: "drop-shadow(0 0 8px rgba(242,52,95,0.55))" }}
-        />
-        <span className="text-base font-extrabold text-gradient-bb tracking-tight">Cinider</span>
-      </Link>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        onClick={openMellowTelConsent}
-        aria-label="Support Cinider with MellowTel"
-        title="Support Cinider"
-        className="h-8 w-8 flex-none rounded-full p-1.5"
-      >
-        <img src="https://cdn.mellow.tel/assets/icon-light.png" alt="" className="h-5 w-5 object-contain" />
-      </Button>
-    </div>
+    <Link to="/home" className="flex items-center gap-2 px-4 h-14 border-b border-border/60">
+      <img
+        src="/logo-compact.png"
+        alt="Cinider"
+        className="h-8 w-8"
+        style={{ filter: "drop-shadow(0 0 8px rgba(242,52,95,0.55))" }}
+      />
+      <span className="text-base font-extrabold text-gradient-bb tracking-tight">Cinider</span>
+    </Link>
     <nav className="flex-1 overflow-y-auto scrollbar-hide px-2 py-3">
       <Group title="Browse" items={browse} />
       <Group title="Your Stuff" items={yours} />

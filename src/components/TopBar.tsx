@@ -2,8 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Search, X, Menu, Home, Film, Tv, Clapperboard, Radio, Palette, Camera, User, Mic2, Bookmark, Heart, Settings, Shield, Download } from "lucide-react";
 import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
-import { Button } from "@/components/ui/button";
-import { openMellowTelConsent } from "@/lib/mellowtel";
 
 const primaryNav = [
   { to: "/home", label: "Home", icon: Home },
@@ -85,17 +83,6 @@ const TopBar = () => {
               <span className="text-[9px] text-muted-foreground mt-0.5">box of movies &amp; shows</span>
             </span>
           </Link>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={openMellowTelConsent}
-            aria-label="Support Cinider with MellowTel"
-            title="Support Cinider"
-            className="md:hidden h-8 w-8 rounded-full p-1.5"
-          >
-            <img src="https://cdn.mellow.tel/assets/icon-light.png" alt="" className="h-5 w-5 object-contain" />
-          </Button>
 
           {/* Desktop search input */}
           <form
