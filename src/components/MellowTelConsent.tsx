@@ -51,7 +51,7 @@ const MellowTelConsent = () => {
       aria-labelledby="mellowtel-consent-title"
     >
       <div className="w-full max-w-[440px] rounded-lg border border-border bg-card p-6 shadow-2xl sm:p-7 animate-in zoom-in-95 slide-in-from-bottom-2 duration-300">
-        <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-full bg-primary/15 text-primary">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
           <Zap className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 id="mellowtel-consent-title" className="mb-2 text-xl font-extrabold text-foreground">
