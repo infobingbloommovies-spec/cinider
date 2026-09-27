@@ -57,7 +57,7 @@ const TopBar = () => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 md:left-[220px] right-0 z-40 transition-colors duration-300 ${bgClass}`}>
+      <header className={`fixed top-0 left-0 md:left-[260px] right-0 z-40 transition-colors duration-300 ${bgClass}`}>
         <div className="flex items-center gap-2 md:gap-3 px-2 md:px-6 h-12 md:h-14 max-w-[1600px] mx-auto">
           {/* Hamburger on the LEFT (mobile) */}
           <button
