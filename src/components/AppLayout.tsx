@@ -39,7 +39,7 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
     <div className="min-h-screen bg-app">
       <SideNav />
       <TopBar />
-      <div className="md:pl-[220px]">
+      <div className="md:pl-[260px]">
         <div className="pt-12 md:pt-14" />
         <main className="pb-16 md:pb-0 max-w-[1600px] mx-auto">
           {children}

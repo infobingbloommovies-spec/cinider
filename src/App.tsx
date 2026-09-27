@@ -8,7 +8,6 @@ import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import OfflineBanner from "@/components/OfflineBanner";
-import WhatsAppPopup from "@/components/WhatsAppPopup";
 
 import MaintenanceNotice from "@/components/MaintenanceNotice";
 
@@ -142,7 +141,6 @@ const App = () => {
 
   return (
   <QueryClientProvider client={queryClient}>
-    <WhatsAppPopup />
     <OfflineBanner />
     <TooltipProvider>
       <Toaster />

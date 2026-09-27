@@ -12,37 +12,27 @@ const SOURCE_PREF_KEY = "cinider:player:source";
 // still typecheck. The value is ignored — sources are picked in the toolbar.
 export type ServerId = "moviebox";
 
-type PlayerSource = "vidsrc" | "111movies" | "videasy";
+type PlayerSource = "cinesrc" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "vidgod" | "filmu" | "vidbolt";
 
-const SOURCES: { id: PlayerSource; label: string }[] = [
-  { id: "vidsrc", label: "VidSrc" },
-  { id: "111movies", label: "111Movies" },
-  { id: "videasy", label: "Videasy" },
-];
+type UrlFn = (t: "movie" | "tv", id: string, s: number, e: number) => string;
+const SOURCE_DEFS: Record<PlayerSource, { name: string; url: UrlFn }> = {
+  cinesrc: { name: "Nova", url: (t, id, s, e) => t === "movie" ? `https://cinesrc.st/embed/movie/${id}` : `https://cinesrc.st/embed/tv/${id}/${s}/${e}` },
+  vidcore: { name: "Crimson", url: (t, id, s, e) => t === "movie" ? `https://vidcore.io/embed/movie/${id}` : `https://vidcore.io/embed/tv/${id}/${s}/${e}` },
+  vidnest: { name: "Helix", url: (t, id, s, e) => t === "movie" ? `https://vidnest.fun/movie/${id}` : `https://vidnest.fun/tv/${id}/${s}/${e}` },
+  vidlink: { name: "Astra", url: (t, id, s, e) => t === "movie" ? `https://vidlink.pro/movie/${id}` : `https://vidlink.pro/tv/${id}/${s}/${e}` },
+  vidsrc: { name: "Ironclad", url: (t, id, s, e) => t === "movie" ? `https://vidsrcme.ru/embed/movie?tmdb=${id}` : `https://vidsrcme.ru/embed/tv?tmdb=${id}&season=${s}&episode=${e}` },
+  vidgod: { name: "Vale", url: (t, id, s, e) => t === "movie" ? `https://vidgod.site/movie/${id}` : `https://vidgod.site/tv/${id}/${s}/${e}` },
+  filmu: { name: "Lumen", url: (t, id, s, e) => t === "movie" ? `https://embed.filmu.in/movie/${id}` : `https://embed.filmu.in/tv/${id}/${s}/${e}` },
+  vidbolt: { name: "Cipher", url: (t, id, s, e) => t === "movie" ? `https://vidbolt.xyz/movie/${id}?theme=9b5cff` : `https://vidbolt.xyz/tv/${id}/${s}/${e}?theme=9b5cff` },
+};
 
-function embedUrl(
-  source: PlayerSource,
-  type: "movie" | "tv",
-  tmdbId: string,
-  season: number,
-  episode: number,
-) {
-  const isTv = type === "tv";
-  switch (source) {
-    case "vidsrc":
-      return isTv
-        ? `https://vidsrc.xyz/embed/tv/${tmdbId}/${season}/${episode}`
-        : `https://vidsrc.xyz/embed/movie/${tmdbId}`;
-    case "111movies":
-      return isTv
-        ? `https://111movies.com/tv/${tmdbId}/${season}/${episode}`
-        : `https://111movies.com/movie/${tmdbId}`;
-    case "videasy":
-    default:
-      return isTv
-        ? `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}`
-        : `https://player.videasy.net/movie/${tmdbId}`;
-  }
+const SOURCES: { id: PlayerSource; label: string }[] = (Object.keys(SOURCE_DEFS) as PlayerSource[]).map((id) => ({
+  id,
+  label: SOURCE_DEFS[id].name,
+}));
+
+function embedUrl(source: PlayerSource, type: "movie" | "tv", tmdbId: string, season: number, episode: number) {
+  return (SOURCE_DEFS[source] ?? SOURCE_DEFS.cinesrc).url(type, tmdbId, season, episode);
 }
 
 interface Props {
@@ -80,7 +70,7 @@ const MoviePlayer = ({
     } catch {
       /* ignore */
     }
-    return "vidsrc";
+    return "cinesrc";
   });
   const containerRef = useRef<HTMLDivElement>(null);
   const online = useOnlineStatus();
