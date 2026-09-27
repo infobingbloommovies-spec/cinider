@@ -49,7 +49,7 @@ const Group = ({ title, items }: { title: string; items: typeof browse }) => (
 
 /** Fixed desktop sidebar shell — TV-style navigation. */
 const SideNav = () => (
-  <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-40 w-[220px] flex-col border-r border-primary/20 bg-gradient-to-b from-background to-surface-2">
+  <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-40 w-[260px] flex-col border-r border-primary/20 bg-gradient-to-b from-background to-surface-2">
     <Link to="/home" className="flex items-center gap-2 px-4 h-14 border-b border-border/60">
       <img
         src="/logo-compact.png"
