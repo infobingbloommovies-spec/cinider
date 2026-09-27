@@ -20,11 +20,8 @@ const LiveChannelPlayer = ({ channel }: { channel: IptvChannel }) => {
   const [error, setError] = useState<string>("");
   const isYouTube = channel.kind === "youtube";
 
-  const proxyUrl = useMemo(() => {
-    if (isYouTube) return "";
-    const ref = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-    return `https://${ref}.supabase.co/functions/v1/proxy?any=1&url=${encodeURIComponent(channel.url)}`;
-  }, [channel.url, isYouTube]);
+  // Play streams directly (no backend proxy needed).
+  const proxyUrl = useMemo(() => (isYouTube ? "" : channel.url), [channel.url, isYouTube]);
 
   useEffect(() => {
     if (isYouTube) return;
@@ -33,18 +30,19 @@ const LiveChannelPlayer = ({ channel }: { channel: IptvChannel }) => {
     setError("");
     hlsRef.current?.destroy();
 
-    if (Hls.isSupported()) {
+    if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = proxyUrl;
+      v.play().catch(() => {});
+      v.onerror = () => setError("Stream is offline or unreachable.");
+    } else if (Hls.isSupported()) {
       const hls = new Hls({ enableWorker: true });
       hlsRef.current = hls;
       hls.loadSource(proxyUrl);
       hls.attachMedia(v);
       hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
       hls.on(Hls.Events.ERROR, (_e, data) => {
-        if (data.fatal) setError("Stream is offline or unreachable.");
+        if (data.fatal) setError("This channel is offline right now. Try another one.");
       });
-    } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
-      v.src = proxyUrl;
-      v.play().catch(() => {});
     } else {
       setError("HLS not supported in this browser.");
     }

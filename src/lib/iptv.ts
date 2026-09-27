@@ -187,8 +187,13 @@ export async function fetchIptvChannels(): Promise<IptvChannel[]> {
   const curated = preferred.filter(
     (c) => PREFERRED_COUNTRIES.has(c.country || "") || PREFERRED_GROUPS.some((group) => c.group?.includes(group)),
   );
-  const candidates = (curated.length > 0 ? curated : preferred).slice(0, MAX_CANDIDATES);
-  const verified = await validateChannels(candidates);
+  // Only keep real HLS streams (drop YouTube/web pages), and skip server-side
+  // validation so we don't depend on the backend proxy.
+  const candidates = (curated.length > 0 ? curated : preferred)
+    .filter((c) => c.url.startsWith("https://") && /\.m3u8(\?|$)/i.test(c.url) && !/youtube\.com|youtu\.be/i.test(c.url))
+    .slice(0, MAX_CANDIDATES);
+  void validateChannels;
+  const verified = candidates.slice(0, MAX_CHANNELS);
   const base = (verified.length > 0 ? verified : VERIFIED_FALLBACK_CHANNELS).map(applyOfficialLogo);
   // Prepend curated sports channels (deduped by URL) so the page always has a sports lineup.
   const seenUrls = new Set(base.map((c) => c.url));
