@@ -97,22 +97,9 @@ const LiveChannelPlayer = ({ channel }: { channel: IptvChannel }) => {
 
 
 
-interface CustomChannel {
-  id: string;
-  name: string;
-  url: string;
-  logo: string;
-}
+import { loadChannels, saveChannels, subscribeChannels, type CustomChannel } from "@/lib/customLiveChannels";
+import { useSearchParams } from "react-router-dom";
 
-const STORE_KEY = "cinider:livetv:custom";
-
-const loadChannels = (): CustomChannel[] => {
-  try {
-    return JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
 
 const toPlayable = (c: CustomChannel): IptvChannel => {
   const isHls = /\.m3u8(\?|$)/i.test(c.url);
@@ -191,17 +178,26 @@ const AddChannelDialog = ({ onClose, onSave }: { onClose: () => void; onSave: (c
 };
 
 const LiveTVPage = () => {
-  const [channels, setChannels] = useState<CustomChannel[]>(loadChannels);
+  const [channels, setChannelsState] = useState<CustomChannel[]>(loadChannels);
   const [active, setActive] = useState<CustomChannel | null>(null);
   const [adding, setAdding] = useState(false);
+  const [params] = useSearchParams();
+
+  const setChannels = (fn: (p: CustomChannel[]) => CustomChannel[]) => {
+    const next = fn(loadChannels());
+    setChannelsState(next);
+    saveChannels(next);
+  };
+
+  useEffect(() => subscribeChannels(() => setChannelsState(loadChannels())), []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(channels));
-    } catch {
-      /* storage full */
+    const id = params.get("ch");
+    if (id) {
+      const c = loadChannels().find((x) => x.id === id);
+      if (c) setActive(c);
     }
-  }, [channels]);
+  }, [params]);
 
   const playable = useMemo(() => (active ? toPlayable(active) : null), [active]);
 
