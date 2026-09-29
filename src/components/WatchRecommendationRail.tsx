@@ -13,10 +13,11 @@ export interface WatchRecommendation {
 interface Props {
   title: string;
   items: WatchRecommendation[];
+  embedded?: boolean;
 }
 
-const WatchRecommendationRail = ({ title, items }: Props) => (
-  <aside className="hidden lg:block min-w-0">
+const WatchRecommendationRail = ({ title, items, embedded = false }: Props) => (
+  <aside className={`${embedded ? "block" : "hidden lg:block"} min-w-0`}>
     <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto pr-1 scrollbar-hide">
       <h2 className="mb-4 text-xs font-bold uppercase text-muted-foreground">{title}</h2>
       <div className="space-y-3">

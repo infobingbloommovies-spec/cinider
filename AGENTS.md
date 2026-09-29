@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Desktop and TV watch pages use a shared three-column theater layout (five native ads, centered player, recommendations/episodes) so movie and episode viewing stay visually consistent.
