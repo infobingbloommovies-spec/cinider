@@ -11,6 +11,7 @@ import WatchRecommendationRail from "@/components/WatchRecommendationRail";
 import { recordContinue } from "@/components/TmdbContinueRow";
 import { usePopularTv, useTopRatedTv, useTrendingTv, useTvDetail, useTvSeason } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
+import { useTheaterRemoteNavigation } from "@/hooks/useTheaterRemoteNavigation";
 
 const TvWatchPage = () => {
   const { tmdbId, season, episode } = useParams<{ tmdbId: string; season: string; episode: string }>();
@@ -27,6 +28,7 @@ const TvWatchPage = () => {
   const topRated = useTopRatedTv();
   const episodes = seasonQuery.data?.episodes || [];
   const nextEp = episodes.find((item: any) => item.episode_number === episodeNum + 1);
+  useTheaterRemoteNavigation();
 
   useEffect(() => setActiveSeason(seasonNum), [seasonNum]);
   useLayoutEffect(() => window.scrollTo(0, 0), []);

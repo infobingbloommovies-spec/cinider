@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Desktop and TV watch pages use a shared three-column theater layout (five native ads, centered player, recommendations/episodes) so movie and episode viewing stay visually consistent.
+- Theater-page TV navigation uses geometric arrow-key movement between elements marked `data-tv-focus="true"`, keeping remote behavior consistent as rails change.
