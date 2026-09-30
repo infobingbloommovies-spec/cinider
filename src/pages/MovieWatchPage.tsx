@@ -18,6 +18,7 @@ import {
   useTrendingMovies,
 } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
+import { useTheaterRemoteNavigation } from "@/hooks/useTheaterRemoteNavigation";
 
 const MovieWatchPage = () => {
   const { tmdbId } = useParams<{ tmdbId: string }>();
@@ -30,6 +31,7 @@ const MovieWatchPage = () => {
   const suggestions = (similar.data && similar.data.length > 0 ? similar.data : recommended.data) || [];
   const cast = (data?.credits?.cast || []).slice(0, 12);
   const [server, setServer] = useState<ServerId>("moviebox");
+  useTheaterRemoteNavigation();
 
   useLayoutEffect(() => window.scrollTo(0, 0), []);
 
