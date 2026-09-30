@@ -10,9 +10,9 @@ const TheaterAdRail = () => (
         role="group"
         aria-label={`Sponsored item ${index + 1} of 5`}
         data-tv-focus="true"
-        className="group min-h-[168px] overflow-hidden rounded-md border border-border bg-card p-1.5 outline-none transition duration-200 hover:border-primary/60 focus-visible:-translate-y-0.5 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:shadow-[0_0_28px_hsl(var(--primary)/0.32)]"
+        className="group min-h-[192px] overflow-hidden rounded-md border border-border bg-card p-1.5 outline-none transition duration-200 hover:border-primary/60 focus-visible:-translate-y-0.5 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:shadow-[0_0_28px_hsl(var(--primary)/0.32)]"
       >
-        <NativeAd inline height={152} desktopHeight={152} />
+        <NativeAd inline height={176} desktopHeight={176} />
       </div>
     ))}
   </aside>
