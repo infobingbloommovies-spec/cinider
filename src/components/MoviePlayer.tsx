@@ -5,35 +5,13 @@ import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { isDownloaded } from "@/lib/offlineDownloads";
 import DownloadButton from "@/components/DownloadButton";
 import { getSetting } from "@/hooks/useSettings";
+import { getEmbedUrl, PLAYER_SERVER_EVENT, PLAYER_SOURCE_OPTIONS, type PlayerSource } from "@/lib/playerServers";
 
 const SOURCE_PREF_KEY = "cinider:player:source";
 
 // Kept as a legacy type so existing pages that pass `serverId`/`onServerChange`
 // still typecheck. The value is ignored — sources are picked in the toolbar.
 export type ServerId = "moviebox";
-
-type PlayerSource = "cinesrc" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "vidgod" | "filmu" | "vidbolt";
-
-type UrlFn = (t: "movie" | "tv", id: string, s: number, e: number) => string;
-const SOURCE_DEFS: Record<PlayerSource, { name: string; url: UrlFn }> = {
-  cinesrc: { name: "Nova", url: (t, id, s, e) => t === "movie" ? `https://cinesrc.st/embed/movie/${id}` : `https://cinesrc.st/embed/tv/${id}/${s}/${e}` },
-  vidcore: { name: "Crimson", url: (t, id, s, e) => t === "movie" ? `https://vidcore.io/embed/movie/${id}` : `https://vidcore.io/embed/tv/${id}/${s}/${e}` },
-  vidnest: { name: "Helix", url: (t, id, s, e) => t === "movie" ? `https://vidnest.fun/movie/${id}` : `https://vidnest.fun/tv/${id}/${s}/${e}` },
-  vidlink: { name: "Astra", url: (t, id, s, e) => t === "movie" ? `https://vidlink.pro/movie/${id}` : `https://vidlink.pro/tv/${id}/${s}/${e}` },
-  vidsrc: { name: "Ironclad", url: (t, id, s, e) => t === "movie" ? `https://vidsrcme.ru/embed/movie?tmdb=${id}` : `https://vidsrcme.ru/embed/tv?tmdb=${id}&season=${s}&episode=${e}` },
-  vidgod: { name: "Vale", url: (t, id, s, e) => t === "movie" ? `https://vidgod.site/movie/${id}` : `https://vidgod.site/tv/${id}/${s}/${e}` },
-  filmu: { name: "Lumen", url: (t, id, s, e) => t === "movie" ? `https://embed.filmu.in/movie/${id}` : `https://embed.filmu.in/tv/${id}/${s}/${e}` },
-  vidbolt: { name: "Cipher", url: (t, id, s, e) => t === "movie" ? `https://vidbolt.xyz/movie/${id}?theme=9b5cff` : `https://vidbolt.xyz/tv/${id}/${s}/${e}?theme=9b5cff` },
-};
-
-const SOURCES: { id: PlayerSource; label: string }[] = (Object.keys(SOURCE_DEFS) as PlayerSource[]).map((id) => ({
-  id,
-  label: SOURCE_DEFS[id].name,
-}));
-
-function embedUrl(source: PlayerSource, type: "movie" | "tv", tmdbId: string, season: number, episode: number) {
-  return (SOURCE_DEFS[source] ?? SOURCE_DEFS.cinesrc).url(type, tmdbId, season, episode);
-}
 
 interface Props {
   tmdbId: string;
@@ -66,7 +44,7 @@ const MoviePlayer = ({
   const [source, setSource] = useState<PlayerSource>(() => {
     try {
       const saved = localStorage.getItem(SOURCE_PREF_KEY) as PlayerSource | null;
-      if (saved && SOURCES.some((s) => s.id === saved)) return saved;
+      if (saved && PLAYER_SOURCE_OPTIONS.some((s) => s.id === saved)) return saved;
     } catch {
       /* ignore */
     }
@@ -75,6 +53,7 @@ const MoviePlayer = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const online = useOnlineStatus();
   const [savedOffline, setSavedOffline] = useState(false);
+  const [serverVersion, setServerVersion] = useState(0);
 
   const pickSource = (id: PlayerSource) => {
     setSource(id);
@@ -94,6 +73,16 @@ const MoviePlayer = ({
       active = false;
     };
   }, [type, tmdbId]);
+
+  useEffect(() => {
+    const refresh = () => setServerVersion((version) => version + 1);
+    window.addEventListener(PLAYER_SERVER_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(PLAYER_SERVER_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
   const toggleFullscreen = async () => {
     const el = containerRef.current;
@@ -162,7 +151,7 @@ const MoviePlayer = ({
     );
   }
 
-  const url = embedUrl(source, type, tmdbId, season, episode);
+  const url = getEmbedUrl(source, type, tmdbId, season, episode);
 
   return (
     <div className="w-full bg-background">
@@ -176,7 +165,7 @@ const MoviePlayer = ({
             fullscreen and DRM/HLS scripts work fully. Redirects and pop-unders
             are still blocked by the global window.open guard in index.html. */}
         <iframe
-          key={url}
+          key={`${url}-${serverVersion}`}
           src={url}
           title={title ? `Watch ${title}` : "Cinider player"}
           className="absolute inset-0 w-full h-full border-0 bg-black"
@@ -189,7 +178,7 @@ const MoviePlayer = ({
       {/* Toolbar: source switcher + download + fullscreen */}
       <div className="flex items-center gap-2 px-3 py-1.5 bg-background border-t border-border/60 flex-wrap">
         <div className="flex items-center gap-1.5">
-          {SOURCES.map((s) => (
+          {PLAYER_SOURCE_OPTIONS.map((s) => (
             <button
               key={s.id}
               onClick={() => pickSource(s.id)}
