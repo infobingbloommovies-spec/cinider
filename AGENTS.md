@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Desktop and TV watch pages use a shared three-column theater layout (five native ads, centered player, recommendations/episodes) so movie and episode viewing stay visually consistent.
+- Player source defaults and per-device embed overrides live in one shared module so Settings and playback always stay synchronized.
