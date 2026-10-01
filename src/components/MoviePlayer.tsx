@@ -168,11 +168,8 @@ const MoviePlayer = ({
     <div className="w-full bg-background">
       <div
         ref={containerRef}
-        tabIndex={0}
-        data-tv-focus="true"
-        data-tv-zone="player"
-        aria-label={title ? `${title} video player` : "Video player"}
-        className="relative w-full aspect-video overflow-hidden bb-player-shell outline-none bg-black transition focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        tabIndex={-1}
+        className="relative w-full aspect-video overflow-hidden bb-player-shell outline-none bg-black"
         style={{ contain: "layout paint" }}
       >
         {/* Embedded player — not sandboxed so the provider's own player,
@@ -196,8 +193,7 @@ const MoviePlayer = ({
             <button
               key={s.id}
               onClick={() => pickSource(s.id)}
-              data-tv-focus="true"
-              className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-md text-[11px] sm:text-[12px] font-semibold border outline-none transition focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:scale-105 ${
+              className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-md text-[11px] sm:text-[12px] font-semibold border transition ${
                 source === s.id
                   ? "bg-primary text-primary-foreground border-primary"
                   : "text-foreground border-border/60 hover:bg-foreground/10"
@@ -225,8 +221,7 @@ const MoviePlayer = ({
             onClick={toggleFullscreen}
             title="Fullscreen (F)"
             aria-label="Fullscreen"
-            data-tv-focus="true"
-            className="grid place-items-center h-9 w-9 rounded-md text-foreground hover:bg-foreground/10 border border-border/60 outline-none transition focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:scale-105"
+            className="grid place-items-center h-7 w-7 rounded-md text-foreground hover:bg-foreground/10 border border-border/60"
           >
             <Expand className="w-3.5 h-3.5" />
           </button>
@@ -250,8 +245,7 @@ const UpNextRow = ({
 }) => (
   <button
     onClick={onNext}
-    data-tv-focus="true"
-    className="w-full flex items-center gap-2 px-3 py-2 text-left border-t border-border/60 hover:bg-foreground/5 outline-none transition focus-visible:bg-primary/10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring/50"
+    className="w-full flex items-center gap-2 px-3 py-2 text-left border-t border-border/60 hover:bg-foreground/5 transition"
   >
     {item.poster && (
       <img src={item.poster} alt="" loading="lazy" className="w-8 h-12 rounded object-cover flex-shrink-0" />

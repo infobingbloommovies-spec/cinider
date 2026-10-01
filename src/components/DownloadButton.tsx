@@ -41,11 +41,10 @@ const DownloadButton = ({ type, tmdbId, title, year, season, episode, poster, ba
         <button
           type="button"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSourceOpen(true); }}
-          data-tv-focus="true"
-          className="w-6 h-6 grid place-items-center rounded-full bg-background/70 hover:bg-primary outline-none transition focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:scale-110"
+          className="w-6 h-6 grid place-items-center rounded-full bg-black/70 hover:bg-[#F2345F] transition-colors"
           aria-label="Download episode"
         >
-          <Download className="w-3 h-3 text-foreground" strokeWidth={2.5} />
+          <Download className="w-3 h-3 text-white" strokeWidth={2.5} />
         </button>
         {sheet}
       </>
@@ -59,8 +58,8 @@ const DownloadButton = ({ type, tmdbId, title, year, season, episode, poster, ba
     <>
       <button
         onClick={() => setSourceOpen(true)}
-        data-tv-focus="true"
-        className={`inline-flex items-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground outline-none transition-all hover:scale-[1.02] focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:scale-105 ${padding}`}
+        className={`inline-flex items-center gap-2 rounded-lg font-semibold text-white transition-all hover:scale-[1.02] ${padding}`}
+        style={{ background: "#F2345F" }}
       >
         <Download className={icon} />
         Download
