@@ -31,7 +31,7 @@ const useCompleted = () => {
 const DailyChallenge = () => {
   const { done, complete } = useCompleted();
   const [shareSupported, setShareSupported] = useState(false);
-  useEffect(() => setShareSupported(typeof navigator !== "undefined" && !!navigator.share), []);
+  useEffect(() => { setShareSupported(typeof navigator !== "undefined" && !!navigator.share); }, []);
 
   const handleShare = async () => {
     try {
