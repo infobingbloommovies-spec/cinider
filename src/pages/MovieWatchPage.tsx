@@ -33,7 +33,7 @@ const MovieWatchPage = () => {
   const [server, setServer] = useState<ServerId>("moviebox");
   useTheaterRemoteNavigation();
 
-  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
+  useLayoutEffect(() => window.scrollTo(0, 0), []);
 
   useEffect(() => {
     if (!data) return;
