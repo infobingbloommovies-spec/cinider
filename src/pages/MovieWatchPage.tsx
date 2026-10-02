@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import InlineAdRow from "@/components/InlineAdRow";
 import MoviePlayer, { ServerId } from "@/components/MoviePlayer";
 import SEO from "@/components/SEO";
-import TheaterAdRail from "@/components/TheaterAdRail";
 import TmdbRow from "@/components/TmdbRow";
 import WatchRecommendationRail from "@/components/WatchRecommendationRail";
 import { recordContinue } from "@/components/TmdbContinueRow";
@@ -74,8 +73,7 @@ const MovieWatchPage = () => {
           <h1 className="truncate text-sm font-semibold lg:text-base">{data?.title || "Watch"}</h1>
         </header>
 
-        <div className="mx-auto w-full max-w-[1720px] lg:grid lg:grid-cols-[200px_minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[220px_minmax(0,1fr)_340px] xl:gap-10">
-          <TheaterAdRail />
+        <div className="mx-auto w-full max-w-[1720px] lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
 
           <main className="min-w-0">
             <div className="w-full md:mx-auto md:max-w-3xl lg:max-w-none">

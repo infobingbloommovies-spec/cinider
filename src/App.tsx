@@ -57,7 +57,6 @@ import Terms from "./pages/Terms";
 import OnlyOnCinider from "./pages/OnlyOnCinider";
 import Redeem from "./pages/Redeem";
 import SpeedTest from "./pages/SpeedTest";
-import AdChoices from "./pages/AdChoices";
 import MediaCenter from "./pages/MediaCenter";
 import GiftCards from "./pages/GiftCards";
 import CookiePreferences from "./pages/CookiePreferences";
@@ -213,7 +212,6 @@ const App = () => {
           <Route path="/redeem" element={<Redeem />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/speed-test" element={<SpeedTest />} />
-          <Route path="/ad-choices" element={<AdChoices />} />
           <Route path="/media" element={<MediaCenter />} />
           <Route path="/gift-cards" element={<GiftCards />} />
           <Route path="/cookie-preferences" element={<CookiePreferences />} />

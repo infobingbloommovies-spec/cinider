@@ -40,7 +40,6 @@ const COLS = [
       { label: "Terms of Use", to: "/terms" },
       { label: "Privacy Policy", to: "/privacy" },
       { label: "Cookie Preferences", to: "/cookie-preferences" },
-      { label: "Advert Choices", to: "/ad-choices" },
       { label: "Legal Notices", to: "/legal-notices" },
       { label: "Legal Guarantee", to: "/legal-guarantee" },
     ],
