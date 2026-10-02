@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, ArrowLeft, Loader2, Flame, Star, Play } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import TvKeyboard from "@/components/TvKeyboard";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 
@@ -375,6 +376,8 @@ const SearchPage = () => {
             </div>
           )}
         </div>
+
+        <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
 
         {showExplore ? (
           <>

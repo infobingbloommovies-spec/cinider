@@ -48,10 +48,10 @@ export function getEmbedUrl(source: PlayerSource, type: MediaType, id: string, s
 
   const hasIdToken = custom.includes("{id}");
   const resolved = custom
-    .replaceAll("{type}", type)
-    .replaceAll("{id}", encodeURIComponent(id))
-    .replaceAll("{season}", String(season))
-    .replaceAll("{episode}", String(episode));
+    .split("{type}").join(type)
+    .split("{id}").join(encodeURIComponent(id))
+    .split("{season}").join(String(season))
+    .split("{episode}").join(String(episode));
   if (hasIdToken) return resolved;
   return `${resolved.replace(/\/$/, "")}/${encodeURIComponent(id)}`;
 }
