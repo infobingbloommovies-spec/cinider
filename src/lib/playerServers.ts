@@ -46,12 +46,37 @@ export function getEmbedUrl(source: PlayerSource, type: MediaType, id: string, s
   const custom = loadServerOverrides()[source]?.trim();
   if (!custom) return PLAYER_SERVERS[source].url(type, id, season, episode);
 
+  // Keep older saved templates working, while new settings only require a
+  // plain server link. This also lets existing users migrate without resets.
   const hasIdToken = custom.includes("{id}");
-  const resolved = custom
-    .split("{type}").join(type)
-    .split("{id}").join(encodeURIComponent(id))
-    .split("{season}").join(String(season))
-    .split("{episode}").join(String(episode));
-  if (hasIdToken) return resolved;
-  return `${resolved.replace(/\/$/, "")}/${encodeURIComponent(id)}`;
+  if (hasIdToken) {
+    return custom
+      .split("{type}").join(type)
+      .split("{id}").join(encodeURIComponent(id))
+      .split("{season}").join(String(season))
+      .split("{episode}").join(String(episode));
+  }
+
+  const encodedId = encodeURIComponent(id);
+  const clean = custom.replace(/\/$/, "");
+
+  // Query-style players commonly use links such as `...?tmdb=`. Add the
+  // title ID and TV episode details without making users write templates.
+  if (/[?&](tmdb|id)=$/i.test(clean) || clean.endsWith("=")) {
+    const withId = `${clean}${encodedId}`;
+    return type === "tv" ? `${withId}&season=${season}&episode=${episode}` : withId;
+  }
+
+  // If the pasted address already ends in movie/tv, keep that server's path
+  // shape and switch the media segment when necessary.
+  if (/\/(movie|tv)$/i.test(clean)) {
+    const mediaBase = clean.replace(/\/(movie|tv)$/i, `/${type}`);
+    return type === "tv"
+      ? `${mediaBase}/${encodedId}/${season}/${episode}`
+      : `${mediaBase}/${encodedId}`;
+  }
+
+  return type === "tv"
+    ? `${clean}/tv/${encodedId}/${season}/${episode}`
+    : `${clean}/movie/${encodedId}`;
 }

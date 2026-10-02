@@ -30,8 +30,8 @@ const UpdateServers = () => {
           </button>
           {open === id && (
             <div className="mt-3 space-y-2">
-              <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="https://example.com/embed/{type}/{id}" />
-              <p className="text-[10px] text-muted-foreground">Use {"{id}"}, {"{type}"}, {"{season}"}, {"{episode}"}. Without {"{id}"}, the title ID is added at the end.</p>
+              <Input type="url" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="https://example.com/embed" aria-label={`${label} server link`} />
+              <p className="text-[10px] text-muted-foreground">Paste only the server link. Cinider adds movie and episode IDs automatically.</p>
               <div className="flex gap-2">
                 <Button size="sm" onClick={() => save(id, draft)}>Update</Button>
                 <Button size="sm" variant="secondary" onClick={() => save(id, "")}>Restore default</Button>
