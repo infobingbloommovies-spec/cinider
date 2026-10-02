@@ -1,7 +1,6 @@
 # Roadmap
 
-- [ ] Add editable player server links to Settings and connect them to playback.
-- [ ] Replace the opening slideshow with the 10-second Cinider fire animation.
-- [ ] Restyle desktop navigation as TV-focused cards.
-- [ ] Add a desktop/TV on-screen keyboard to Explore.
-- [ ] Verify types, build health, and responsive presentation.
+- [x] Add editable player server links to Settings and connect them to playback.
+- [x] Replace the opening slideshow with the 10-second Cinider fire animation.
+- [x] Restyle desktop navigation as TV-focused cards.
+- [x] Add a desktop/TV on-screen keyboard to Explore.

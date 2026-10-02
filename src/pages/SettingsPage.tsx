@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 import { useSettings, AppSettings } from "@/hooks/useSettings";
+import UpdateServers from "@/components/UpdateServers";
 
 interface SettingToggleProps {
   icon: React.ElementType;
@@ -96,6 +97,9 @@ const SettingsPage = () => {
           <SettingToggle icon={Lock} label="Screen Lock" description="Lock controls in fullscreen" value={settings.screenLock} onChange={set("screenLock", "Screen lock")} />
           <SettingSelect icon={Volume2} label="Playback Speed" description="Default speed" value={settings.playbackSpeed} options={["0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x"]} onChange={set("playbackSpeed", "Playback speed")} />
           <SettingSelect icon={Eye} label="Video Quality" description="Default quality" value={settings.videoQuality} options={["Auto", "360p", "480p", "720p", "1080p"]} onChange={set("videoQuality", "Video quality")} />
+
+          <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Update Servers</p>
+          <UpdateServers />
 
           <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">General</p>
           <SettingToggle icon={Bell} label="Notifications" description="Get notified about new content" value={settings.notifications} onChange={set("notifications", "Notifications")} />
