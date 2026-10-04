@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: null,
       includeAssets: ["favicon.ico", "pwa-192x192.png", "pwa-512x512.png"],
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg}"],
@@ -40,9 +41,9 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       manifest: {
-        name: "Kenya Netflix",
-        short_name: "KenyaFlix",
-        description: "Kenyan Movies, Music & Shows. One app. Zero ads. Pure local vibes.",
+        name: "Cinider",
+        short_name: "Cinider",
+        description: "Cinider — more than entertainment. Movies, series and live TV.",
         theme_color: "#0D0D0D",
         background_color: "#0D0D0D",
         display: "standalone",
