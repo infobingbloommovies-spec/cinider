@@ -27,8 +27,8 @@ const TvWatchPage = () => {
   const episodes = seasonQuery.data?.episodes || [];
   const nextEp = episodes.find((item: any) => item.episode_number === episodeNum + 1);
 
-  useEffect(() => setActiveSeason(seasonNum), [seasonNum]);
-  useLayoutEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => { setActiveSeason(seasonNum); }, [seasonNum]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   useEffect(() => {
     if (!data) return;
     recordContinue({ id: data.id, type: "tv", title: data.name, poster_path: data.poster_path, backdrop_path: data.backdrop_path, season: seasonNum, episode: episodeNum, progress: 5 });
