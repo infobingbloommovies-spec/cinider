@@ -9,5 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Desktop and TV watch pages use a shared three-column theater layout (five native ads, centered player, recommendations/episodes) so movie and episode viewing stay visually consistent.
+- Desktop and TV watch pages use a shared two-column theater layout with recommendations or episodes on the left and a compact player on the right.
 - Player source defaults and simple per-device server links live in one shared module that automatically completes movie and episode paths so Settings and playback stay synchronized.

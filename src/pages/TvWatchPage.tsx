@@ -52,8 +52,8 @@ const TvWatchPage = () => {
           <h1 className="truncate text-sm font-semibold lg:text-base">{data ? `${data.name} · S${seasonNum} E${episodeNum}` : "Watch"}</h1>
         </header>
 
-        <div className="mx-auto w-full max-w-[1720px] lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
-          <main className="min-w-0">
+        <div className="mx-auto w-full max-w-[1160px] lg:grid lg:grid-cols-[320px_minmax(0,760px)] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[340px_minmax(0,760px)] xl:gap-10">
+          <main className="min-w-0 lg:col-start-2 lg:row-start-1">
             <div className="w-full md:mx-auto md:max-w-3xl lg:max-w-none">
               <div className="overflow-hidden lg:rounded-lg lg:border lg:border-border lg:shadow-2xl">
                 <MoviePlayer tmdbId={tmdbId || ""} type="tv" season={seasonNum} episode={episodeNum} serverId={server} onServerChange={setServer} title={data?.name} year={(data?.first_air_date || "").slice(0, 4)} poster={data?.poster_path ? img(data.poster_path, "w500") : null} backdrop={data?.backdrop_path ? img(data.backdrop_path, "w780") : null} onNext={nextEp ? () => { window.location.href = `/watch/tv/${tmdbId}/${seasonNum}/${episodeNum + 1}`; } : undefined} nextItem={nextEp ? { title: nextEp.name || `Episode ${nextEp.episode_number}`, poster: nextEp.still_path ? img(nextEp.still_path, "w300") : null, subtitle: `S${seasonNum} E${nextEp.episode_number}` } : null} />
@@ -90,7 +90,7 @@ const TvWatchPage = () => {
             )}
           </main>
 
-          <aside className="hidden min-w-0 lg:block">
+          <aside className="hidden min-w-0 lg:col-start-1 lg:row-start-1 lg:block">
             <div className="sticky top-16">
               {seasons.length > 0 && <SeasonPicker seasons={seasons} activeSeason={activeSeason} onChange={setActiveSeason} className="mb-4 w-full" />}
               {seasonQuery.isLoading ? <div className="space-y-3">{Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-20 animate-pulse rounded-md bg-muted" />)}</div> : <WatchRecommendationRail title="Episodes" items={episodeItems} embedded />}

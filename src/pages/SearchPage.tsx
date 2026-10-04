@@ -320,9 +320,11 @@ const SearchPage = () => {
         title={searchQuery ? `${searchQuery} – Search – Cinider` : "Explore – Cinider"}
         description={searchQuery ? `Search results for "${searchQuery}" on Cinider.` : "Explore movies, TV series, anime and animation on Cinider."}
       />
-      <div className="px-5 pt-4" style={{ background: "#000" }}>
+      <div className="bg-background px-5 pt-4">
+        <div className="xl:grid xl:grid-cols-[minmax(540px,0.9fr)_minmax(0,1.1fr)] xl:items-start xl:gap-8">
+          <section className="xl:sticky xl:top-20">
         {/* Search bar */}
-        <div ref={wrapRef} className="relative flex items-center gap-2 mb-4">
+        <div ref={wrapRef} className="relative mb-4 flex items-center gap-2">
           <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-white/5">
             <ArrowLeft className="w-4 h-4 text-white" />
           </button>
@@ -378,6 +380,9 @@ const SearchPage = () => {
         </div>
 
         <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
+          </section>
+
+          <section className="min-w-0">
 
         {showExplore ? (
           <>
@@ -469,6 +474,8 @@ const SearchPage = () => {
             )}
           </>
         )}
+          </section>
+        </div>
       </div>
     </AppLayout>
   );
