@@ -6,6 +6,7 @@ import {
 
 const browse = [
   { to: "/home", label: "Home", icon: Home },
+  { to: "/search", label: "Search", icon: Search },
   { to: "/movies", label: "Movies", icon: Film },
   { to: "/tv", label: "TV Shows", icon: Tv },
   { to: "/anime", label: "Anime", icon: Clapperboard },
@@ -13,7 +14,6 @@ const browse = [
   { to: "/documentary", label: "Documentary", icon: Camera },
   { to: "/live-tv", label: "Live TV", icon: Radio },
   { to: "/podcasts", label: "Podcasts", icon: Mic2 },
-  { to: "/search", label: "Search", icon: Search },
 ];
 
 const yours = [

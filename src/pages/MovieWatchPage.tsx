@@ -73,9 +73,9 @@ const MovieWatchPage = () => {
           <h1 className="truncate text-sm font-semibold lg:text-base">{data?.title || "Watch"}</h1>
         </header>
 
-        <div className="mx-auto w-full max-w-[1720px] lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
+        <div className="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:gap-10">
 
-          <main className="min-w-0">
+          <main className="min-w-0 lg:col-start-2 lg:row-start-1">
             <div className="w-full md:mx-auto md:max-w-3xl lg:max-w-none">
               <div className="overflow-hidden lg:rounded-lg lg:border lg:border-border lg:shadow-2xl">
                 <MoviePlayer
@@ -161,7 +161,9 @@ const MovieWatchPage = () => {
             )}
           </main>
 
-          <WatchRecommendationRail title="Recommended" items={recommendationItems} />
+          <div className="lg:col-start-1 lg:row-start-1">
+            <WatchRecommendationRail title="Recommended" items={recommendationItems} />
+          </div>
         </div>
 
         <div className="mx-auto mt-4 w-full max-w-[1720px] space-y-1 pb-6 lg:mt-8">
