@@ -9,6 +9,7 @@ import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persist
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import OfflineBanner from "@/components/OfflineBanner";
 import AppSplashScreen from "@/components/AppSplashScreen";
+import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 
 import MaintenanceNotice from "@/components/MaintenanceNotice";
 
@@ -150,6 +151,7 @@ const App = () => {
         <MaintenanceNotice />
         
         
+        <RouteErrorBoundary>
         <Routes>
           <Route path="/welcome" element={<Navigate to="/home" replace />} />
           <Route path="/signin" element={<Navigate to="/home" replace />} />
@@ -224,6 +226,7 @@ const App = () => {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </RouteErrorBoundary>
       </BrowserRouter>
 
     </TooltipProvider>
