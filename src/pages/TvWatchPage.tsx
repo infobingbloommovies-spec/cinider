@@ -52,7 +52,7 @@ const TvWatchPage = () => {
           <h1 className="truncate text-sm font-semibold lg:text-base">{data ? `${data.name} · S${seasonNum} E${episodeNum}` : "Watch"}</h1>
         </header>
 
-        <div className="mx-auto w-full max-w-[1160px] lg:grid lg:grid-cols-[320px_minmax(0,760px)] lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:grid-cols-[340px_minmax(0,760px)] xl:gap-10">
+        <div className="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-8 lg:py-7 xl:gap-10">
           <main className="min-w-0 lg:col-start-2 lg:row-start-1">
             <div className="w-full md:mx-auto md:max-w-3xl lg:max-w-none">
               <div className="overflow-hidden lg:rounded-lg lg:border lg:border-border lg:shadow-2xl">
