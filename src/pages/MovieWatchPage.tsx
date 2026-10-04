@@ -30,7 +30,7 @@ const MovieWatchPage = () => {
   const cast = (data?.credits?.cast || []).slice(0, 12);
   const [server, setServer] = useState<ServerId>("moviebox");
 
-  useLayoutEffect(() => window.scrollTo(0, 0), []);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
 
   useEffect(() => {
     if (!data) return;
