@@ -6,7 +6,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import AdsOffPage from "./pages/AdsOffPage";
+
+const ToWatch = ({ kind }: { kind: "movie" | "tv" }) => {
+  const { id } = useParams();
+  return <Navigate to={kind === "movie" ? `/watch/movie/${id}` : `/watch/tv/${id}/1/1`} replace />;
+};
 import OfflineBanner from "@/components/OfflineBanner";
 import AppSplashScreen from "@/components/AppSplashScreen";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
