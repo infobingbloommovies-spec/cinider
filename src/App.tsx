@@ -8,6 +8,11 @@ import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import AdsOffPage from "./pages/AdsOffPage";
+const ToWatch = ({ kind }: { kind: "movie" | "tv" }) => {
+  const { id } = useParams();
+  return <Navigate to={kind === "movie" ? `/watch/movie/${id}` : `/watch/tv/${id}/1/1`} replace />;
+};
+import AdsOffPage from "./pages/AdsOffPage";
 
 const ToWatch = ({ kind }: { kind: "movie" | "tv" }) => {
   const { id } = useParams();
