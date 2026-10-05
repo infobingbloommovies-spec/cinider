@@ -5,7 +5,6 @@ const tabs = [
   { to: "/home", icon: Home, label: "Home", match: (p: string) => p === "/" || p === "/home" },
   { to: "/search", icon: Compass, label: "Explore", match: (p: string) => p.startsWith("/search") },
   { to: "/my-list", icon: ListVideo, label: "Play List", match: (p: string) => p.startsWith("/my-list") || p.startsWith("/liked") },
-  { to: "/my-downloads", icon: CloudDownload, label: "Download", match: (p: string) => p.startsWith("/my-downloads") || p.startsWith("/download") },
   { to: "/profile", icon: User, label: "My Profile", match: (p: string) => p.startsWith("/profile") || p.startsWith("/settings") },
 ];
 

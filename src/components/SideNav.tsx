@@ -20,7 +20,6 @@ const yours = [
   { to: "/library", label: "Library", icon: Library },
   { to: "/my-list", label: "Watchlist", icon: Bookmark },
   { to: "/liked", label: "Liked", icon: Heart },
-  { to: "/my-downloads", label: "Downloads", icon: Download },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 

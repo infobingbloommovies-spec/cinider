@@ -48,7 +48,7 @@ const MoviePlayer = ({
     } catch {
       /* ignore */
     }
-    return "cinesrc";
+    return "dulo";
   });
   const containerRef = useRef<HTMLDivElement>(null);
   const online = useOnlineStatus();

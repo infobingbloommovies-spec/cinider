@@ -1,4 +1,4 @@
-export type PlayerSource = "cinesrc" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "vidgod" | "filmu" | "vidbolt";
+export type PlayerSource = "dulo" | "cinesrc" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "vidgod" | "filmu" | "vidbolt";
 
 export const PLAYER_SERVER_EVENT = "cinider:player-servers:changed";
 const STORAGE_KEY = "cinider:player-servers";
@@ -7,6 +7,7 @@ type MediaType = "movie" | "tv";
 type UrlBuilder = (type: MediaType, id: string, season: number, episode: number) => string;
 
 export const PLAYER_SERVERS: Record<PlayerSource, { name: string; url: UrlBuilder }> = {
+  dulo: { name: "Dulo", url: (type, id, season, episode) => type === "movie" ? `https://dulo.mov/watch/movie/${id}` : `https://dulo.mov/watch/tv/${id}/${season}/${episode}` },
   cinesrc: { name: "Nova", url: (type, id, season, episode) => type === "movie" ? `https://cinesrc.st/embed/movie/${id}` : `https://cinesrc.st/embed/tv/${id}/${season}/${episode}` },
   vidcore: { name: "Crimson", url: (type, id, season, episode) => type === "movie" ? `https://vidcore.io/embed/movie/${id}` : `https://vidcore.io/embed/tv/${id}/${season}/${episode}` },
   vidnest: { name: "Helix", url: (type, id, season, episode) => type === "movie" ? `https://vidnest.fun/movie/${id}` : `https://vidnest.fun/tv/${id}/${season}/${episode}` },

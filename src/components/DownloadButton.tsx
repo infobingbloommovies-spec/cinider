@@ -15,7 +15,8 @@ interface Props {
   size?: "sm" | "md" | "icon";
 }
 
-const DownloadButton = ({ type, tmdbId, title, year, season, episode, poster, backdrop, size = "md" }: Props) => {
+const DownloadButton = (_props: Props) => null;
+const _UnusedDownloadButton = ({ type, tmdbId, title, year, season, episode, poster, backdrop, size = "md" }: Props) => {
   const itemId = `${type}-${tmdbId}${season ? `-s${season}-e${episode ?? 1}` : ""}`;
   const [sourceOpen, setSourceOpen] = useState(false);
 

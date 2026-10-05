@@ -35,11 +35,12 @@ const AppLayout = ({ children, hideNav, hideFooter }: AppLayoutProps) => {
   const FOOTER_ROUTES = ["/", "/home", "/settings"];
   const showFooter = !hideFooter && FOOTER_ROUTES.includes(pathname);
 
+  const collapsed = pathname.startsWith("/search");
   return (
     <div className="min-h-screen bg-app">
-      <SideNav />
+      {!collapsed && <SideNav />}
       <TopBar />
-      <div className="md:pl-[280px]">
+      <div className={collapsed ? "" : "md:pl-[280px]"}>
         <div className="pt-12 md:pt-14" />
         <main className="pb-16 md:pb-0 max-w-[1600px] mx-auto">
           {children}
