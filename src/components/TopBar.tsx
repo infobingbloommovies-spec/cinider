@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, X, Menu, Home, Film, Tv, Clapperboard, Radio, Palette, Camera, User, Mic2, Bookmark, Heart, Settings, Shield, Download } from "lucide-react";
+import { Search, X, Menu, Home, Film, Tv, Clapperboard, Radio, Palette, Camera, User, Mic2, Bookmark, Heart, Settings, Shield, Download , ShieldOff } from "lucide-react";
 import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
 
@@ -106,22 +106,18 @@ const TopBar = () => {
           {/* Right cluster — mobile: install, search, profile, settings (rightmost) */}
           <div className="flex items-center gap-1 flex-shrink-0">
             <a
-              href="https://cinider.lovable.app/download-apk"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/ads-off"
               className="md:hidden inline-flex items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-foreground shadow-[0_2px_8px_rgba(242,52,95,0.45)]"
-              aria-label="Install Cinider app"
+              aria-label="Turn off ads and redirects"
             >
-              <Download className="h-3 w-3" /> Install
+              <ShieldOff className="h-3 w-3" /> Turn off ads
             </a>
             <a
-              href="https://cinider.lovable.app/download-apk"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/ads-off"
               className="hidden md:inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-[12px] font-bold text-primary-foreground shadow-[0_2px_10px_rgba(242,52,95,0.45)] hover:brightness-110"
-              aria-label="Install Cinider app on desktop"
+              aria-label="Turn off ads and redirects"
             >
-              <Download className="h-3.5 w-3.5" /> Install App
+              <ShieldOff className="h-3.5 w-3.5" /> Turn off ads &amp; redirects
             </a>
             <Link
               to="/search"

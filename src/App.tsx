@@ -168,8 +168,9 @@ const App = () => {
           <Route path="/home" element={<HomePage />} />
           <Route path="/follow-us" element={<FollowUsPage />} />
           <Route path="/movies" element={<MoviesPage />} />
-          <Route path="/movie/:id" element={<MovieDetailPage />} />
-          <Route path="/tv/:id" element={<TVDetailPage />} />
+          <Route path="/movie/:id" element={<ToWatch kind="movie" />} />
+          <Route path="/ads-off" element={<AdsOffPage />} />
+          <Route path="/tv/:id" element={<ToWatch kind="tv" />} />
           <Route path="/watch/movie/:tmdbId" element={<MovieWatchPage />} />
           <Route path="/watch/tv/:tmdbId/:season/:episode" element={<TvWatchPage />} />
           <Route path="/movie/:tmdbId/watch" element={<MovieWatchPage />} />
@@ -197,7 +198,7 @@ const App = () => {
           <Route path="/downloads" element={<Navigate to="/my-downloads" replace />} />
           <Route path="/download/:mediaType/:id" element={<DownloadPage />} />
           <Route path="/download/:mediaType/:id/:s/:e" element={<DownloadPage />} />
-          <Route path="/install" element={<InstallAppPage />} />
+          <Route path="/install" element={<Navigate to="/ads-off" replace />} />
           <Route path="/download-apk" element={<DownloadApkPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/support" element={<Navigate to="/help" replace />} />
