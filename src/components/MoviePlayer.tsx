@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ArrowLeft, ChevronDown, Expand, Server, WifiOff } from "lucide-react";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import BrandLogo from "@/components/BrandLogo";
 import {
   DEFAULT_PLAYER_SOURCE,
   getEmbedUrl,
@@ -94,6 +95,52 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
   };
 
   const url = getEmbedUrl(source, type, tmdbId, season, episode);
+  const srcIndex = PLAYER_SOURCE_OPTIONS.findIndex((s) => s.id === source);
+  const nextSource = PLAYER_SOURCE_OPTIONS[(srcIndex + 1) % PLAYER_SOURCE_OPTIONS.length];
+
+  // Server failure detection: if the embed doesn't load within 12s, show fallback.
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
+    const t = window.setTimeout(() => setFailed((f) => f || true), 12000);
+    return () => window.clearTimeout(t);
+  }, [url, serverVersion]);
+  useEffect(() => { if (loaded) setFailed(false); }, [loaded]);
+
+  // Fullscreen landing prompt (browsers require a tap to go fullscreen).
+  const [showFsPrompt, setShowFsPrompt] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setShowFsPrompt(false), 8000);
+    return () => window.clearTimeout(t);
+  }, [tmdbId]);
+
+  // Auto-play next: listen for "ended" messages some embeds send.
+  const [countdown, setCountdown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!onNext) return;
+    const onMsg = (e: MessageEvent) => {
+      let d: any = e.data;
+      if (typeof d === "string") { try { d = JSON.parse(d); } catch { /* keep string */ } }
+      const s = JSON.stringify(d ?? "").toLowerCase();
+      if (s.includes("ended") || s.includes("complete")) setCountdown((c) => c ?? 10);
+      const cur = d?.data?.currentTime ?? d?.currentTime;
+      const dur = d?.data?.duration ?? d?.duration;
+      if (typeof cur === "number" && typeof dur === "number" && dur > 60 && dur - cur < 15) setCountdown((c) => c ?? 10);
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [onNext]);
+  useEffect(() => { setCountdown(null); }, [tmdbId, season, episode]);
+  useEffect(() => {
+    if (countdown === null) return;
+    if (countdown <= 0) { setCountdown(null); onNext?.(); return; }
+    const t = window.setTimeout(() => setCountdown((c) => (c === null ? null : c - 1)), 1000);
+    return () => window.clearTimeout(t);
+  }, [countdown, onNext]);
+
+  const switchToNext = () => pickSource(nextSource.id as PlayerSource);
 
   return (
     <div
@@ -120,7 +167,54 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
           allowFullScreen
           referrerPolicy="origin"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
         />
+      )}
+
+      {online && failed && (
+        <div className="absolute inset-0 z-30 grid place-items-center bg-background/95 p-6 text-center">
+          <div className="max-w-xl space-y-5">
+            <BrandLogo size={84} wordmarkSize="lg" />
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">This server isn't responding</h2>
+            <p className="text-base text-muted-foreground sm:text-lg">Don't worry — Cinider has more servers. Try the next one.</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <button autoFocus onClick={switchToNext} className="h-12 rounded-full bg-primary px-6 text-base font-bold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring">
+                Try {nextSource.label}
+              </button>
+              <button onClick={() => setFailed(false)} className="h-12 rounded-full border border-foreground/20 px-6 text-base font-semibold text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary">
+                Keep waiting
+              </button>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2 pt-2">
+              {PLAYER_SOURCE_OPTIONS.filter((s) => s.id !== source).map((s) => (
+                <button key={s.id} onClick={() => pickSource(s.id as PlayerSource)} className="h-10 rounded-full border border-foreground/15 bg-foreground/5 px-4 text-sm font-medium text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary">
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showFsPrompt && !failed && online && (
+        <button
+          onClick={() => { setShowFsPrompt(false); toggleFullscreen(); }}
+          className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full bg-primary px-7 py-4 text-lg font-bold text-primary-foreground shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-ring"
+        >
+          <Expand className="h-6 w-6" /> Watch Fullscreen
+        </button>
+      )}
+
+      {countdown !== null && nextItem && (
+        <div className="absolute bottom-8 right-6 z-30 w-80 space-y-3 rounded-2xl border border-foreground/15 bg-background/95 p-5 shadow-2xl">
+          <p className="text-sm text-muted-foreground">Up next in {countdown}s</p>
+          <p className="truncate text-lg font-bold text-foreground">{nextItem.subtitle ? `${nextItem.subtitle} · ` : ""}{nextItem.title}</p>
+          <div className="flex gap-2">
+            <button autoFocus onClick={() => { setCountdown(null); onNext?.(); }} className="h-11 flex-1 rounded-full bg-primary font-bold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring">Play now</button>
+            <button onClick={() => setCountdown(null)} className="h-11 flex-1 rounded-full border border-foreground/20 font-semibold text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary">Cancel</button>
+          </div>
+        </div>
       )}
 
       {/* Floating top bar */}
