@@ -1,4 +1,4 @@
-export type PlayerSource = "dulo" | "cinesrc" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "vidgod" | "filmu" | "vidbolt";
+export type PlayerSource = "cinesrc" | "moviesapi" | "vidzen" | "vidbolt" | "vidcore" | "vidnest" | "vidlink" | "vidsrc" | "filmu" | "dulo";
 
 export const PLAYER_SERVER_EVENT = "cinider:player-servers:changed";
 const STORAGE_KEY = "cinider:player-servers";
@@ -6,17 +6,24 @@ const STORAGE_KEY = "cinider:player-servers";
 type MediaType = "movie" | "tv";
 type UrlBuilder = (type: MediaType, id: string, season: number, episode: number) => string;
 
+const path = (base: string, suffix = ""): UrlBuilder => (type, id, season, episode) =>
+  type === "movie" ? `${base}/movie/${id}${suffix}` : `${base}/tv/${id}/${season}/${episode}${suffix}`;
+
+// Order here is the order shown in the player. First entry is the default.
 export const PLAYER_SERVERS: Record<PlayerSource, { name: string; url: UrlBuilder }> = {
-  dulo: { name: "Dulo", url: (type, id, season, episode) => type === "movie" ? `https://dulo.mov/watch/movie/${id}` : `https://dulo.mov/watch/tv/${id}/${season}/${episode}` },
-  cinesrc: { name: "Nova", url: (type, id, season, episode) => type === "movie" ? `https://cinesrc.st/embed/movie/${id}` : `https://cinesrc.st/embed/tv/${id}/${season}/${episode}` },
-  vidcore: { name: "Crimson", url: (type, id, season, episode) => type === "movie" ? `https://vidcore.io/embed/movie/${id}` : `https://vidcore.io/embed/tv/${id}/${season}/${episode}` },
-  vidnest: { name: "Helix", url: (type, id, season, episode) => type === "movie" ? `https://vidnest.fun/movie/${id}` : `https://vidnest.fun/tv/${id}/${season}/${episode}` },
-  vidlink: { name: "Astra", url: (type, id, season, episode) => type === "movie" ? `https://vidlink.pro/movie/${id}` : `https://vidlink.pro/tv/${id}/${season}/${episode}` },
-  vidsrc: { name: "Ironclad", url: (type, id, season, episode) => type === "movie" ? `https://vidsrcme.ru/embed/movie?tmdb=${id}` : `https://vidsrcme.ru/embed/tv?tmdb=${id}&season=${season}&episode=${episode}` },
-  vidgod: { name: "Vale", url: (type, id, season, episode) => type === "movie" ? `https://vidgod.site/movie/${id}` : `https://vidgod.site/tv/${id}/${season}/${episode}` },
-  filmu: { name: "Lumen", url: (type, id, season, episode) => type === "movie" ? `https://embed.filmu.in/movie/${id}` : `https://embed.filmu.in/tv/${id}/${season}/${episode}` },
-  vidbolt: { name: "Cipher", url: (type, id, season, episode) => type === "movie" ? `https://vidbolt.xyz/movie/${id}?theme=9b5cff` : `https://vidbolt.xyz/tv/${id}/${season}/${episode}?theme=9b5cff` },
+  cinesrc: { name: "Default", url: path("https://cinesrc.st/embed") },
+  moviesapi: { name: "Nova", url: path("https://moviesapi.to") },
+  vidzen: { name: "Vale", url: path("https://vidzen.fun") },
+  vidbolt: { name: "VidBolt", url: path("https://vidbolt.xyz", "?theme=9b5cff") },
+  vidcore: { name: "Crimson", url: path("https://vidcore.io/embed") },
+  vidnest: { name: "Helix", url: path("https://vidnest.fun") },
+  vidlink: { name: "Astra", url: path("https://vidlink.pro") },
+  vidsrc: { name: "Ironclad", url: path("https://vidsrcme.ru/embed") },
+  filmu: { name: "Lumen", url: path("https://embed.filmu.in") },
+  dulo: { name: "Happer", url: (type, id, season, episode) => type === "movie" ? `https://dulo.mov/watch/movie/${id}` : `https://dulo.mov/watch/tv/${id}/${season}/${episode}` },
 };
+
+export const DEFAULT_PLAYER_SOURCE: PlayerSource = "cinesrc";
 
 export const PLAYER_SOURCE_OPTIONS = (Object.keys(PLAYER_SERVERS) as PlayerSource[]).map((id) => ({
   id,
