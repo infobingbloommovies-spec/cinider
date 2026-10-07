@@ -101,10 +101,13 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
   // Server failure detection: if the embed doesn't load within 12s, show fallback.
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const loadedRef = useRef(false);
+  useEffect(() => { loadedRef.current = loaded; }, [loaded]);
   useEffect(() => {
     setLoaded(false);
+    loadedRef.current = false;
     setFailed(false);
-    const t = window.setTimeout(() => setFailed((f) => f || true), 12000);
+    const t = window.setTimeout(() => { if (!loadedRef.current) setFailed(true); }, 12000);
     return () => window.clearTimeout(t);
   }, [url, serverVersion]);
   useEffect(() => { if (loaded) setFailed(false); }, [loaded]);
@@ -254,6 +257,12 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
               </select>
               <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
             </label>
+            <button
+              onClick={() => setFailed(true)}
+              className="h-11 rounded-full border border-foreground/15 bg-background/70 px-4 text-sm font-semibold text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary sm:h-12"
+            >
+              Not working?
+            </button>
             <button
               onClick={toggleFullscreen}
               aria-label="Fullscreen"
