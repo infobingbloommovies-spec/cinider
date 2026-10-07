@@ -16,6 +16,8 @@ const ToWatch = ({ kind }: { kind: "movie" | "tv" }) => {
 import OfflineBanner from "@/components/OfflineBanner";
 import AppSplashScreen from "@/components/AppSplashScreen";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import CiniderOnboarding from "@/components/CiniderOnboarding";
+import TvPrefsEffects from "@/components/TvPrefsEffects";
 
 import MaintenanceNotice from "@/components/MaintenanceNotice";
 
@@ -155,6 +157,8 @@ const App = () => {
       <Sonner />
       <BrowserRouter>
         <MaintenanceNotice />
+        <CiniderOnboarding />
+        <TvPrefsEffects />
         
         
         <RouteErrorBoundary>
