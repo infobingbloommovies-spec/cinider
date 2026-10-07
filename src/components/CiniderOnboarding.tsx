@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "@/assets/cinider-flame.png";
 import { usePopularMovies } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
@@ -29,6 +29,7 @@ const CiniderOnboarding = () => {
   const [terms, setTerms] = useState(false);
   const [bandwidth, setBandwidth] = useState(false);
   const popular = usePopularMovies();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const re = () => { setStep(0); setOpen(true); };
@@ -39,11 +40,14 @@ const CiniderOnboarding = () => {
   if (!open) return null;
   const next = () => setStep((s) => s + 1);
   const finish = () => {
+    // Mark done BEFORE navigating so it can never reopen and loop.
     try {
       localStorage.setItem(KEY, "done");
       localStorage.setItem("cinider:profile", JSON.stringify({ name, genres, movies, bandwidthSharing: bandwidth }));
     } catch { /* ignore */ }
     setOpen(false);
+    setStep(0);
+    navigate("/home", { replace: true });
   };
   const toggle = <T,>(list: T[], v: T, set: (l: T[]) => void, max = 99) =>
     set(list.includes(v) ? list.filter((x) => x !== v) : list.length < max ? [...list, v] : list);

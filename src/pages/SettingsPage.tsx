@@ -11,7 +11,7 @@ import { resetOnboarding } from "@/components/CiniderOnboarding";
 
 const useTvPref = <T,>(key: string, initial: T) => {
   const [v, setV] = useState<T>(() => { try { const s = localStorage.getItem(`cinider:tv:${key}`); return s ? JSON.parse(s) : initial; } catch { return initial; } });
-  const set = (n: T) => { setV(n); try { localStorage.setItem(`cinider:tv:${key}`, JSON.stringify(n)); } catch { /* ignore */ } toast.success("Saved"); };
+  const set = (n: T) => { setV(n); try { localStorage.setItem(`cinider:tv:${key}`, JSON.stringify(n)); } catch { /* ignore */ } window.dispatchEvent(new CustomEvent("cinider:tv:changed")); toast.success("Saved"); };
   return [v, set] as const;
 };
 
