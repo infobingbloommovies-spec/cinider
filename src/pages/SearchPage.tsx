@@ -193,7 +193,15 @@ const SearchPage = () => {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  const debouncedQuery = useDebounced(query, 220);
+  const debouncedQuery = useDebounced(query, 300);
+
+  // Results update live as the user types (keyboard or remote) — no dropdown.
+  useEffect(() => {
+    const q = debouncedQuery.trim();
+    setSearchQuery(q);
+    setSearchParams(q ? { q } : {}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedQuery]);
 
   // Live suggestions (YouTube-style) while typing
   const { data: liveSuggest = [] } = useQuery({
@@ -346,37 +354,6 @@ const SearchPage = () => {
             )}
           </div>
 
-          {/* YouTube-style live suggestions */}
-          {suggestOpen && liveSuggest.length > 0 && (
-            <div
-              className="absolute left-9 right-0 top-full mt-1.5 z-50 rounded-xl overflow-hidden shadow-2xl"
-              style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.1)" }}
-            >
-              {liveSuggest.map((s: any) => {
-                const t = s.media_type === "tv" ? "tv" : "movie";
-                const title = s.title || s.name || "Untitled";
-                const date = s.release_date || s.first_air_date || "";
-                return (
-                  <button
-                    key={`${t}-${s.id}`}
-                    onClick={() => pickSuggestion(s)}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 text-left hover:bg-white/5 border-b border-white/5 last:border-b-0"
-                  >
-                    <div className="w-9 h-12 rounded overflow-hidden bg-black/50 flex-shrink-0">
-                      {s.poster_path && <img src={img(s.poster_path, "w200")} alt="" className="w-full h-full object-cover" loading="lazy" />}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[11.5px] font-semibold text-white truncate">{title}</p>
-                      <p className="text-[10px] text-white/50">
-                        {t === "tv" ? "Series" : "Movie"}{date ? ` · ${date.slice(0, 4)}` : ""}
-                      </p>
-                    </div>
-                    <Search className="w-3 h-3 text-white/40" />
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
