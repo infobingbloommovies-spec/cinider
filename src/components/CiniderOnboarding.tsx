@@ -27,7 +27,6 @@ const CiniderOnboarding = () => {
   const [genres, setGenres] = useState<string[]>([]);
   const [movies, setMovies] = useState<number[]>([]);
   const [terms, setTerms] = useState(false);
-  const [bandwidth, setBandwidth] = useState(false);
   const popular = usePopularMovies();
   const navigate = useNavigate();
 
@@ -38,15 +37,17 @@ const CiniderOnboarding = () => {
   }, []);
 
   if (!open) return null;
+  const posters = (popular.data || []).map((m) => img(m.poster_path, "w342")).filter(Boolean) as string[];
   const next = () => setStep((s) => s + 1);
   const finish = () => {
     // Mark done BEFORE navigating so it can never reopen and loop.
     try {
       localStorage.setItem(KEY, "done");
-      localStorage.setItem("cinider:profile", JSON.stringify({ name, genres, movies, bandwidthSharing: bandwidth }));
+      localStorage.setItem("cinider:profile", JSON.stringify({ name, genres, movies }));
     } catch { /* ignore */ }
     setOpen(false);
     setStep(0);
+    window.dispatchEvent(new CustomEvent("cinider:onboarding:done"));
     navigate("/home", { replace: true });
   };
   const toggle = <T,>(list: T[], v: T, set: (l: T[]) => void, max = 99) =>
@@ -100,22 +101,7 @@ const CiniderOnboarding = () => {
         <button className={primary} onClick={next}>Continue</button>
       </div>
     </Screen>,
-    <Screen key="b" title="Help Keep Cinider Running" text="Cinider may use a portion of your unused internet bandwidth through bandwidth-sharing technology. When enabled, your device can securely share part of its available connection with our network while you're using Cinider. This helps support the service without relying on traditional advertising.">
-      <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-5 text-left">
-        <p className="mb-2 text-lg font-bold">What does this mean?</p>
-        <ul className="list-disc space-y-1 pl-5 text-base text-foreground/80">
-          <li>Uses only a portion of your available bandwidth</li>
-          <li>Works in the background</li>
-          <li>You can disable it later in Settings</li>
-          <li>It doesn't give others access to your personal files or account</li>
-          <li>Your normal internet connection remains available</li>
-        </ul>
-      </div>
-      <Checkbox checked={bandwidth} onChange={setBandwidth}>I understand and agree to bandwidth sharing</Checkbox>
-      <button className={primary} disabled={!bandwidth} onClick={next}>Agree & Continue</button>
-      <p className="text-sm text-muted-foreground">By continuing, you confirm that you have read and agree to the Bandwidth Sharing Terms.</p>
-    </Screen>,
-    <Screen key="d" title="You're all set! 🎬" text="Thanks for helping make Cinider possible. Your experience has been personalized and you're ready to start watching.">
+    <Screen key="d" title="You're all set! 🎬" text="Your experience has been personalized and you're ready to start watching.">
       <button autoFocus className={primary} onClick={next}>Continue</button>
     </Screen>,
     <Screen key="f" title={`Welcome to Cinider, ${name.trim() || "friend"}.`} text="Your watchlist starts here. Enjoy the show.">
@@ -126,10 +112,20 @@ const CiniderOnboarding = () => {
 
   return (
     <div className="fixed inset-0 z-[90] overflow-y-auto bg-background">
+      {posters.length > 0 && (
+        <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+          <div className="absolute -inset-[20%] grid grid-cols-6 gap-3 opacity-40 sm:grid-cols-8 lg:grid-cols-10" style={{ transform: "rotate(-12deg) scale(1.1)" }}>
+            {[...posters, ...posters, ...posters, ...posters].slice(0, 80).map((p, i) => (
+              <img key={i} src={p} alt="" loading="lazy" className="aspect-[2/3] w-full rounded-md object-cover" />
+            ))}
+          </div>
+          <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, hsl(var(--background) / 0.75) 0%, hsl(var(--background) / 0.92) 55%, hsl(var(--background)) 100%)" }} />
+        </div>
+      )}
       <div className="absolute inset-x-0 top-0 h-1 bg-muted">
         <div className="h-full bg-primary transition-all" style={{ width: `${((step + 1) / screens.length) * 100}%` }} />
       </div>
-      <div className="flex min-h-full items-center justify-center px-6 py-12">{screens[Math.min(step, screens.length - 1)]}</div>
+      <div className="relative flex min-h-full items-center justify-center px-6 py-12">{screens[Math.min(step, screens.length - 1)]}</div>
     </div>
   );
 };
