@@ -19,6 +19,7 @@ import {
   img,
   tmdb,
   type TmdbItem,
+  kidsFilter,
 } from "@/lib/tmdb";
 
 type ResultItem = TmdbItem & { _type: "movie" | "tv"; _bucket: FilterKey };
@@ -240,8 +241,8 @@ const SearchPage = () => {
           seen.add(k);
           return true;
         });
-      const mergedMovies = dedup([...movies, ...personFilmography.movies], "movie");
-      const mergedTv = dedup([...tv, ...personFilmography.tv], "tv");
+      const mergedMovies = kidsFilter(dedup([...movies, ...personFilmography.movies], "movie"));
+      const mergedTv = kidsFilter(dedup([...tv, ...personFilmography.tv], "tv"));
       const decorated: ResultItem[] = [
         ...mergedMovies.map((m) => {
           let bucket: FilterKey = "movies";
@@ -357,12 +358,8 @@ const SearchPage = () => {
         </div>
 
         <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
-          </section>
-
-          <section className="min-w-0">
-
-        {showExplore ? (
-          <>
+        {showExplore && (
+          <div className="mt-5">
             <div className="flex items-center gap-1.5 mb-3">
               <Flame className="w-4 h-4 fill-[#F2345F]" style={{ color: "#F2345F" }} />
               <h2 className="text-white text-sm font-bold">{headerTitle}</h2>
@@ -370,23 +367,20 @@ const SearchPage = () => {
             {isFetching && results.length === 0 ? (
               <BrandedLoadingState label="Loading trending" />
             ) : (
-              <>
-                <div className="grid grid-cols-3 gap-2 pb-4">
-                  {(results as ResultItem[]).slice(0, 24).map((m, i) => (
-                    <div key={`sg-${m._type}-${m.id}`} className="contents">
-                      <ExploreCard item={m} onClick={() => openItem(m)} />
-                      {(i === 5 || i === 11 || i === 17) && (
-                        <div className="col-span-3 -mx-5 my-1">
-                          <SponsoredLabel />
-                          <InlineAdRow count={4} />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </>
+              <div className="grid grid-cols-3 gap-2 pb-4">
+                {(results as ResultItem[]).slice(0, 24).map((m) => (
+                  <ExploreCard key={`sg-${m._type}-${m.id}`} item={m} onClick={() => openItem(m)} />
+                ))}
+              </div>
             )}
-          </>
+          </div>
+        )}
+          </section>
+
+          <section className="min-w-0">
+
+        {showExplore ? (
+          <div className="hidden md:grid h-64 place-items-center rounded-2xl border border-dashed border-white/10 text-center text-sm text-white/50">Start typing with the keyboard — results appear here.</div>
         ) : (
           <>
             {/* Type filter chips */}

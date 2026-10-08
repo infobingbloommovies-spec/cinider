@@ -1,3 +1,4 @@
+import { isKidsMode, KIDS_GENRES } from "@/lib/profiles";
 // Centralized TMDB API client. Calls api.themoviedb.org directly from the
 // browser with a v3 API key so content keeps loading independently of any
 // backend/edge-function availability. Returns normalized shapes.
@@ -64,7 +65,13 @@ export async function tmdb<T = any>(path: string, params: Record<string, string 
 
 export async function fetchList(path: string, fallbackType?: "movie" | "tv"): Promise<TmdbItem[]> {
   const data = await tmdb<TmdbList>(path);
-  return (data.results || []).map(r => normalize(r, fallbackType));
+  return kidsFilter((data.results || []).map(r => normalize(r, fallbackType)));
+}
+
+/** In Kids profile / parental mode, only family & animation titles are kept. */
+export function kidsFilter<T extends { genre_ids?: number[]; adult?: boolean }>(items: T[]): T[] {
+  if (!isKidsMode()) return items;
+  return items.filter((i) => !i.adult && (i.genre_ids || []).some((g) => KIDS_GENRES.includes(g)) && !(i.genre_ids || []).some((g) => [27, 53, 80, 10752].includes(g)));
 }
 
 // Endpoint shortcuts

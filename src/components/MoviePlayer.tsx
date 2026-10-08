@@ -7,6 +7,8 @@ import {
   getEmbedUrl,
   PLAYER_SERVER_EVENT,
   PLAYER_SOURCE_OPTIONS,
+  PLAYER_SERVERS,
+  isRedirectBlockOn,
   type PlayerSource,
 } from "@/lib/playerServers";
 
@@ -123,6 +125,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
   const [countdown, setCountdown] = useState<number | null>(null);
   useEffect(() => {
     if (!onNext) return;
+    try { if (JSON.parse(localStorage.getItem("app_settings") || "{}").autoplay === false) return; } catch { /* ignore */ }
     const onMsg = (e: MessageEvent) => {
       let d: any = e.data;
       if (typeof d === "string") { try { d = JSON.parse(d); } catch { /* keep string */ } }
@@ -170,6 +173,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
           allowFullScreen
           referrerPolicy="origin"
+          {...(PLAYER_SERVERS[source].protected && isRedirectBlockOn() ? { sandbox: "allow-scripts allow-same-origin allow-forms allow-presentation" } : {})}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />

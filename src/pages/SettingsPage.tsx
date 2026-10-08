@@ -8,6 +8,10 @@ import UpdateServers from "@/components/UpdateServers";
 import { useState } from "react";
 import { Tv, Type, Maximize, Sparkles } from "lucide-react";
 import { resetOnboarding } from "@/components/CiniderOnboarding";
+import { openProfilePicker } from "@/components/ProfileGate";
+import { getActiveProfile } from "@/lib/profiles";
+import { useQueryClient } from "@tanstack/react-query";
+import { Users } from "lucide-react";
 
 const useTvPref = <T,>(key: string, initial: T) => {
   const [v, setV] = useState<T>(() => { try { const s = localStorage.getItem(`cinider:tv:${key}`); return s ? JSON.parse(s) : initial; } catch { return initial; } });
@@ -75,6 +79,7 @@ const SettingSelect = ({ icon: Icon, label, description, value, options, onChang
 
 const SettingsPage = () => {
   const { settings, update } = useSettings();
+  const qc = useQueryClient();
 
   const set = <K extends keyof AppSettings>(key: K, label: string) => (val: AppSettings[K]) => {
     update(key, val);
@@ -83,19 +88,22 @@ const SettingsPage = () => {
 
   const [overscan, setOverscan] = useTvPref("overscan", false);
   const [remoteMode, setRemoteMode] = useTvPref("remote", true);
-  const [subSize, setSubSize] = useTvPref("subSize", "Large");
-  const [dialogue, setDialogue] = useTvPref("dialogue", false);
   const [screensaver, setScreensaver] = useTvPref("screensaver", "10 min");
+  const [blockRedirects, setBlockRedirects] = useTvPref("blockRedirects", true);
+  const active = getActiveProfile();
 
   const clearCache = () => {
     if ('caches' in window) { caches.keys().then(names => names.forEach(n => caches.delete(n))); }
     localStorage.removeItem("continue_watching");
+    localStorage.removeItem("cinider-query-cache");
     toast.success("Cache cleared");
   };
 
+  const rowBtn = "w-full flex items-center gap-4 p-4 lg:p-6 rounded-2xl bg-card border border-border/30 text-left outline-none focus-visible:ring-4 focus-visible:ring-primary";
+
   return (
     <AppLayout>
-      <SEO title="Settings – Cinider" description="Manage your Cinider preferences — playback, notifications, privacy and account settings." />
+      <SEO title="Settings – Cinider" description="Manage your Cinider preferences — playback, profiles and TV settings." />
       <div className="max-w-5xl mx-auto px-5 py-6 lg:px-10 lg:py-10">
         <div className="flex items-center gap-3 mb-6">
           <Link to="/profile" className="p-2 rounded-lg hover:bg-secondary"><ArrowLeft className="w-5 h-5 text-foreground" /></Link>
@@ -103,37 +111,28 @@ const SettingsPage = () => {
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-1 mb-2">TV</p>
-          <SettingToggle icon={Tv} label="Remote Control Mode" description="Bigger focus highlights for arrow-key remotes" value={remoteMode} onChange={setRemoteMode} />
+          <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-1 mb-2">Profiles</p>
+          <button onClick={openProfilePicker} className={rowBtn}>
+            <Users className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+            <span><span className="block text-base lg:text-xl font-semibold">Switch or manage profiles</span><span className="block text-sm lg:text-base text-muted-foreground">Watching as {active?.name || "—"}{active?.kids ? " (Kids)" : ""}</span></span>
+          </button>
+          <SettingToggle icon={Shield} label="Kids Mode on this device" description="Only show family & animation titles for every profile" value={settings.parentalControl} onChange={(v) => { set("parentalControl", "Kids mode")(v); qc.invalidateQueries(); }} />
+
+          <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">TV</p>
+          <SettingToggle icon={Tv} label="Remote Control Mode" description="Arrow keys move around, OK selects, Back goes back" value={remoteMode} onChange={setRemoteMode} />
           <SettingToggle icon={Maximize} label="Fit to TV Screen" description="Adds a safe margin so edges are not cut off" value={overscan} onChange={setOverscan} />
-          <SettingToggle icon={Volume2} label="Clear Dialogue" description="Makes voices easier to hear" value={dialogue} onChange={setDialogue} />
-          <SettingSelect icon={Type} label="Subtitle Size" description="Size of subtitles on the TV" value={subSize} options={["Normal", "Large", "Extra Large"]} onChange={setSubSize} />
+          <SettingToggle icon={Lock} label="Turn off ads & redirects" description="Protected servers play in a locked box that blocks pop-ups" value={blockRedirects} onChange={setBlockRedirects} />
           <SettingSelect icon={Moon} label="Screensaver" description="Dim the screen when idle" value={screensaver} options={["Off", "5 min", "10 min", "30 min"]} onChange={setScreensaver} />
-          <button onClick={resetOnboarding} className="w-full flex items-center gap-4 p-4 lg:p-6 rounded-2xl bg-card border border-border/30 text-left outline-none focus-visible:ring-4 focus-visible:ring-primary">
+          <button onClick={resetOnboarding} className={rowBtn}>
             <Sparkles className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
             <span><span className="block text-base lg:text-xl font-semibold">Run Setup Again</span><span className="block text-sm lg:text-base text-muted-foreground">Show the welcome setup screens</span></span>
           </button>
 
           <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Playback</p>
-          <SettingToggle icon={Play} label="Autoplay Next" description="Automatically play the next video" value={settings.autoplay} onChange={set("autoplay", "Autoplay")} />
-          <SettingToggle icon={Subtitles} label="Subtitles" description="Show subtitles when available" value={settings.subtitles} onChange={set("subtitles", "Subtitles")} />
-          <SettingToggle icon={Eye} label="Auto Skip Intro" description="Skip openings automatically" value={settings.autoSkipIntro} onChange={set("autoSkipIntro", "Auto skip intro")} />
-          <SettingToggle icon={Play} label="Background Play" description="Continue audio in background" value={settings.backgroundPlay} onChange={set("backgroundPlay", "Background play")} />
-          <SettingToggle icon={Smartphone} label="Picture-in-Picture" description="Mini player when navigating" value={settings.pipMode} onChange={set("pipMode", "PiP")} />
-          <SettingToggle icon={Lock} label="Screen Lock" description="Lock controls in fullscreen" value={settings.screenLock} onChange={set("screenLock", "Screen lock")} />
-          <SettingSelect icon={Volume2} label="Playback Speed" description="Default speed" value={settings.playbackSpeed} options={["0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x"]} onChange={set("playbackSpeed", "Playback speed")} />
-          <SettingSelect icon={Eye} label="Video Quality" description="Default quality" value={settings.videoQuality} options={["Auto", "360p", "480p", "720p", "1080p"]} onChange={set("videoQuality", "Video quality")} />
+          <SettingToggle icon={Play} label="Autoplay Next Episode" description="Count down and play the next episode" value={settings.autoplay} onChange={set("autoplay", "Autoplay")} />
 
           <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Update Servers</p>
           <UpdateServers />
-
-          <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">General</p>
-          <SettingToggle icon={Bell} label="Notifications" description="Get notified about new content" value={settings.notifications} onChange={set("notifications", "Notifications")} />
-          <SettingToggle icon={Moon} label="Dark Mode" description="Use dark theme" value={settings.darkMode} onChange={set("darkMode", "Dark mode")} />
-          <SettingToggle icon={Wifi} label="Data Saver" description="Reduce data usage" value={settings.dataSaver} onChange={set("dataSaver", "Data saver")} />
-          <SettingToggle icon={Clock} label="Watch History" description="Save viewing history" value={settings.history} onChange={set("history", "History")} />
-          <SettingToggle icon={Shield} label="Parental Controls" description="Restrict mature content" value={settings.parentalControl} onChange={set("parentalControl", "Parental controls")} />
-          <SettingSelect icon={Globe} label="Language" description="Display language" value={settings.language} options={["English", "Spanish", "French", "German", "Japanese", "Korean"]} onChange={set("language", "Language")} />
 
           <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Storage</p>
           <button onClick={clearCache} className="w-full flex items-center gap-4 p-4 lg:p-6 rounded-2xl bg-card hover:bg-destructive/10 outline-none focus-visible:ring-4 focus-visible:ring-primary transition-colors border border-border/30">

@@ -18,6 +18,7 @@ import AppSplashScreen from "@/components/AppSplashScreen";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import CiniderOnboarding from "@/components/CiniderOnboarding";
 import TvPrefsEffects from "@/components/TvPrefsEffects";
+import ProfileGate from "@/components/ProfileGate";
 
 import MaintenanceNotice from "@/components/MaintenanceNotice";
 
@@ -158,6 +159,7 @@ const App = () => {
       <BrowserRouter>
         <MaintenanceNotice />
         <CiniderOnboarding />
+        <ProfileGate />
         <TvPrefsEffects />
         
         

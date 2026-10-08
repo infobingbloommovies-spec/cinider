@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ciniderFlame from "@/assets/cinider-flame.png";
 
-const DURATION_MS = 15000;
+const DURATION_MS = 10000;
 const FADE_MS = 700;
 
 const AppSplashScreen = () => {

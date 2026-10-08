@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTvSpatialNav } from "@/hooks/useTvSpatialNav";
 
 export const TV_PREFS_EVENT = "cinider:tv:changed";
 
@@ -12,6 +13,8 @@ const MINUTES: Record<string, number> = { "5 min": 5, "10 min": 10, "30 min": 30
 const TvPrefsEffects = () => {
   const [v, setV] = useState(0);
   const [idle, setIdle] = useState(false);
+  const [remote, setRemote] = useState(() => read("remote", true));
+  useTvSpatialNav(remote);
 
   useEffect(() => {
     const bump = () => setV((n) => n + 1);
@@ -23,7 +26,9 @@ const TvPrefsEffects = () => {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("tv-overscan", read("overscan", false));
-    root.classList.toggle("tv-remote", read("remote", true));
+    const r = read("remote", true);
+    root.classList.toggle("tv-remote", r);
+    setRemote(r);
   }, [v]);
 
   useEffect(() => {
