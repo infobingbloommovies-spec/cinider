@@ -37,7 +37,7 @@ const CiniderOnboarding = () => {
   }, []);
 
   if (!open) return null;
-  const posters = (popular.data || []).map((m) => img(m.poster_path, "w342")).filter(Boolean) as string[];
+  const posters = (popular.data || []).map((m) => img(m.poster_path, "w300")).filter(Boolean) as string[];
   const next = () => setStep((s) => s + 1);
   const finish = () => {
     // Mark done BEFORE navigating so it can never reopen and loop.
