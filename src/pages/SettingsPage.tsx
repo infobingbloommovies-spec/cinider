@@ -8,6 +8,10 @@ import UpdateServers from "@/components/UpdateServers";
 import { useState } from "react";
 import { Tv, Type, Maximize, Sparkles } from "lucide-react";
 import { resetOnboarding } from "@/components/CiniderOnboarding";
+import { openProfilePicker } from "@/components/ProfileGate";
+import { getActiveProfile } from "@/lib/profiles";
+import { useQueryClient } from "@tanstack/react-query";
+import { Users } from "lucide-react";
 
 const useTvPref = <T,>(key: string, initial: T) => {
   const [v, setV] = useState<T>(() => { try { const s = localStorage.getItem(`cinider:tv:${key}`); return s ? JSON.parse(s) : initial; } catch { return initial; } });
@@ -75,6 +79,7 @@ const SettingSelect = ({ icon: Icon, label, description, value, options, onChang
 
 const SettingsPage = () => {
   const { settings, update } = useSettings();
+  const qc = useQueryClient();
 
   const set = <K extends keyof AppSettings>(key: K, label: string) => (val: AppSettings[K]) => {
     update(key, val);

@@ -1,3 +1,4 @@
+import { isKidsMode, KIDS_GENRES } from "@/lib/profiles";
 // Centralized TMDB API client. Calls api.themoviedb.org directly from the
 // browser with a v3 API key so content keeps loading independently of any
 // backend/edge-function availability. Returns normalized shapes.
