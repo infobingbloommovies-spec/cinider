@@ -19,6 +19,7 @@ import {
   img,
   tmdb,
   type TmdbItem,
+  kidsFilter,
 } from "@/lib/tmdb";
 
 type ResultItem = TmdbItem & { _type: "movie" | "tv"; _bucket: FilterKey };
