@@ -7,6 +7,8 @@ import {
   getEmbedUrl,
   PLAYER_SERVER_EVENT,
   PLAYER_SOURCE_OPTIONS,
+  PLAYER_SERVERS,
+  isRedirectBlockOn,
   type PlayerSource,
 } from "@/lib/playerServers";
 
@@ -170,6 +172,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
           allowFullScreen
           referrerPolicy="origin"
+          {...(PLAYER_SERVERS[source].protected && isRedirectBlockOn() ? { sandbox: "allow-scripts allow-same-origin allow-forms allow-presentation" } : {})}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />

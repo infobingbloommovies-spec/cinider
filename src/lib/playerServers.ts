@@ -10,10 +10,10 @@ const path = (base: string, suffix = ""): UrlBuilder => (type, id, season, episo
   type === "movie" ? `${base}/movie/${id}${suffix}` : `${base}/tv/${id}/${season}/${episode}${suffix}`;
 
 // Order here is the order shown in the player. First entry is the default.
-export const PLAYER_SERVERS: Record<PlayerSource, { name: string; url: UrlBuilder }> = {
-  cinesrc: { name: "Default", url: path("https://cinesrc.st/embed") },
-  moviesapi: { name: "Nova", url: path("https://moviesapi.to") },
-  vidzen: { name: "Vale", url: path("https://vidzen.fun") },
+export const PLAYER_SERVERS: Record<PlayerSource, { name: string; url: UrlBuilder; protected?: boolean }> = {
+  cinesrc: { name: "Default", url: path("https://cinesrc.st/embed") , protected: true },
+  moviesapi: { name: "Nova", url: path("https://moviesapi.to") , protected: true },
+  vidzen: { name: "Vale", url: path("https://vidzen.fun") , protected: true },
   vidbolt: { name: "VidBolt", url: path("https://vidbolt.xyz", "?theme=9b5cff") },
   vidcore: { name: "Crimson", url: path("https://vidcore.io/embed") },
   vidnest: { name: "Helix", url: path("https://vidnest.fun") },
@@ -27,8 +27,14 @@ export const DEFAULT_PLAYER_SOURCE: PlayerSource = "cinesrc";
 
 export const PLAYER_SOURCE_OPTIONS = (Object.keys(PLAYER_SERVERS) as PlayerSource[]).map((id) => ({
   id,
-  label: PLAYER_SERVERS[id].name,
+  label: PLAYER_SERVERS[id].protected ? `${PLAYER_SERVERS[id].name} (Protected)` : PLAYER_SERVERS[id].name,
+  protected: !!PLAYER_SERVERS[id].protected,
 }));
+
+/** "Turn off ads & redirects" — when on, protected servers play inside a sandbox that blocks pop-ups and redirects. */
+export function isRedirectBlockOn(): boolean {
+  try { const v = localStorage.getItem("cinider:tv:blockRedirects"); return v ? JSON.parse(v) === true : true; } catch { return true; }
+}
 
 export type ServerOverrides = Partial<Record<PlayerSource, string>>;
 
