@@ -360,14 +360,20 @@ const SearchPage = () => {
         <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
         {showExplore && (
           <div className="mt-5">
-          <>
             <div className="flex items-center gap-1.5 mb-3">
               <Flame className="w-4 h-4 fill-[#F2345F]" style={{ color: "#F2345F" }} />
               <h2 className="text-white text-sm font-bold">{headerTitle}</h2>
             </div>
             {isFetching && results.length === 0 ? (
               <BrandedLoadingState label="Loading trending" />
+            ) : (
+              <div className="grid grid-cols-3 gap-2 pb-4">
+                {(results as ResultItem[]).slice(0, 24).map((m) => (
+                  <ExploreCard key={`sg-${m._type}-${m.id}`} item={m} onClick={() => openItem(m)} />
+                ))}
               </div>
+            )}
+          </div>
         )}
           </section>
 
@@ -375,24 +381,6 @@ const SearchPage = () => {
 
         {showExplore ? (
           <div className="hidden md:grid h-64 place-items-center rounded-2xl border border-dashed border-white/10 text-center text-sm text-white/50">Start typing with the keyboard — results appear here.</div>
-        ) : (
-              <>
-                <div className="grid grid-cols-3 gap-2 pb-4">
-                  {(results as ResultItem[]).slice(0, 24).map((m, i) => (
-                    <div key={`sg-${m._type}-${m.id}`} className="contents">
-                      <ExploreCard item={m} onClick={() => openItem(m)} />
-                      {(i === 5 || i === 11 || i === 17) && (
-                        <div className="col-span-3 -mx-5 my-1">
-                          <SponsoredLabel />
-                          <InlineAdRow count={4} />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
         ) : (
           <>
             {/* Type filter chips */}
