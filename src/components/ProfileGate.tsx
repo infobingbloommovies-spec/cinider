@@ -106,7 +106,7 @@ const ProfileGate = () => {
                   {manage && <Pencil className="absolute h-8 w-8 rounded-full bg-background/70 p-1.5 text-foreground" />}
                   {p.pin && !manage && <Lock className="absolute bottom-2 right-2 h-5 w-5" />}
                 </span>
-                <span className="text-lg font-semibold text-muted-foreground group-focus-visible:text-foreground lg:text-2xl">{p.name}{p.kids ? " · Kids" : ""}</span>
+                <span className="text-lg font-semibold text-muted-foreground group-focus-visible:text-foreground lg:text-2xl">{p.name}{p.kids && !/kid/i.test(p.name) ? " · Kids" : ""}</span>
               </button>
             ))}
             {profiles.length < 6 && (
