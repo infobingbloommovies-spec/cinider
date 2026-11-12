@@ -43,6 +43,9 @@ import LikedVideosPage from "./pages/LikedVideosPage";
 import AnimePage from "./pages/AnimePage";
 import AnimeDetailPage from "./pages/AnimeDetailPage";
 import LiveTVPage from "./pages/LiveTVPage";
+import ConnectPhonePage from "./pages/ConnectPhonePage";
+import PhoneRemotePage from "./pages/PhoneRemotePage";
+import RemoteReceiver from "@/components/RemoteReceiver";
 import SettingsPage from "./pages/SettingsPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import AnimationPage from "./pages/AnimationPage";
@@ -161,6 +164,7 @@ const App = () => {
         <CiniderOnboarding />
         <ProfileGate />
         <TvPrefsEffects />
+        <RemoteReceiver />
         
         
         <RouteErrorBoundary>
@@ -194,6 +198,8 @@ const App = () => {
           <Route path="/anime" element={<AnimePage />} />
           <Route path="/anime/:id" element={<AnimeDetailPage />} />
           <Route path="/live-tv" element={<LiveTVPage />} />
+          <Route path="/connect" element={<ConnectPhonePage />} />
+          <Route path="/remote" element={<PhoneRemotePage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/watch" element={<ShortsPage />} />
           <Route path="/watch/:videoId" element={<WatchPage />} />

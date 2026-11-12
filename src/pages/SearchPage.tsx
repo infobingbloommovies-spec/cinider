@@ -337,24 +337,7 @@ const SearchPage = () => {
           <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-white/5">
             <ArrowLeft className="w-4 h-4 text-white" />
           </button>
-          <div className="flex-1 flex items-center gap-2 rounded-full px-3 py-2" style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}>
-            <Search className="w-3.5 h-3.5 text-white/50" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); }}
-              onFocus={() => setSuggestOpen(true)}
-              onKeyDown={(e) => e.key === "Enter" && handleSearch(query)}
-              placeholder="Search movies, shows, genres..."
-              className="flex-1 bg-transparent text-white text-xs placeholder:text-white/50 outline-none"
-            />
-            {query && (
-              <button onClick={() => { setQuery(""); handleSearch(""); }} className="text-[10px] text-white/50 hover:text-white">
-                clear
-              </button>
-            )}
-          </div>
-
+          <span className="text-sm font-bold text-white/70">Search</span>
         </div>
 
         <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
@@ -378,6 +361,17 @@ const SearchPage = () => {
           </section>
 
           <section className="min-w-0">
+        {/* Big typed-query display */}
+        <div className="mb-4 flex min-h-[64px] items-end justify-between gap-4 border-b border-white/10 pb-3">
+          <p className={`min-w-0 break-words text-3xl font-black tracking-tight md:text-5xl ${query ? "text-white" : "text-white/30"}`} aria-live="polite">
+            {query || "Type to search…"}<span className="ml-1 inline-block h-[0.9em] w-[3px] animate-pulse bg-[#F2345F] align-middle" />
+          </p>
+          {query && (
+            <button onClick={() => { setQuery(""); handleSearch(""); }} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-white/80 hover:text-white focus-visible:ring-4 focus-visible:ring-[#F2345F] outline-none">
+              Clear
+            </button>
+          )}
+        </div>
 
         {showExplore ? (
           <div className="hidden md:grid h-64 place-items-center rounded-2xl border border-dashed border-white/10 text-center text-sm text-white/50">Start typing with the keyboard — results appear here.</div>

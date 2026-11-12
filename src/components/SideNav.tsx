@@ -1,4 +1,8 @@
 import { NavLink, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Users, Smartphone } from "lucide-react";
+import { getActiveProfile, PROFILES_EVENT } from "@/lib/profiles";
+import { openProfilePicker } from "@/components/ProfileGate";
 import {
   Home, Film, Tv, Clapperboard, Palette, Camera, Radio, Mic2,
   Download, Bookmark, Heart, Settings, Library, Search,
@@ -20,6 +24,7 @@ const yours = [
   { to: "/library", label: "Library", icon: Library },
   { to: "/my-list", label: "Watchlist", icon: Bookmark },
   { to: "/liked", label: "Liked", icon: Heart },
+  { to: "/connect", label: "Connect Phone", icon: Smartphone },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -46,6 +51,23 @@ const Group = ({ title, items }: { title: string; items: typeof browse }) => (
   </div>
 );
 
+const ProfileSwitch = () => {
+  const [p, setP] = useState(getActiveProfile);
+  useEffect(() => { const f = () => setP(getActiveProfile()); window.addEventListener(PROFILES_EVENT, f); return () => window.removeEventListener(PROFILES_EVENT, f); }, []);
+  return (
+    <button onClick={openProfilePicker}
+      className="group mx-3 mt-3 flex min-h-14 items-center gap-3 rounded-md border border-border/70 bg-card/65 px-3 py-2 text-left outline-none transition hover:border-primary/70 focus-visible:scale-[1.025] focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/25">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-base font-black text-primary-foreground" style={{ background: p?.color || "hsl(var(--primary))" }}>
+        {(p?.name || "?").slice(0, 1).toUpperCase()}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-bold text-foreground">{p?.name || "Choose profile"}{p?.kids ? " · Kids" : ""}</span>
+        <span className="flex items-center gap-1 text-xs text-muted-foreground"><Users className="h-3 w-3" /> Switch profile</span>
+      </span>
+    </button>
+  );
+};
+
 /** Fixed desktop sidebar shell — TV-style navigation. */
 const SideNav = () => (
   <aside className="fixed bottom-0 left-0 top-0 z-40 hidden w-[280px] flex-col border-r border-primary/20 bg-gradient-to-b from-background to-surface-2 md:flex">
@@ -58,6 +80,7 @@ const SideNav = () => (
       />
       <span className="text-base font-extrabold text-gradient-bb tracking-tight">Cinider</span>
     </Link>
+    <ProfileSwitch />
     <nav className="flex-1 overflow-y-auto px-3 py-4 scrollbar-hide">
       <Group title="Browse" items={browse} />
       <Group title="Your Stuff" items={yours} />

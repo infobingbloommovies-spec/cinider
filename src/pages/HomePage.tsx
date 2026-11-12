@@ -26,6 +26,8 @@ import {
   useDocumentaryTv,
 } from "@/hooks/useTmdb";
 import { GENRES } from "@/lib/tmdb";
+import KidsYouTubeHub from "@/components/KidsYouTubeHub";
+import { isKidsMode } from "@/lib/profiles";
 
 const HomePage = () => {
   const trendingMovies = useTrendingMovies();
@@ -73,6 +75,8 @@ const HomePage = () => {
       <NewMoviesBanner />
 
       <TmdbHero item={heroItem} type="movie" isLoading={trendingMovies.isLoading} />
+
+      {isKidsMode() && <KidsYouTubeHub />}
 
       <CategoryChips />
 
