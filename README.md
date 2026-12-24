@@ -64,6 +64,8 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
 
+The GitHub Pages preview is available at [infobingbloommovies-spec.github.io/cinider](https://infobingbloommovies-spec.github.io/cinider/). Pushes to the `github-pages` branch build and deploy it through GitHub Actions.
+
 ## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!
