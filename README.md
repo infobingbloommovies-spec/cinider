@@ -64,7 +64,7 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
 
-The GitHub Pages preview is available at [infobingbloommovies-spec.github.io/cinider](https://infobingbloommovies-spec.github.io/cinider/). To publish without Actions, configure Pages to deploy from the `github-pages` branch and `/docs` folder.
+The GitHub Pages preview is available at [infobingbloommovies-spec.github.io/cinider](https://infobingbloommovies-spec.github.io/cinider/). It is published without Actions from the root of the `github-pages` branch.
 
 ## Can I connect a custom domain to my Lovable project?
 
