@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTvSpatialNav } from "@/hooks/useTvSpatialNav";
+import { publicAsset } from "@/lib/publicAsset";
 
 export const TV_PREFS_EVENT = "cinider:tv:changed";
 
@@ -47,7 +48,7 @@ const TvPrefsEffects = () => {
   return (
     <div className="fixed inset-0 z-[95] grid place-items-center bg-background/95 animate-fade-in" onClick={() => setIdle(false)}>
       <div className="flex flex-col items-center gap-4">
-        <img src="/logo-compact.png" alt="Cinider" className="h-24 w-24 animate-pulse" />
+        <img src={publicAsset("logo-compact.png")} alt="Cinider" className="h-24 w-24 animate-pulse" />
         <p className="text-lg text-muted-foreground">Press any key to continue</p>
       </div>
     </div>

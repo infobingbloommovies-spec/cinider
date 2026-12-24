@@ -7,6 +7,7 @@ import TmdbRow from "@/components/TmdbRow";
 import DownloadButton from "@/components/DownloadButton";
 import { useTvDetail, useTvSeason, useTvSimilar, useTvRecommendations, useTrendingTv, usePopularTv, useTopRatedTv } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
+import { publicAsset } from "@/lib/publicAsset";
 import InlineAdRow from "@/components/InlineAdRow";
 
 const TVDetailPage = () => {
@@ -235,7 +236,7 @@ const TVDetailPage = () => {
                 {cast.map((c: any) => (
                   <div key={c.credit_id || c.id} className="flex-shrink-0 w-[90px]">
                     <div className="aspect-[2/3] rounded-lg overflow-hidden bg-card">
-                      <img src={img(c.profile_path, "w300") || "/placeholder.svg"} alt={c.name} loading="lazy" className="w-full h-full object-cover" />
+                      <img src={img(c.profile_path, "w300") || publicAsset("placeholder.svg")} alt={c.name} loading="lazy" className="w-full h-full object-cover" />
                     </div>
                     <p className="text-[11px] font-medium text-foreground mt-1 line-clamp-1">{c.name}</p>
                     <p className="text-[9px] text-muted-foreground line-clamp-1">{c.character}</p>

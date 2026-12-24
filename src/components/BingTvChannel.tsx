@@ -6,7 +6,9 @@ import SEO from "@/components/SEO";
 import MoviePlayer from "@/components/MoviePlayer";
 import { usePopularMovies } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
-const logo = "/logo-compact.png";
+import { publicAsset } from "@/lib/publicAsset";
+
+const logo = publicAsset("logo-compact.png");
 
 /**
  * Cinider TV — a virtual 24/7 movie channel. Deterministically selects

@@ -1,3 +1,5 @@
+import { publicAsset } from "@/lib/publicAsset";
+
 interface Props {
   variant?: "loading" | "coming-soon";
   label?: string;
@@ -16,7 +18,7 @@ const PlayerBrandLoader = ({ variant = "loading", label }: Props) => {
       style={{ background: "#0A0A0A" }}
     >
       <img
-        src="/logo-compact.png"
+        src={publicAsset("logo-compact.png")}
         alt="Cinider"
         className={`h-14 w-14 rounded-xl drop-shadow-[0_0_24px_rgba(74, 163, 255,0.55)] ${bouncing ? "animate-bounce" : ""}`}
       />

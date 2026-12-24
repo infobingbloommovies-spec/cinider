@@ -23,7 +23,8 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
   } else {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      const base = import.meta.env.BASE_URL;
+      navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {});
     });
   }
 }

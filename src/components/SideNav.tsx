@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Users, Smartphone } from "lucide-react";
 import { getActiveProfile, PROFILES_EVENT } from "@/lib/profiles";
 import { openProfilePicker } from "@/components/ProfileGate";
+import { publicAsset } from "@/lib/publicAsset";
 import {
   Home, Film, Tv, Clapperboard, Palette, Camera, Radio, Mic2,
   Download, Bookmark, Heart, Settings, Library, Search, PanelLeftClose, PanelLeftOpen,
@@ -86,7 +87,7 @@ const SideNav = () => {
   <div className={`flex h-16 items-center border-b border-white/[0.07] ${collapsed ? "justify-center px-2" : "justify-between px-5"}`}>
   <Link to="/home" aria-label="Cinider Home" className="flex items-center gap-3">
       <img
-        src="/logo-compact.png"
+        src={publicAsset("logo-compact.png")}
         alt="Cinider"
       className="h-9 w-9"
       style={{ filter: "drop-shadow(0 0 10px hsl(var(--primary) / 0.35))" }}

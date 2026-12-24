@@ -10,7 +10,9 @@ import { useMyList } from "@/hooks/useMyList";
 import { useContinueWatching } from "@/hooks/useContinueWatching";
 import { toast } from "@/components/ui/sonner";
 import ContentCard from "@/components/ContentCard";
-import logoImg from "/logo.png";
+import { publicAsset } from "@/lib/publicAsset";
+
+const logoImg = publicAsset("logo.png");
 
 const ProfilePage = () => {
   const { canInstall, isInstalled, install } = useInstallPrompt();

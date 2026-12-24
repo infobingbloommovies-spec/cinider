@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
 import { img } from "@/lib/tmdb";
+import { publicAsset } from "@/lib/publicAsset";
 
 interface ContinueItem {
   id: number;
@@ -69,7 +70,7 @@ const TmdbContinueRow = () => {
             it.type === "tv"
               ? `/watch/tv/${it.id}/${it.season ?? 1}/${it.episode ?? 1}`
               : `/watch/movie/${it.id}`;
-          const poster = img(it.poster_path, "w500") || "/placeholder.svg";
+          const poster = img(it.poster_path, "w500") || publicAsset("placeholder.svg");
           return (
             <Link
               key={`${it.type}-${it.id}-${it.season}-${it.episode}`}

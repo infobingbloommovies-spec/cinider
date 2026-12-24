@@ -8,6 +8,7 @@ import SEO from "@/components/SEO";
 
 import InlineAdRow from "@/components/InlineAdRow";
 import { BRAND_PROVIDER_MAP } from "@/components/StreamingBrandsRow";
+import { publicAsset } from "@/lib/publicAsset";
 
 import {
   searchMovies,
@@ -58,7 +59,7 @@ const SkeletonRow = () => (
 const BrandedLoadingState = ({ label = "Loading…" }: { label?: string }) => (
   <div className="space-y-2 pb-4">
     <div className="flex flex-col items-center justify-center gap-2 py-4">
-      <img src="/logo-compact.png" alt="Cinider" className="h-12 w-12 animate-pulse rounded-xl" />
+      <img src={publicAsset("logo-compact.png")} alt="Cinider" className="h-12 w-12 animate-pulse rounded-xl" />
       <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">{label}</p>
     </div>
     {Array.from({ length: 6 }).map((_, i) => <SkeletonRow key={i} />)}
@@ -361,7 +362,7 @@ const SearchPage = () => {
               <BrandedLoadingState label="Searching" />
             ) : filtered.length === 0 ? (
               <div className="py-8 flex flex-col items-center text-center">
-                <img src="/logo-compact.png" alt="" className="h-14 w-14 mb-3 rounded-xl opacity-90" />
+                <img src={publicAsset("logo-compact.png")} alt="" className="h-14 w-14 mb-3 rounded-xl opacity-90" />
                 <p className="text-sm font-semibold text-foreground">No exact matches</p>
                 <p className="mt-1 mb-5 text-xs text-muted-foreground">
                   {related.length > 0 ? `Showing related results for "${searchQuery}"` : `Nothing matches "${searchQuery}". Here's what's trending.`}

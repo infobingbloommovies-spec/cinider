@@ -2,6 +2,7 @@ import { Download, ShieldCheck, Smartphone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
+import { publicAsset } from "@/lib/publicAsset";
 
 const DownloadApkPage = () => (
   <AppLayout>
@@ -30,7 +31,7 @@ const DownloadApkPage = () => (
             <p className="text-xs text-muted-foreground">Updated with each release build</p>
           </div>
           <a
-            href="/downloads/app-release.apk"
+            href={publicAsset("downloads/app-release.apk")}
             download
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
           >

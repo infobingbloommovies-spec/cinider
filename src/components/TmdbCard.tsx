@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Star, Play } from "lucide-react";
 import { TmdbItem, img } from "@/lib/tmdb";
+import { publicAsset } from "@/lib/publicAsset";
 
 interface TmdbCardProps {
   item: TmdbItem;
@@ -15,7 +16,7 @@ const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
   const mediaType = type || item.media_type || (item.first_air_date ? "tv" : "movie");
   const to = `/${mediaType}/${item.id}`;
   const year = (item.release_date || item.first_air_date || "").slice(0, 4);
-  const poster = img(item.poster_path, "w300") || "/placeholder.svg";
+  const poster = img(item.poster_path, "w300") || publicAsset("placeholder.svg");
 
   const sizingClass = fill ? "w-full" : "w-[108px] sm:w-[128px] md:w-[148px] lg:w-[160px]";
   const inlineStyle = !fill && width ? { width, minWidth: width } : undefined;

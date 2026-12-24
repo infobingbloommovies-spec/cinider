@@ -7,6 +7,7 @@ import TmdbRow from "@/components/TmdbRow";
 import TrailerModal from "@/components/TrailerModal";
 import { useMovieDetail, useMovieSimilar, useMovieRecommendations, useTrendingMovies, usePopularMovies, useTopRatedMovies } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
+import { publicAsset } from "@/lib/publicAsset";
 import DownloadButton from "@/components/DownloadButton";
 import InlineAdRow from "@/components/InlineAdRow";
 import { movieSchema } from "@/lib/seoSchemas";
@@ -158,7 +159,7 @@ const MovieDetailPage = () => {
                   <div key={c.cast_id || c.credit_id || c.id} className="flex-shrink-0 w-[90px]">
                     <div className="aspect-[2/3] rounded-lg overflow-hidden bg-card">
                       <img
-                        src={img(c.profile_path, "w300") || "/placeholder.svg"}
+                        src={img(c.profile_path, "w300") || publicAsset("placeholder.svg")}
                         alt={c.name}
                         loading="lazy"
                         className="w-full h-full object-cover"

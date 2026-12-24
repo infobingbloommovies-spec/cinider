@@ -1,3 +1,5 @@
+import { publicAsset } from "@/lib/publicAsset";
+
 interface Props {
   size?: number;
   withWordmark?: boolean;
@@ -15,7 +17,7 @@ const BrandLogo = ({ size = 56, withWordmark = true, wordmarkSize = "md", classN
   return (
     <div className={`flex flex-col items-center ${className}`}>
       <img
-        src="/logo-compact.png"
+        src={publicAsset("logo-compact.png")}
         alt="Cinider"
         style={{ width: size, height: size, objectFit: "contain" }}
       />

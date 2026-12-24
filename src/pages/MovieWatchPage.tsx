@@ -8,6 +8,7 @@ import TmdbRow from "@/components/TmdbRow";
 import { recordContinue } from "@/components/TmdbContinueRow";
 import { useMovieDetail, useMovieRecommendations, useMovieSimilar, useTrendingMovies } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
+import { publicAsset } from "@/lib/publicAsset";
 import { useSafeBack } from "@/hooks/useSafeBack";
 import InlineAdRow from "@/components/InlineAdRow";
 
@@ -61,7 +62,7 @@ const MovieWatchPage = () => {
             <div className="mt-6 flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
               {cast.map((p: any) => (
                 <Link key={p.credit_id || p.id} to={`/search?q=${encodeURIComponent(p.name)}`} className="flex w-24 shrink-0 flex-col items-center rounded-lg p-1 text-center outline-none focus-visible:ring-4 focus-visible:ring-primary">
-                  <span className="h-16 w-16 overflow-hidden rounded-full bg-muted"><img src={img(p.profile_path, "w200") || "/placeholder.svg"} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
+                  <span className="h-16 w-16 overflow-hidden rounded-full bg-muted"><img src={img(p.profile_path, "w200") || publicAsset("placeholder.svg")} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
                   <span className="mt-1 w-full truncate text-sm font-semibold">{p.name}</span>
                 </Link>
               ))}

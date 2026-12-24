@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { SIDEBAR_CHANGE_EVENT } from "./SideNav";
 import { useSafeBack } from "@/hooks/useSafeBack";
+import { publicAsset } from "@/lib/publicAsset";
 
 const primaryNav = [
   { to: "/home", label: "Home", icon: Home },
@@ -97,7 +98,7 @@ const TopBar = () => {
           {/* Logo */}
           <Link to="/home" className="flex md:hidden items-center gap-2 flex-shrink-0">
             <img
-              src={"/logo-compact.png"}
+              src={publicAsset("logo-compact.png")}
               alt="Cinider"
               className="h-8 w-8 object-contain"
               style={{ filter: "drop-shadow(0 0 8px hsl(var(--primary) / 0.45))" }}
@@ -175,7 +176,7 @@ const TopBar = () => {
           <aside className="fixed top-0 left-0 bottom-0 z-[70] w-[82%] max-w-[300px] bg-card shadow-2xl flex flex-col animate-slide-in-right" style={{ animation: "slide-in-right 0.3s ease-out reverse" }}>
             <div className="flex items-center justify-between px-4 h-14 border-b border-border">
               <Link to="/home" onClick={() => setDrawerOpen(false)} className="flex items-center gap-2">
-                <img src={"/logo-compact.png"} alt="" className="w-8 h-8" style={{ filter: "drop-shadow(0 0 6px hsl(var(--primary) / 0.5))" }} />
+                <img src={publicAsset("logo-compact.png")} alt="" className="w-8 h-8" style={{ filter: "drop-shadow(0 0 6px hsl(var(--primary) / 0.5))" }} />
                 <span className="text-base font-extrabold text-gradient-bb">Cinider</span>
               </Link>
               <button

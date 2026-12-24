@@ -1,5 +1,5 @@
 import { Component, ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 interface State {
   error: Error | null;
@@ -35,9 +35,9 @@ class Boundary extends Component<{ children: ReactNode; resetKey: string }, Stat
           >
             Try again
           </button>
-          <a href="/home" className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground">
+          <Link to="/home" className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground">
             Home
-          </a>
+          </Link>
         </div>
       </div>
     );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BellRing, X } from "lucide-react";
+import { publicAsset } from "@/lib/publicAsset";
 
 const UPDATE_URL = "https://whatsapp.com/channel/0029VbD2CdHEwEjtJ5Utbo2n";
 
@@ -22,7 +23,7 @@ const AppUpdateNotice = () => {
     if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
       new Notification("Cinider update", {
         body: "Join our WhatsApp channel for the latest APK and app news.",
-        icon: "/logo-compact.png",
+        icon: publicAsset("logo-compact.png"),
       });
     }
   };
