@@ -11,29 +11,23 @@ interface AdSlotProps {
 const AD_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:468px;height:60px;overflow:hidden;background:transparent}*{box-sizing:border-box}</style></head>
 <body>
-<script>
-  atOptions = {
-    'key' : '2ab8ad74a3e32df9ad7497afd9faf48b',
-    'format' : 'iframe',
-    'height' : 60,
-    'width' : 468,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bancadeltempoidea.org/22/2ab8ad74a3e32df9ad7497afd9faf48b"></script>
+<div id="container-9a838d74a8d9a98b0a8ef6324dd35db8" style="width:100%;height:100%"></div>
+<script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/9a838d74a8d9a98b0a8ef6324dd35db8"></script>
 <script>
   (function () {
     function reportFill() {
-      var hasFrame = Array.from(document.querySelectorAll('iframe')).some(function (frame) {
-        var src = frame.getAttribute('src');
-        return Boolean(src && src !== 'about:blank');
-      });
-      var hasCreative = hasFrame ||
-        Boolean(document.querySelector('img, video, object, canvas, ins, a')) ||
-        Boolean(document.body.innerText && document.body.innerText.trim());
+      var container = document.getElementById('container-9a838d74a8d9a98b0a8ef6324dd35db8');
+      var hasCreative = Boolean(container && container.querySelector(
+        'iframe[src]:not([src="about:blank"]), img, video, object, canvas, ins, a'
+      ));
       parent.postMessage({ type: 'cinider-ad-slot', filled: hasCreative }, '*');
     }
-    new MutationObserver(reportFill).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(reportFill).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['src']
+    });
     window.addEventListener('load', function () { setTimeout(reportFill, 300); });
     setTimeout(reportFill, 1200);
   })();
