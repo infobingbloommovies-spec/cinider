@@ -1,15 +1,13 @@
-import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Lock, Info, Trash2 } from "lucide-react";
+import { ArrowLeft, Bell, Moon, Globe, Shield, Wifi, Play, Eye, Clock, Volume2, Subtitles, Smartphone, Info, Trash2, Tv, Maximize, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 import { useSettings, AppSettings } from "@/hooks/useSettings";
 import UpdateServers from "@/components/UpdateServers";
-import { useState } from "react";
-import { Tv, Type, Maximize, Sparkles } from "lucide-react";
-import { resetOnboarding } from "@/components/CiniderOnboarding";
+import { useEffect, useState } from "react";
 import { openProfilePicker } from "@/components/ProfileGate";
-import { getActiveProfile } from "@/lib/profiles";
+import { getActiveProfile, loadProfiles, saveProfiles, PROFILES_EVENT, type Profile } from "@/lib/profiles";
 import { useQueryClient } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 
@@ -77,6 +75,114 @@ const SettingSelect = ({ icon: Icon, label, description, value, options, onChang
   </div>
 );
 
+const FamilyPinSetting = () => {
+  const [profiles, setProfiles] = useState<Profile[]>(loadProfiles);
+  const [editing, setEditing] = useState(false);
+  const [pin, setPin] = useState("");
+  const [confirmPin, setConfirmPin] = useState("");
+  const family = profiles.find((profile) => profile.id === "main" || profile.name.trim().toLowerCase() === "family");
+
+  useEffect(() => {
+    const refresh = () => setProfiles(loadProfiles());
+    window.addEventListener(PROFILES_EVENT, refresh);
+    return () => window.removeEventListener(PROFILES_EVENT, refresh);
+  }, []);
+
+  const savePin = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!family || pin.length !== 4 || pin !== confirmPin) return;
+    const updated = profiles.map((profile) => profile.id === family.id ? { ...profile, pin } : profile);
+    try {
+      saveProfiles(updated);
+      setProfiles(updated);
+      setPin("");
+      setConfirmPin("");
+      setEditing(false);
+      toast.success("Family PIN saved");
+    } catch {
+      toast.error("Could not save the Family PIN. Check device storage and try again.");
+    }
+  };
+
+  const removePin = () => {
+    if (!family) return;
+    const updated = profiles.map((profile) => {
+      if (profile.id !== family.id) return profile;
+      const { pin: _pin, ...withoutPin } = profile;
+      return withoutPin;
+    });
+    try {
+      saveProfiles(updated);
+      setProfiles(updated);
+      toast.success("Family PIN removed");
+    } catch {
+      toast.error("Could not remove the Family PIN. Check device storage and try again.");
+    }
+  };
+
+  return (
+    <section className="rounded-2xl border border-border/30 bg-card p-4 lg:p-6">
+      <div className="flex items-center gap-4">
+        <Lock className="h-6 w-6 shrink-0 text-primary lg:h-8 lg:w-8" />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-base font-semibold text-foreground lg:text-xl">Family profile PIN</h2>
+          <p className="text-sm text-muted-foreground lg:text-base">
+            Optional. {family?.pin ? "A 4-digit PIN is set." : "Set a 4-digit PIN to protect the Family profile."}
+          </p>
+        </div>
+        {family && !editing && (
+          <button
+            type="button"
+            onClick={() => { setEditing(true); setPin(""); setConfirmPin(""); }}
+            className="shrink-0 rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground outline-none hover:bg-secondary focus-visible:ring-4 focus-visible:ring-primary"
+          >
+            {family.pin ? "Change PIN" : "Set PIN"}
+          </button>
+        )}
+      </div>
+      {editing && (
+        <form onSubmit={savePin} className="mt-5 grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1 text-sm font-medium text-muted-foreground">
+            New 4-digit PIN
+            <input
+              autoFocus
+              inputMode="numeric"
+              type="password"
+              autoComplete="new-password"
+              maxLength={4}
+              value={pin}
+              onChange={(event) => setPin(event.target.value.replace(/\D/g, ""))}
+              className="h-12 rounded-xl border border-border bg-background px-4 text-lg tracking-[0.4em] text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary"
+            />
+          </label>
+          <label className="grid gap-1 text-sm font-medium text-muted-foreground">
+            Confirm PIN
+            <input
+              inputMode="numeric"
+              type="password"
+              autoComplete="new-password"
+              maxLength={4}
+              value={confirmPin}
+              onChange={(event) => setConfirmPin(event.target.value.replace(/\D/g, ""))}
+              className="h-12 rounded-xl border border-border bg-background px-4 text-lg tracking-[0.4em] text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary"
+            />
+          </label>
+          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+            <button type="submit" disabled={pin.length !== 4 || pin !== confirmPin} className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-40">
+              Save PIN
+            </button>
+            <button type="button" onClick={() => { setEditing(false); setPin(""); setConfirmPin(""); }} className="rounded-full border border-border px-6 py-3 font-semibold text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary">
+              Cancel
+            </button>
+            {family?.pin && <button type="button" onClick={removePin} className="rounded-full border border-destructive/50 px-6 py-3 font-semibold text-destructive outline-none focus-visible:ring-4 focus-visible:ring-destructive">Remove PIN</button>}
+            {pin.length === 4 && confirmPin.length === 4 && pin !== confirmPin && <span role="alert" className="text-sm text-destructive">PINs do not match.</span>}
+          </div>
+        </form>
+      )}
+    </section>
+  );
+};
+
 const SettingsPage = () => {
   const { settings, update } = useSettings();
   const qc = useQueryClient();
@@ -89,7 +195,6 @@ const SettingsPage = () => {
   const [overscan, setOverscan] = useTvPref("overscan", false);
   const [remoteMode, setRemoteMode] = useTvPref("remote", true);
   const [screensaver, setScreensaver] = useTvPref("screensaver", "10 min");
-  const [blockRedirects, setBlockRedirects] = useTvPref("blockRedirects", true);
   const active = getActiveProfile();
 
   const clearCache = () => {
@@ -116,17 +221,13 @@ const SettingsPage = () => {
             <Users className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
             <span><span className="block text-base lg:text-xl font-semibold">Switch or manage profiles</span><span className="block text-sm lg:text-base text-muted-foreground">Watching as {active?.name || "—"}{active?.kids ? " (Kids)" : ""}</span></span>
           </button>
+          <FamilyPinSetting />
           <SettingToggle icon={Shield} label="Kids Mode on this device" description="Only show family & animation titles for every profile" value={settings.parentalControl} onChange={(v) => { set("parentalControl", "Kids mode")(v); qc.invalidateQueries(); }} />
 
           <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">TV</p>
           <SettingToggle icon={Tv} label="Remote Control Mode" description="Arrow keys move around, OK selects, Back goes back" value={remoteMode} onChange={setRemoteMode} />
           <SettingToggle icon={Maximize} label="Fit to TV Screen" description="Adds a safe margin so edges are not cut off" value={overscan} onChange={setOverscan} />
-          <SettingToggle icon={Lock} label="Turn off ads & redirects" description="Protected servers play in a locked box that blocks pop-ups" value={blockRedirects} onChange={setBlockRedirects} />
           <SettingSelect icon={Moon} label="Screensaver" description="Dim the screen when idle" value={screensaver} options={["Off", "5 min", "10 min", "30 min"]} onChange={setScreensaver} />
-          <button onClick={resetOnboarding} className={rowBtn}>
-            <Sparkles className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
-            <span><span className="block text-base lg:text-xl font-semibold">Run Setup Again</span><span className="block text-sm lg:text-base text-muted-foreground">Show the welcome setup screens</span></span>
-          </button>
 
           <p className="text-sm lg:text-lg font-bold text-muted-foreground uppercase tracking-widest px-1 pt-6 mb-2">Playback</p>
           <SettingToggle icon={Play} label="Autoplay Next Episode" description="Count down and play the next episode" value={settings.autoplay} onChange={set("autoplay", "Autoplay")} />

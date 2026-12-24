@@ -259,7 +259,7 @@ const DownloadSourceSheet = ({
             <span className="w-11 h-11 grid place-items-center rounded-xl bg-amber-400/15 text-amber-400 mb-3">
               {source === "fast" ? <Zap className="w-5 h-5" /> : <ExternalLink className="w-5 h-5" />}
             </span>
-            <Loader2 className="w-6 h-6 text-[#F2345F] animate-spin" />
+            <Loader2 className="w-6 h-6 text-[#4AA3FF] animate-spin" />
             <p className="mt-3 text-[12px] font-semibold text-white">Finding download…</p>
             <p className="mt-1 text-[10.5px] text-white/50">
               Checking quality options for “{title}” {isSeries ? `· ${episodeLabel}` : ""}.
@@ -293,7 +293,7 @@ const DownloadSourceSheet = ({
               <button
                 onClick={continueToExternal}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-bold text-white hover:opacity-90"
-                style={{ background: "#F2345F" }}
+                style={{ background: "#4AA3FF" }}
               >
                 Continue <ExternalLink className="w-3 h-3" />
               </button>
@@ -331,7 +331,7 @@ const DownloadSourceSheet = ({
                   onClick={() => onPick(d)}
                   className="w-full flex items-center gap-3 p-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-left transition"
                 >
-                  <span className="w-9 h-9 grid place-items-center rounded-lg bg-[#F2345F]/15 text-[#F2345F]">
+                  <span className="w-9 h-9 grid place-items-center rounded-lg bg-[#4AA3FF]/15 text-[#4AA3FF]">
                     <Download className="w-4 h-4" />
                   </span>
                   <span className="flex-1">
@@ -377,7 +377,7 @@ const DownloadSourceSheet = ({
               <button
                 onClick={() => void resolve(source)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-bold text-white hover:opacity-90"
-                style={{ background: "#F2345F" }}
+                style={{ background: "#4AA3FF" }}
               >
                 Try again
               </button>

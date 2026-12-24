@@ -79,7 +79,7 @@ const AnimePage = () => {
         <p className="text-sm text-muted-foreground mt-1">25 hand-picked collections</p>
       </div>
 
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={9} />
 
       {/* Sticky category menu */}
       <div className="sticky top-12 md:top-14 z-30 bg-background/95 backdrop-blur border-b border-border">
@@ -102,7 +102,6 @@ const AnimePage = () => {
       {ROWS.map((r, i) => (
         <div key={r.title} id={`anime-${slugify(r.title)}`} className="scroll-mt-28">
           <AnimeRow title={r.title} params={r.params} />
-          {(i === 4 || i === 10 || i === 16 || i === 21) && <InlineAdRow />}
         </div>
       ))}
     </AppLayout>

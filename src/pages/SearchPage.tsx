@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, ArrowLeft, Loader2, Flame, Star, Play } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -23,31 +23,28 @@ import {
 } from "@/lib/tmdb";
 
 type ResultItem = TmdbItem & { _type: "movie" | "tv"; _bucket: FilterKey };
-type FilterKey = "all" | "movies" | "series" | "anime" | "animation";
+type FilterKey = "all" | "movies" | "anime" | "series" | "tv";
 
 const FILTERS: { label: string; value: FilterKey }[] = [
   { label: "All", value: "all" },
   { label: "Movies", value: "movies" },
-  { label: "Series", value: "series" },
   { label: "Anime", value: "anime" },
-  { label: "Animation", value: "animation" },
+  { label: "Series", value: "series" },
+  { label: "TV Shows", value: "tv" },
 ];
 
 const isAnime = (item: TmdbItem) =>
   item.genre_ids?.includes(GENRES.animation) && (item as any).original_language === "ja";
-const isAnimation = (item: TmdbItem) =>
-  item.genre_ids?.includes(GENRES.animation) && !isAnime(item);
 
 const SponsoredLabel = () => (
-  <p className="text-[9px] uppercase tracking-[0.18em] text-white/45 font-semibold mb-1.5">
-    Sponsored · Featured placements
+  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+    Sponsored
   </p>
 );
 
 const SkeletonRow = () => (
   <div
-    className="w-full flex items-center gap-3 p-2 rounded-xl animate-pulse"
-    style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)" }}
+    className="flex w-full animate-pulse items-center gap-3 rounded-xl border border-border bg-card p-2"
   >
     <div className="w-[58px] h-[82px] rounded-lg bg-white/5 flex-shrink-0" />
     <div className="flex-1 space-y-2">
@@ -62,7 +59,7 @@ const BrandedLoadingState = ({ label = "Loading…" }: { label?: string }) => (
   <div className="space-y-2 pb-4">
     <div className="flex flex-col items-center justify-center gap-2 py-4">
       <img src="/logo-compact.png" alt="Cinider" className="h-12 w-12 animate-pulse rounded-xl" />
-      <p className="text-[11px] uppercase tracking-[0.25em] text-white/50 font-semibold">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">{label}</p>
     </div>
     {Array.from({ length: 6 }).map((_, i) => <SkeletonRow key={i} />)}
   </div>
@@ -116,22 +113,21 @@ const ResultRow = ({ item, onClick }: { item: ResultItem; onClick: () => void })
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-3 p-2 rounded-xl text-left hover:bg-white/5 transition-colors"
-      style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)" }}
+      className="flex w-full items-center gap-3 rounded-xl border border-border bg-card p-2 text-left transition-colors hover:border-primary/25 hover:bg-secondary/70"
     >
-      <div className="relative w-[58px] h-[82px] rounded-lg overflow-hidden bg-black flex-shrink-0">
+      <div className="relative h-[82px] w-[58px] flex-shrink-0 overflow-hidden rounded-lg bg-background">
         {poster ? (
           <img src={img(poster, "w200")} alt={title} loading="lazy" className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full grid place-items-center text-white/25 text-[9px]">No art</div>
         )}
-        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#F2345F]">
+        <span className="absolute bottom-1 right-1 grid h-5 w-5 place-items-center rounded-full bg-primary">
           <Play className="w-2.5 h-2.5 text-white fill-white" />
         </span>
       </div>
       <div className="flex-1 min-w-0">
-        <h3 className="text-[13px] font-bold text-white truncate">{title}</h3>
-        <p className="text-[10.5px] text-white/55 mt-0.5">
+        <h3 className="truncate text-[13px] font-bold text-foreground">{title}</h3>
+        <p className="mt-0.5 text-[10.5px] text-muted-foreground">
           {item._type === "tv" ? "Series" : "Movie"}{date ? ` · ${date.slice(0, 4)}` : ""}
         </p>
         {!!item.vote_average && (
@@ -140,7 +136,7 @@ const ResultRow = ({ item, onClick }: { item: ResultItem; onClick: () => void })
           </p>
         )}
         {item.overview && (
-          <p className="text-[10px] text-white/40 mt-1 line-clamp-2">{item.overview}</p>
+          <p className="mt-1 line-clamp-2 text-[10px] text-muted-foreground">{item.overview}</p>
         )}
       </div>
     </button>
@@ -154,16 +150,15 @@ const ExploreCard = ({ item, onClick }: { item: ResultItem; onClick: () => void 
   return (
     <button
       onClick={onClick}
-      className="text-left rounded-xl overflow-hidden hover:scale-[1.02] transition-transform"
-      style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)" }}
+      className="overflow-hidden rounded-xl border border-border bg-card text-left transition duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_14px_34px_hsl(var(--primary)/0.16)]"
     >
-      <div className="relative w-full aspect-[2/3] bg-black">
+      <div className="relative aspect-[2/3] w-full bg-background">
         {poster ? (
           <img src={img(poster, "w300")} alt={title} loading="lazy" className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full grid place-items-center text-white/25 text-[9px]">No art</div>
         )}
-        <span className="absolute bottom-1 right-1 grid place-items-center w-5 h-5 rounded-full bg-[#F2345F]">
+        <span className="absolute bottom-1 right-1 grid h-5 w-5 place-items-center rounded-full bg-primary">
           <Play className="w-2.5 h-2.5 text-white fill-white" />
         </span>
         {!!item.vote_average && (
@@ -172,9 +167,9 @@ const ExploreCard = ({ item, onClick }: { item: ResultItem; onClick: () => void 
           </span>
         )}
       </div>
-      <div className="p-1.5">
-        <h3 className="text-[11px] font-bold text-white line-clamp-1 leading-tight">{title}</h3>
-        <p className="text-[9.5px] text-white/55 mt-0.5 line-clamp-1">
+      <div className="p-2">
+        <h3 className="line-clamp-1 text-[11px] font-bold leading-tight text-foreground">{title}</h3>
+        <p className="mt-0.5 line-clamp-1 text-[9.5px] text-muted-foreground">
           {item._type === "tv" ? "Series" : "Movie"}{date ? ` · ${date.slice(0, 4)}` : ""}
         </p>
       </div>
@@ -191,8 +186,6 @@ const SearchPage = () => {
   const [query, setQuery] = useState(initialQ);
   const [searchQuery, setSearchQuery] = useState(initialQ);
   const [filter, setFilter] = useState<FilterKey>("all");
-  const [suggestOpen, setSuggestOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
 
   const debouncedQuery = useDebounced(query, 300);
 
@@ -203,20 +196,6 @@ const SearchPage = () => {
     setSearchParams(q ? { q } : {}, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedQuery]);
-
-  // Live suggestions (YouTube-style) while typing
-  const { data: liveSuggest = [] } = useQuery({
-    queryKey: ["search-live", debouncedQuery],
-    queryFn: async () => {
-      if (!debouncedQuery.trim()) return [];
-      const res = await searchMulti(debouncedQuery.trim());
-      return res
-        .filter((r: any) => r.media_type === "movie" || r.media_type === "tv")
-        .slice(0, 6);
-    },
-    enabled: debouncedQuery.trim().length > 1,
-    staleTime: 1000 * 60,
-  });
 
   const { data: results = [], isFetching } = useQuery<ResultItem[]>({
     queryKey: ["mixed-search", searchQuery, provider?.providerId ?? 0],
@@ -247,13 +226,12 @@ const SearchPage = () => {
         ...mergedMovies.map((m) => {
           let bucket: FilterKey = "movies";
           if (isAnime(m)) bucket = "anime";
-          else if (isAnimation(m)) bucket = "animation";
           return { ...m, _type: "movie" as const, _bucket: bucket };
         }),
         ...mergedTv.map((t) => {
-          let bucket: FilterKey = "series";
+          let bucket: FilterKey = "tv";
           if (isAnime(t)) bucket = "anime";
-          else if (isAnimation(t)) bucket = "animation";
+          else bucket = "series";
           return { ...t, _type: "tv" as const, _bucket: bucket };
         }),
       ];
@@ -291,34 +269,19 @@ const SearchPage = () => {
     staleTime: 1000 * 60 * 30,
   });
 
-  const filtered = useMemo(
-    () => results.filter((r) => (filter === "all" ? true : r._bucket === filter)),
-    [results, filter],
-  );
+  const filtered = useMemo(() => results.filter((r) => {
+    if (filter === "all") return true;
+    if (filter === "tv") return r._type === "tv";
+    return r._bucket === filter;
+  }), [results, filter]);
 
   const handleSearch = (q: string) => {
     setSearchQuery(q.trim());
     setSearchParams(q.trim() ? { q: q.trim() } : {});
-    setSuggestOpen(false);
   };
 
   const openItem = (item: ResultItem) =>
     navigate(item._type === "tv" ? `/tv/${item.id}` : `/movie/${item.id}`);
-
-  const pickSuggestion = (item: any) => {
-    const t = item.media_type === "tv" ? "tv" : "movie";
-    navigate(t === "tv" ? `/tv/${item.id}` : `/movie/${item.id}`);
-    setSuggestOpen(false);
-  };
-
-  // Close suggestions on outside click
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setSuggestOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
 
   const showExplore = !searchQuery;
   const headerTitle = provider ? `${provider.label} picks` : "Trending now";
@@ -329,89 +292,88 @@ const SearchPage = () => {
         title={searchQuery ? `${searchQuery} – Search – Cinider` : "Explore – Cinider"}
         description={searchQuery ? `Search results for "${searchQuery}" on Cinider.` : "Explore movies, TV series, anime and animation on Cinider."}
       />
-      <div className="bg-background px-5 pt-4">
-        <div className="md:grid md:grid-cols-[minmax(420px,0.9fr)_minmax(0,1.1fr)] md:items-start md:gap-8">
-          <section className="md:sticky md:top-20">
-        {/* Search bar */}
-        <div ref={wrapRef} className="relative mb-4 flex items-center gap-2">
-          <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-white/5">
-            <ArrowLeft className="w-4 h-4 text-white" />
-          </button>
-          <span className="text-sm font-bold text-white/70">Search</span>
-        </div>
-
-        <TvKeyboard value={query} onChange={(v) => { setQuery(v); setSuggestOpen(true); }} onSearch={() => handleSearch(query)} />
-        {showExplore && (
-          <div className="mt-5">
-            <div className="flex items-center gap-1.5 mb-3">
-              <Flame className="w-4 h-4 fill-[#F2345F]" style={{ color: "#F2345F" }} />
-              <h2 className="text-white text-sm font-bold">{headerTitle}</h2>
-            </div>
-            {isFetching && results.length === 0 ? (
-              <BrandedLoadingState label="Loading trending" />
-            ) : (
-              <div className="grid grid-cols-3 gap-2 pb-4">
-                {(results as ResultItem[]).slice(0, 24).map((m) => (
-                  <ExploreCard key={`sg-${m._type}-${m.id}`} item={m} onClick={() => openItem(m)} />
-                ))}
+      <div className="min-h-[calc(100vh-3rem)] bg-background px-4 pb-12 pt-5 text-foreground sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 md:grid-cols-[minmax(250px,0.7fr)_minmax(0,1.5fr)] md:gap-10">
+          <aside className="order-2 min-w-0 md:order-1">
+            <div className="sticky top-20 hidden rounded-2xl border border-border bg-card/80 p-3 md:block">
+              <div className="mb-3 flex items-center gap-2">
+                <h2 className="text-sm font-bold text-foreground">TV Keyboard</h2>
               </div>
-            )}
-          </div>
-        )}
-          </section>
+              <TvKeyboard value={query} onChange={setQuery} onSearch={() => handleSearch(query)} />
+            </div>
+          </aside>
 
-          <section className="min-w-0">
-        {/* Big typed-query display */}
-        <div className="mb-4 flex min-h-[64px] items-end justify-between gap-4 border-b border-white/10 pb-3">
-          <p className={`min-w-0 break-words text-3xl font-black tracking-tight md:text-5xl ${query ? "text-white" : "text-white/30"}`} aria-live="polite">
-            {query || "Type to search…"}<span className="ml-1 inline-block h-[0.9em] w-[3px] animate-pulse bg-[#F2345F] align-middle" />
-          </p>
-          {query && (
-            <button onClick={() => { setQuery(""); handleSearch(""); }} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-white/80 hover:text-white focus-visible:ring-4 focus-visible:ring-[#F2345F] outline-none">
-              Clear
-            </button>
-          )}
-        </div>
+          <main className="order-1 min-w-0 md:order-2">
+            <div className="flex items-center gap-3">
+              <button onClick={() => navigate(-1)} aria-label="Go back" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-foreground/80 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+              <form
+                onSubmit={(e) => { e.preventDefault(); handleSearch(query); }}
+                className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-full border border-border bg-card focus-within:border-primary"
+              >
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search movies, anime and TV"
+                  aria-label="Search movies, anime and TV"
+                  className="h-full min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground"
+                />
+                {isFetching && <Loader2 className="mr-3 h-5 w-5 animate-spin text-muted-foreground" />}
+                <button type="submit" aria-label="Search" className="grid h-full w-16 shrink-0 place-items-center border-l border-border bg-secondary text-foreground hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+                  <Search className="h-5 w-5" />
+                </button>
+              </form>
+            </div>
 
-        {showExplore ? (
-          <div className="hidden md:grid h-64 place-items-center rounded-2xl border border-dashed border-white/10 text-center text-sm text-white/50">Start typing with the keyboard — results appear here.</div>
-        ) : (
-          <>
-            {/* Type filter chips */}
-            <div className="flex gap-2 mb-3 overflow-x-auto scrollbar-hide">
+            <div className="mt-7 flex items-center gap-2">
+              <Flame className="h-5 w-5 fill-primary text-primary" />
+              <h1 className="text-xl font-bold">{searchQuery ? `Results for “${searchQuery}”` : headerTitle}</h1>
+            </div>
+
+            <div className="my-4 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
               {FILTERS.map((f) => (
                 <button
                   key={f.value}
                   onClick={() => setFilter(f.value)}
-                  className={`px-3 py-1 rounded-full text-[10.5px] font-medium whitespace-nowrap transition-all ${filter === f.value ? "text-white" : "text-white/60 border border-white/10"}`}
-                  style={filter === f.value ? { background: "#F2345F" } : { background: "#141414" }}
+                  aria-pressed={filter === f.value}
+                  className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${filter === f.value ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/80"}`}
                 >
                   {f.label}
                 </button>
               ))}
             </div>
 
-            {isFetching ? (
+            {showExplore && isFetching && filtered.length === 0 && (
+              <BrandedLoadingState label="Loading trending" />
+            )}
+
+            {showExplore && filtered.length > 0 && (
+              <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {filtered.slice(0, 18).map((item) => (
+                  <ExploreCard key={`trending-${item._type}-${item.id}`} item={item} onClick={() => openItem(item)} />
+                ))}
+              </div>
+            )}
+
+            {!showExplore && (isFetching ? (
               <BrandedLoadingState label="Searching" />
             ) : filtered.length === 0 ? (
               <div className="py-8 flex flex-col items-center text-center">
                 <img src="/logo-compact.png" alt="" className="h-14 w-14 mb-3 rounded-xl opacity-90" />
-                <p className="text-sm font-semibold text-white">No exact matches</p>
-                <p className="text-xs text-white/55 mt-1 mb-5">
+                <p className="text-sm font-semibold text-foreground">No exact matches</p>
+                <p className="mt-1 mb-5 text-xs text-muted-foreground">
                   {related.length > 0 ? `Showing related results for "${searchQuery}"` : `Nothing matches "${searchQuery}". Here's what's trending.`}
                 </p>
                 {(related.length > 0 ? related : trending).length > 0 && (
-                  <div className="text-left w-full">
-                    <h3 className="text-[11px] font-semibold text-white/80 mb-2">
+                  <div className="w-full text-left">
+                    <h3 className="mb-2 text-[11px] font-semibold text-foreground/80">
                       {related.length > 0 ? "Related results" : "You might like"}
                     </h3>
                     <div className="space-y-2">
                       {((related.length > 0 ? related : trending) as any[]).slice(0, 12).map((m: any) => (
-                        <ResultRow
-                          key={`sgg-${m._type}-${m.id}`}
-                          item={{ ...m, _bucket: "all" }}
-                          onClick={() => navigate(m._type === "tv" ? `/tv/${m.id}` : `/movie/${m.id}`)}
-                        />
+                        <ResultRow key={`sgg-${m._type}-${m.id}`} item={{ ...m, _bucket: "all" }} onClick={() => navigate(m._type === "tv" ? `/tv/${m.id}` : `/movie/${m.id}`)} />
                       ))}
                     </div>
                   </div>
@@ -419,27 +381,17 @@ const SearchPage = () => {
               </div>
             ) : (
               <>
-                <p className="text-[10px] text-white/50 mb-2">
-                  {filtered.length} result{filtered.length === 1 ? "" : "s"} for "{searchQuery}"
-                </p>
+                <SponsoredLabel />
+                <InlineAdRow slot={10} className="mb-4" />
+                <p className="mb-3 text-xs text-muted-foreground">{filtered.length} result{filtered.length === 1 ? "" : "s"}</p>
                 <div className="space-y-2 pb-4">
-                  {filtered.map((item, i) => (
-                    <div key={`${item._type}-${item.id}`}>
-                      <ResultRow item={item} onClick={() => openItem(item)} />
-                      {(i + 1) % 6 === 0 && i < filtered.length - 1 && (
-                        <div className="-mx-5 my-2">
-                          <SponsoredLabel />
-                          <InlineAdRow count={4} />
-                        </div>
-                      )}
-                    </div>
+                  {filtered.map((item) => (
+                    <ResultRow key={`${item._type}-${item.id}`} item={item} onClick={() => openItem(item)} />
                   ))}
                 </div>
               </>
-            )}
-          </>
-        )}
-          </section>
+            ))}
+          </main>
         </div>
       </div>
     </AppLayout>

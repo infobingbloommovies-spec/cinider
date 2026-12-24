@@ -22,12 +22,12 @@ const TmdbCard = ({ item, type, width, fill, rank }: TmdbCardProps) => {
 
   return (
     <Link to={to} className={`group flex-shrink-0 snap-start ${sizingClass}`} style={inlineStyle}>
-      <div className="aspect-[2/3] rounded-2xl overflow-hidden relative bg-card shadow-md transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_16px_40px_hsl(var(--primary)/0.35)]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-white/[0.06] bg-card shadow-lg transition duration-200 group-hover:-translate-y-1 group-hover:border-primary/30 group-hover:shadow-[0_18px_40px_hsl(var(--primary)/0.22)] group-focus-visible:ring-2 group-focus-visible:ring-primary">
         <img
           src={poster}
           alt={item.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.035]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity">

@@ -9,6 +9,7 @@ import { recordContinue } from "@/components/TmdbContinueRow";
 import { useTrendingTv, useTvDetail, useTvSeason } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
 import { useSafeBack } from "@/hooks/useSafeBack";
+import InlineAdRow from "@/components/InlineAdRow";
 
 const selectCls = "h-11 appearance-none rounded-full border border-foreground/15 bg-background/70 pl-4 pr-9 text-sm font-semibold text-foreground outline-none backdrop-blur focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:text-base max-w-[220px]";
 
@@ -22,6 +23,7 @@ const TvWatchPage = () => {
   const seasonQuery = useTvSeason(tmdbId, seasonNum);
   const seasons = (data?.seasons || []).filter((s: any) => s.season_number > 0);
   const episodes = seasonQuery.data?.episodes || [];
+  const prevEp = episodes.find((e: any) => e.episode_number === episodeNum - 1);
   const nextEp = episodes.find((e: any) => e.episode_number === episodeNum + 1);
   const current = episodes.find((e: any) => e.episode_number === episodeNum);
   const trending = useTrendingTv();
@@ -71,6 +73,7 @@ const TvWatchPage = () => {
         subtitle={`S${seasonNum} · E${episodeNum}${current?.name ? ` · ${current.name}` : ""}`}
         onBack={goBack}
         extraControls={controls}
+        onPrev={prevEp ? () => go(seasonNum, episodeNum - 1) : undefined}
         onNext={nextEp ? () => go(seasonNum, episodeNum + 1) : undefined}
         nextItem={nextEp ? { title: nextEp.name, subtitle: `E${nextEp.episode_number}` } : null}
       />
@@ -99,6 +102,8 @@ const TvWatchPage = () => {
           )}
         </div>
       )}
+
+      <InlineAdRow slot={15} className="px-4" />
 
       <div className="mx-auto w-full max-w-[1720px] space-y-1 pb-6">
         <TmdbRow title="Trending TV" items={trending.data} isLoading={trending.isLoading} type="tv" />

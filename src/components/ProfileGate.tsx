@@ -85,8 +85,6 @@ const ProfileGate = () => {
             <input type="checkbox" checked={editing.kids} onChange={(e) => setEditing({ ...editing, kids: e.target.checked })} className="h-6 w-6 accent-primary" />
             Kids profile (family & animation only)
           </label>
-          <input inputMode="numeric" type="password" maxLength={4} value={editing.pin || ""} onChange={(e) => setEditing({ ...editing, pin: e.target.value.replace(/\D/g, "") || undefined })}
-            placeholder="4-digit PIN (optional)" className="h-14 rounded-2xl border border-border bg-card px-5 text-xl outline-none focus-visible:ring-4 focus-visible:ring-primary" />
           <div className="flex flex-wrap gap-3">
             <button onClick={saveEdit} className="h-14 rounded-full bg-primary px-8 text-lg font-bold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring">Save</button>
             <button onClick={() => setEditing(null)} className="h-14 rounded-full border border-border px-8 text-lg font-bold outline-none focus-visible:ring-4 focus-visible:ring-primary">Cancel</button>

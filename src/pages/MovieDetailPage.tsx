@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Star, Play, ArrowLeft, Calendar, Clock, Film } from "lucide-react";
+import { Star, Play, ArrowLeft, Plus, Check } from "lucide-react";
 import AppLayout from "@/components/AppLayout";
 import SEO from "@/components/SEO";
 import TmdbRow from "@/components/TmdbRow";
@@ -20,6 +20,9 @@ const MovieDetailPage = () => {
   const popular = usePopularMovies();
   const topRated = useTopRatedMovies();
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
+  const [inList, setInList] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("cinider-my-list") || "[]").some((item: { id: number }) => item.id === Number(id)); } catch { return false; }
+  });
 
   if (isLoading || !data) {
     return (
@@ -87,69 +90,64 @@ const MovieDetailPage = () => {
           actors: actorNames,
         })}
       />
-      <div className="relative">
-        <div className="relative w-full h-[55vh] md:h-[70vh]">
-          {backdrop && <img src={backdrop} alt={data.title} className="absolute inset-0 w-full h-full object-cover" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-transparent to-background/40" />
-          <Link to="/home" className="absolute top-4 left-4 z-30 p-2 bg-black/50 rounded-full hover:bg-black/80 transition-colors backdrop-blur-md">
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </Link>
-        </div>
+      <div className="relative min-h-[72vh] md:min-h-[78vh]">
+        {backdrop && <img src={backdrop} alt={data.title} className="absolute inset-0 h-full w-full object-cover object-[68%_50%]" />}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/55 to-black/5" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/25" />
+        <Link to="/home" className="absolute left-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md outline-none focus-visible:ring-4 focus-visible:ring-primary">
+          <ArrowLeft className="h-5 w-5" />
+        </Link>
 
-        <div className="px-[5%] -mt-32 md:-mt-44 relative z-10 pb-8">
-          <div className="flex flex-col md:flex-row gap-6 md:gap-8">
-            {poster && (
-              <div className="w-40 md:w-60 aspect-[2/3] rounded-xl shadow-2xl overflow-hidden flex-shrink-0 self-start">
-                <img src={poster} alt={data.title} width={500} height={750} className="w-full h-full object-cover" />
-              </div>
-            )}
-            <div className="flex-1 min-w-0">
-              <h1 className="text-xl md:text-3xl font-bold text-foreground mb-1.5 tracking-tight">{data.title}</h1>
-              {data.tagline && <p className="text-xs md:text-sm italic text-muted-foreground mb-2">{data.tagline}</p>}
-              <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap mb-3">
-                {data.vote_average > 0 && (
-                  <span className="flex items-center gap-1 text-foreground font-semibold text-xs">
-                    <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" /> {data.vote_average.toFixed(1)}
-                  </span>
-                )}
-                {data.release_date && (
-                  <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {data.release_date.slice(0, 4)}</span>
-                )}
-                {runtime && (
-                  <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {runtime}</span>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {(data.genres || []).map((g: any) => (
-                  <span key={g.id} className="px-2.5 py-0.5 bg-secondary text-secondary-foreground rounded-full text-[10px] font-medium">{g.name}</span>
-                ))}
-              </div>
-              <p className="text-xs md:text-sm text-foreground/80 leading-relaxed mb-5 max-w-3xl">{data.overview}</p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to={`/watch/movie/${data.id}`}
-                  className="flex items-center gap-2 font-bold px-7 py-3 rounded-lg text-sm transition-transform hover:scale-105 shadow-xl"
-                  style={{ background: "#F2345F", color: "#fff" }}
-                >
-                  <Play className="w-4 h-4 fill-current" /> Watch Now
-                </Link>
-                <DownloadButton
-                  id={`movie-${data.id}`}
-                  type="movie"
-                  tmdbId={String(data.id)}
-                  title={data.title}
-                  year={(data.release_date || "").slice(0, 4)}
-                  poster={img(data.poster_path, "w500")}
-                  backdrop={img(data.backdrop_path, "w780")}
-                />
-              </div>
-            </div>
-
+        <div className="relative z-10 flex min-h-[72vh] max-w-[800px] flex-col justify-end px-[5%] py-10 md:min-h-[78vh] md:justify-center md:pb-12">
+          <h1 className="max-w-3xl text-4xl font-black uppercase leading-[0.92] tracking-[0.06em] text-white drop-shadow-2xl md:text-6xl lg:text-7xl">{data.title}</h1>
+          {data.tagline && <p className="mt-3 text-sm italic text-white/70 md:text-base">{data.tagline}</p>}
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-white/75 md:text-sm">
+            {year && <span>{year}</span>}
+            {runtime && <span>{runtime}</span>}
+            {data.adult && <span className="border border-white/40 px-2 py-0.5">18+</span>}
+            {data.vote_average > 0 && <span className="flex items-center gap-1 text-yellow-300"><Star className="h-4 w-4 fill-current" /> {data.vote_average.toFixed(1)}</span>}
           </div>
+          {director && <p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/55">Directed by <span className="ml-2 text-sm normal-case tracking-normal text-white/90">{director}</span></p>}
+          {actorNames.length > 0 && <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/55">Starring <span className="ml-2 text-sm normal-case tracking-normal text-white/90">{actorNames.join(", ")}</span></p>}
+          <p className="mt-5 max-w-2xl text-sm leading-6 text-white/80 md:text-base">{data.overview}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              to={`/watch/movie/${data.id}`}
+              className="inline-flex items-center gap-2 rounded-md bg-white px-7 py-3 text-sm font-black text-black outline-none transition hover:scale-[1.03] focus-visible:ring-4 focus-visible:ring-primary"
+            >
+              <Play className="h-4 w-4 fill-current" /> Play
+            </Link>
+            {trailer && (
+              <button onClick={() => setTrailerKey(trailer.key)} className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-black/35 px-6 py-3 text-sm font-bold text-white backdrop-blur-md outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary">
+                <Play className="h-4 w-4" /> Trailer
+              </button>
+            )}
+            <button
+              onClick={() => {
+                try {
+                  const list = JSON.parse(localStorage.getItem("cinider-my-list") || "[]");
+                  const exists = list.some((item: { id: number }) => item.id === data.id);
+                  const next = exists ? list.filter((item: { id: number }) => item.id !== data.id) : [...list, { id: data.id, type: "movie", title: data.title, poster_path: data.poster_path, backdrop_path: data.backdrop_path }];
+                  localStorage.setItem("cinider-my-list", JSON.stringify(next));
+                  setInList(!exists);
+                } catch {}
+              }}
+              className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary"
+              aria-label={inList ? "Remove from My List" : "Add to My List"}
+            >
+              {inList ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
+            </button>
+            <div className="hidden md:block">
+              <DownloadButton id={`movie-${data.id}`} type="movie" tmdbId={String(data.id)} title={data.title} year={year} poster={poster} backdrop={img(data.backdrop_path, "w780")} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-[5%] pb-10">
 
           <div className="mt-8 -mx-[5%]">
-            <InlineAdRow count={4} />
+            <InlineAdRow slot={11} />
           </div>
 
           {cast.length > 0 && (
@@ -188,8 +186,6 @@ const MovieDetailPage = () => {
             <TmdbRow title="Popular Movies" items={popular.data} isLoading={popular.isLoading} type="movie" />
           </div>
         </div>
-      </div>
-
       <TrailerModal videoKey={trailerKey} onClose={() => setTrailerKey(null)} />
     </AppLayout>
   );

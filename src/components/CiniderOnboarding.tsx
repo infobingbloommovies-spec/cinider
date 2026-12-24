@@ -94,7 +94,7 @@ const CiniderOnboarding = () => {
     </Screen>,
     <Screen key="a" title="Keep your TV experience clean" text="Some TV browsers or external pages may still display unwanted ads or redirects. Cinider provides guides showing you how to configure AdGuard DNS on supported TVs and devices. You can always find these guides later in Cinider.">
       <div className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3">
-        {DEVICES.map((d) => <Link key={d} to="/ads-off" onClick={next} className="grid h-16 place-items-center rounded-2xl border border-border bg-card px-3 text-center text-base font-semibold outline-none focus-visible:ring-4 focus-visible:ring-primary">{d}</Link>)}
+        {DEVICES.map((d) => <button key={d} onClick={next} className="grid h-16 place-items-center rounded-2xl border border-border bg-card px-3 text-center text-base font-semibold outline-none focus-visible:ring-4 focus-visible:ring-primary">{d}</button>)}
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <button className={ghost} onClick={next}>Skip for Now</button>

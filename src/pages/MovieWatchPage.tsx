@@ -9,6 +9,7 @@ import { recordContinue } from "@/components/TmdbContinueRow";
 import { useMovieDetail, useMovieRecommendations, useMovieSimilar, useTrendingMovies } from "@/hooks/useTmdb";
 import { img } from "@/lib/tmdb";
 import { useSafeBack } from "@/hooks/useSafeBack";
+import InlineAdRow from "@/components/InlineAdRow";
 
 const MovieWatchPage = () => {
   const { tmdbId } = useParams<{ tmdbId: string }>();
@@ -68,6 +69,8 @@ const MovieWatchPage = () => {
           )}
         </div>
       )}
+
+      <InlineAdRow slot={14} className="px-4" />
 
       <div className="mx-auto w-full max-w-[1720px] space-y-1 pb-6">
         <TmdbRow title="More like this" items={suggestions} isLoading={similar.isLoading} type="movie" />

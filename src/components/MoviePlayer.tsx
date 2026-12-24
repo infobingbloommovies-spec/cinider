@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import { ArrowLeft, ChevronDown, Expand, Server, WifiOff } from "lucide-react";
+import { ArrowLeft, ChevronDown, Expand, Server, WifiOff, SkipBack, SkipForward, ChevronsDown, ChevronsUp } from "lucide-react";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import BrandLogo from "@/components/BrandLogo";
 import {
@@ -30,15 +30,15 @@ interface Props {
   poster?: string | null;
   backdrop?: string | null;
   onBack?: () => void;
-  /** Extra controls in the top bar, e.g. season/episode dropdowns. */
+  /** Extra controls in the bottom menu, e.g. season/episode dropdowns. */
   extraControls?: ReactNode;
   onPrev?: () => void;
   onNext?: () => void;
   nextItem?: { title: string; poster?: string | null; subtitle?: string } | null;
 }
 
-/** Full-screen, TV-focused theater player with a floating top bar. */
-const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, year, subtitle, onBack, extraControls, onNext, nextItem }: Props) => {
+/** Full-screen, TV-focused theater player with a bottom control menu. */
+const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, year, subtitle, onBack, extraControls, onPrev, onNext, nextItem }: Props) => {
   const [source, setSource] = useState<PlayerSource>(() => {
     try {
       const saved = localStorage.getItem(SOURCE_PREF_KEY) as PlayerSource | null;
@@ -50,6 +50,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
   const online = useOnlineStatus();
   const [serverVersion, setServerVersion] = useState(0);
   const [barVisible, setBarVisible] = useState(true);
+  const [menuVisible, setMenuVisible] = useState(true);
   const hideTimer = useRef<number>();
 
   const pickSource = (id: PlayerSource) => {
@@ -84,7 +85,6 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
     };
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("keydown", onKey); window.clearTimeout(hideTimer.current); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onBack]);
 
   const toggleFullscreen = async () => {
@@ -114,25 +114,21 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
   }, [url, serverVersion]);
   useEffect(() => { if (loaded) setFailed(false); }, [loaded]);
 
-  // Fullscreen landing prompt (browsers require a tap to go fullscreen).
-  const [showFsPrompt, setShowFsPrompt] = useState(true);
-  useEffect(() => {
-    const t = window.setTimeout(() => setShowFsPrompt(false), 8000);
-    return () => window.clearTimeout(t);
-  }, [tmdbId]);
-
   // Auto-play next: listen for "ended" messages some embeds send.
   const [countdown, setCountdown] = useState<number | null>(null);
   useEffect(() => {
     if (!onNext) return;
     try { if (JSON.parse(localStorage.getItem("app_settings") || "{}").autoplay === false) return; } catch { /* ignore */ }
     const onMsg = (e: MessageEvent) => {
-      let d: any = e.data;
-      if (typeof d === "string") { try { d = JSON.parse(d); } catch { /* keep string */ } }
-      const s = JSON.stringify(d ?? "").toLowerCase();
+      let message: unknown = e.data;
+      if (typeof message === "string") { try { message = JSON.parse(message) as unknown; } catch { /* keep string */ } }
+      const s = (typeof message === "string" ? message : JSON.stringify(message ?? "")).toLowerCase();
       if (s.includes("ended") || s.includes("complete")) setCountdown((c) => c ?? 10);
-      const cur = d?.data?.currentTime ?? d?.currentTime;
-      const dur = d?.data?.duration ?? d?.duration;
+      const payload = typeof message === "object" && message !== null
+        ? message as { data?: { currentTime?: unknown; duration?: unknown }; currentTime?: unknown; duration?: unknown }
+        : undefined;
+      const cur = payload?.data?.currentTime ?? payload?.currentTime;
+      const dur = payload?.data?.duration ?? payload?.duration;
       if (typeof cur === "number" && typeof dur === "number" && dur > 60 && dur - cur < 15) setCountdown((c) => c ?? 10);
     };
     window.addEventListener("message", onMsg);
@@ -154,7 +150,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
       onMouseMove={wake}
       onTouchStart={wake}
       onFocusCapture={wake}
-      className="relative h-[100dvh] w-full overflow-hidden bg-black"
+      className="relative h-[100dvh] w-full overflow-hidden bg-transparent"
     >
       {!online ? (
         <div className="grid h-full place-items-center text-center">
@@ -169,7 +165,7 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
           key={`${url}-${serverVersion}`}
           src={url}
           title={title ? `Watch ${title}` : "Cinider player"}
-          className="absolute inset-0 h-full w-full border-0 bg-black"
+          className="absolute inset-0 h-full w-full border-0 bg-transparent"
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
           allowFullScreen
           referrerPolicy="origin"
@@ -204,15 +200,6 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
         </div>
       )}
 
-      {showFsPrompt && !failed && online && (
-        <button
-          onClick={() => { setShowFsPrompt(false); toggleFullscreen(); }}
-          className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full bg-primary px-7 py-4 text-lg font-bold text-primary-foreground shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-ring"
-        >
-          <Expand className="h-6 w-6" /> Watch Fullscreen
-        </button>
-      )}
-
       {countdown !== null && nextItem && (
         <div className="absolute bottom-8 right-6 z-30 w-80 space-y-3 rounded-2xl border border-foreground/15 bg-background/95 p-5 shadow-2xl">
           <p className="text-sm text-muted-foreground">Up next in {countdown}s</p>
@@ -224,67 +211,81 @@ const MoviePlayer = ({ tmdbId, type = "movie", season = 1, episode = 1, title, y
         </div>
       )}
 
-      {/* Floating top bar */}
       <div
-        className={`pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-background/95 via-background/50 to-transparent pb-10 transition-opacity duration-300 ${barVisible ? "opacity-100" : "opacity-0 hover:opacity-100 focus-within:opacity-100"}`}
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 transition-colors duration-300 sm:px-8 ${barVisible && menuVisible ? "bg-gradient-to-t from-black/95 via-black/65 to-transparent" : "bg-transparent"}`}
       >
-        <div className="pointer-events-auto flex flex-wrap items-center gap-3 px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:px-8 sm:pt-6">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label="Go back"
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-foreground/90 outline-none transition hover:scale-110 hover:bg-foreground/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-14 sm:w-14"
-            >
-              <ArrowLeft className="h-6 w-6 sm:h-8 sm:w-8" />
-            </button>
-          )}
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2.5">
-              <h1 className="truncate text-lg font-bold text-foreground sm:text-2xl lg:text-3xl">{title || "Watch"}</h1>
-              {year && <span className="shrink-0 rounded-full border border-foreground/15 bg-foreground/5 px-2.5 py-0.5 text-xs font-medium text-foreground/70 sm:text-sm">{year}</span>}
+        {barVisible && menuVisible && <div className="pointer-events-auto">
+          <div className="mb-3 flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="truncate text-xl font-black text-white drop-shadow-lg sm:text-3xl lg:text-4xl">{title || "Watch"}</h1>
+              {subtitle && <p className="mt-1 truncate text-sm text-white/75 sm:text-base">{subtitle}</p>}
             </div>
-            {subtitle && <p className="truncate text-sm text-foreground/70 sm:text-base">{subtitle}</p>}
+            {year && <span className="shrink-0 rounded-md border border-white/20 bg-black/30 px-2 py-1 text-xs font-bold text-white/80 sm:text-sm">{year}</span>}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-black/45 p-2 backdrop-blur-md">
+            {onBack && (
+              <button type="button" onClick={onBack} aria-label="Go back" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12">
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+            )}
+            {onPrev && (
+              <button type="button" onClick={onPrev} aria-label="Previous" className="grid h-11 w-11 place-items-center rounded-full text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12">
+                <SkipBack className="h-5 w-5" />
+              </button>
+            )}
             {extraControls}
+            {onNext && (
+              <button type="button" onClick={onNext} aria-label="Next" className="grid h-11 w-11 place-items-center rounded-full text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12">
+                <SkipForward className="h-5 w-5" />
+              </button>
+            )}
             <label className="relative">
               <span className="sr-only">Server</span>
-              <Server className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+              <Server className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/70" />
               <select
                 value={source}
                 onChange={(e) => pickSource(e.target.value as PlayerSource)}
-                className="h-11 appearance-none rounded-full border border-foreground/15 bg-background/70 pl-9 pr-9 text-sm font-semibold text-foreground outline-none backdrop-blur focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:text-base"
+                className="h-11 max-w-[180px] appearance-none rounded-full border border-white/15 bg-black/50 pl-9 pr-9 text-sm font-semibold text-white outline-none backdrop-blur focus-visible:ring-4 focus-visible:ring-primary sm:h-12"
               >
                 {PLAYER_SOURCE_OPTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/70" />
             </label>
             <button
               onClick={() => setFailed(true)}
-              className="h-11 rounded-full border border-foreground/15 bg-background/70 px-4 text-sm font-semibold text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary sm:h-12"
+              className="h-11 rounded-full border border-white/15 bg-black/40 px-4 text-sm font-semibold text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12"
             >
               Not working?
             </button>
             <button
               onClick={toggleFullscreen}
               aria-label="Fullscreen"
-              className="grid h-11 w-11 place-items-center rounded-full border border-foreground/15 bg-background/70 text-foreground outline-none focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12"
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/40 text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12"
             >
               <Expand className="h-5 w-5" />
             </button>
-            {nextItem && onNext && (
-              <button
-                onClick={onNext}
-                className="h-11 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring sm:h-12 sm:text-base"
-              >
-                Next: {nextItem.subtitle || nextItem.title}
-              </button>
-            )}
-            <span className="ml-1 hidden select-none text-2xl font-black text-foreground/90 sm:inline">Cinider<span className="text-primary">.</span></span>
+            <button
+              type="button"
+              onClick={() => setMenuVisible(false)}
+              aria-label="Hide controls"
+              className="ml-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/40 text-white outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary sm:h-12 sm:w-12"
+            >
+              <ChevronsDown className="h-5 w-5" />
+            </button>
           </div>
-        </div>
+        </div>}
+
+        {(!barVisible || !menuVisible) && (
+          <button
+            type="button"
+            onClick={() => { setMenuVisible(true); wake(); }}
+            aria-label="Show controls"
+            className="pointer-events-auto ml-auto grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-primary"
+          >
+            <ChevronsUp className="h-5 w-5" />
+          </button>
+        )}
       </div>
     </div>
   );

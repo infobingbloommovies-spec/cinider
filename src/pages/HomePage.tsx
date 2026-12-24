@@ -83,7 +83,7 @@ const HomePage = () => {
       <StreamingBrandsRow />
 
       {/* Ad #1 */}
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={1} />
 
       <TmdbContinueRow />
 
@@ -91,7 +91,7 @@ const HomePage = () => {
       <TmdbRow title="Trending Movies" items={trendingMovies.data} isLoading={trendingMovies.isLoading} type="movie" viewAll="/movies" ranked />
 
       {/* Ad #2 */}
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={2} />
 
       <TmdbRow title="Trending TV Shows" items={trendingTv.data} isLoading={trendingTv.isLoading} type="tv" viewAll="/tv" ranked />
       <LiveTvRow />
@@ -101,7 +101,7 @@ const HomePage = () => {
       <TmdbRow title="Popular TV Shows" items={popularTv.data} isLoading={popularTv.isLoading} type="tv" />
 
       {/* Ad #3 */}
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={3} />
 
       <TmdbRow title="Top Rated TV" items={topRatedTv.data} isLoading={topRatedTv.isLoading} type="tv" />
       <TmdbRow title="Airing Today" items={airingToday.data} isLoading={airingToday.isLoading} type="tv" />
@@ -111,7 +111,7 @@ const HomePage = () => {
       <TmdbRow title="Comedy" items={comedy.data} isLoading={comedy.isLoading} type="movie" />
 
       {/* Ad #4 */}
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={4} />
 
       <TmdbRow title="Horror" items={horror.data} isLoading={horror.isLoading} type="movie" />
       <TmdbRow title="Sci-Fi" items={scifi.data} isLoading={scifi.isLoading} type="movie" />

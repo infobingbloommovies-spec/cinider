@@ -42,7 +42,7 @@ const _UnusedDownloadButton = ({ type, tmdbId, title, year, season, episode, pos
         <button
           type="button"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSourceOpen(true); }}
-          className="w-6 h-6 grid place-items-center rounded-full bg-black/70 hover:bg-[#F2345F] transition-colors"
+          className="w-6 h-6 grid place-items-center rounded-full bg-black/70 hover:bg-[#4AA3FF] transition-colors"
           aria-label="Download episode"
         >
           <Download className="w-3 h-3 text-white" strokeWidth={2.5} />
@@ -60,7 +60,7 @@ const _UnusedDownloadButton = ({ type, tmdbId, title, year, season, episode, pos
       <button
         onClick={() => setSourceOpen(true)}
         className={`inline-flex items-center gap-2 rounded-lg font-semibold text-white transition-all hover:scale-[1.02] ${padding}`}
-        style={{ background: "#F2345F" }}
+        style={{ background: "#4AA3FF" }}
       >
         <Download className={icon} />
         Download

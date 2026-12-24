@@ -43,7 +43,7 @@ const TmdbHero = ({ isLoading }: TmdbHeroProps) => {
 
   return (
     <section className="px-3 md:px-6 pt-2">
-      <div className="relative w-full h-[58vh] md:h-[68vh] overflow-hidden rounded-3xl bg-card shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.5)]">
+      <div className="relative h-[58vh] min-h-[420px] w-full overflow-hidden rounded-[1.75rem] border border-white/[0.07] bg-card shadow-[0_28px_90px_-42px_hsl(var(--primary)/0.32)] md:h-[68vh] md:min-h-[560px]">
         {/* Mobile: poster, Desktop: backdrop */}
         <img
           key={`p-${item.id}`}
@@ -64,22 +64,20 @@ const TmdbHero = ({ isLoading }: TmdbHeroProps) => {
           decoding="async"
           className={`hidden md:block absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${out ? "opacity-0" : "opacity-100"}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-transparent" />
 
-        <div className={`absolute bottom-0 left-0 right-0 p-5 md:p-10 max-w-2xl transition-opacity duration-500 ${out ? "opacity-0" : "opacity-100"}`}>
+        <div className={`absolute bottom-0 left-0 right-0 max-w-3xl p-6 pb-8 transition-opacity duration-500 sm:p-8 md:p-12 md:pb-14 ${out ? "opacity-0" : "opacity-100"}`}>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/20 border border-primary/40 px-2.5 py-0.5 text-[10px] md:text-xs font-bold uppercase tracking-wider text-primary">
             Trending #{index + 1}
           </span>
-          <h1 className="mt-2 text-3xl md:text-5xl font-extrabold text-foreground leading-tight drop-shadow-2xl">
+          <h1 className="mt-3 text-3xl font-extrabold leading-[1.05] text-foreground drop-shadow-2xl sm:text-4xl md:text-6xl">
             {item.title}
           </h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] md:text-sm text-foreground/80">
             {year && <span>{year}</span>}
             <span className="text-foreground/30">•</span>
-            <span>English</span>
-            <span className="text-foreground/30">•</span>
-            <span>1080p</span>
+            <span className="rounded border border-white/15 bg-black/25 px-2 py-0.5">HD</span>
             {item.vote_average > 0 && (
               <span className="ml-auto inline-flex items-center gap-1 font-bold text-accent">
                 <Star className="w-3.5 h-3.5 fill-current" /> {item.vote_average.toFixed(1)}
@@ -91,7 +89,7 @@ const TmdbHero = ({ isLoading }: TmdbHeroProps) => {
           <div className="mt-4 flex items-center gap-3">
             <Link
               to={`/watch/movie/${item.id}`}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[0_8px_24px_hsl(var(--primary)/0.45)] transition hover:brightness-110 active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-[0_8px_24px_hsl(var(--primary)/0.28)] transition hover:brightness-110 active:scale-[0.98]"
             >
               <Play className="w-4 h-4 fill-current" /> Watch Now
             </Link>

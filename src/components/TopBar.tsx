@@ -1,7 +1,9 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, X, Menu, Home, Film, Tv, Clapperboard, Radio, Palette, Camera, User, Mic2, Bookmark, Heart, Settings, Shield, Download , ShieldOff } from "lucide-react";
+import { Search, X, Menu, Home, Film, Tv, Clapperboard, Radio, Palette, Camera, User, Mic2, Bookmark, Heart, Settings, Shield, Smartphone, ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { SIDEBAR_CHANGE_EVENT } from "./SideNav";
+import { useSafeBack } from "@/hooks/useSafeBack";
 
 const primaryNav = [
   { to: "/home", label: "Home", icon: Home },
@@ -25,10 +27,20 @@ const drawerExtras = [
 const TopBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const goBack = useSafeBack("/home");
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try { return localStorage.getItem("cinider:tv:sidebar-collapsed") === "true"; } catch { return false; }
+  });
+
+  useEffect(() => {
+    const onSidebarChange = (event: Event) => setSidebarCollapsed((event as CustomEvent<boolean>).detail);
+    window.addEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
+    return () => window.removeEventListener(SIDEBAR_CHANGE_EVENT, onSidebarChange);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -50,14 +62,29 @@ const TopBar = () => {
   };
 
   const isHome = location.pathname === "/home" || location.pathname === "/";
+  const showBack = !isHome;
+  const sidebarOffsetClass = location.pathname.startsWith("/search")
+    ? "md:left-0"
+    : sidebarCollapsed ? "md:left-[88px]" : "md:left-[280px]";
   const bgClass = scrolled || !isHome
-    ? "bg-background/95 backdrop-blur-md border-b border-border/60"
-    : "bg-gradient-to-b from-background/90 to-transparent";
+    ? "bg-black/30 backdrop-blur-md border-b border-white/10"
+    : "bg-gradient-to-b from-black/55 to-transparent";
 
   return (
     <>
-      <header className={`fixed top-0 left-0 md:left-[260px] right-0 z-40 transition-colors duration-300 ${bgClass}`}>
+      <header className={`fixed top-0 left-0 right-0 z-40 transition-[left,color,background-color] duration-200 ${sidebarOffsetClass} ${bgClass}`}>
         <div className="flex items-center gap-2 md:gap-3 px-2 md:px-6 h-12 md:h-14 max-w-[1600px] mx-auto">
+          {showBack && (
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label="Go back"
+              title="Go back"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-foreground/80 outline-none transition hover:bg-secondary hover:text-foreground focus-visible:bg-secondary focus-visible:ring-4 focus-visible:ring-primary/40"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+          )}
           {/* Hamburger on the LEFT (mobile) */}
           <button
             onClick={() => setDrawerOpen(true)}
@@ -73,7 +100,7 @@ const TopBar = () => {
               src={"/logo-compact.png"}
               alt="Cinider"
               className="h-8 w-8 object-contain"
-              style={{ filter: "drop-shadow(0 0 8px rgba(242,52,95,0.55))" }}
+              style={{ filter: "drop-shadow(0 0 8px hsl(var(--primary) / 0.45))" }}
             />
             <span className="flex flex-col leading-none">
               <span className="text-[17px] font-extrabold tracking-tight text-foreground">
@@ -104,20 +131,13 @@ const TopBar = () => {
 
           {/* Right cluster — mobile: install, search, profile, settings (rightmost) */}
           <div className="flex items-center gap-1 flex-shrink-0">
-            <a
-              href="/ads-off"
-              className="md:hidden inline-flex items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-foreground shadow-[0_2px_8px_rgba(242,52,95,0.45)]"
-              aria-label="Turn off ads and redirects"
+            <Link
+              to="/connect"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-card/55 px-3 py-1.5 text-[12px] font-bold text-foreground backdrop-blur-md hover:border-primary hover:bg-primary/15"
+              aria-label="Connect to remote"
             >
-              <ShieldOff className="h-3 w-3" /> Turn off ads
-            </a>
-            <a
-              href="/ads-off"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-[12px] font-bold text-primary-foreground shadow-[0_2px_10px_rgba(242,52,95,0.45)] hover:brightness-110"
-              aria-label="Turn off ads and redirects"
-            >
-              <ShieldOff className="h-3.5 w-3.5" /> Turn off ads &amp; redirects
-            </a>
+              <Smartphone className="h-3.5 w-3.5" /> Connect Remote
+            </Link>
             <Link
               to="/search"
               aria-label="Search"
@@ -155,7 +175,7 @@ const TopBar = () => {
           <aside className="fixed top-0 left-0 bottom-0 z-[70] w-[82%] max-w-[300px] bg-card shadow-2xl flex flex-col animate-slide-in-right" style={{ animation: "slide-in-right 0.3s ease-out reverse" }}>
             <div className="flex items-center justify-between px-4 h-14 border-b border-border">
               <Link to="/home" onClick={() => setDrawerOpen(false)} className="flex items-center gap-2">
-                <img src={"/logo-compact.png"} alt="" className="w-8 h-8" style={{ filter: "drop-shadow(0 0 6px rgba(242,52,95,0.6))" }} />
+                <img src={"/logo-compact.png"} alt="" className="w-8 h-8" style={{ filter: "drop-shadow(0 0 6px hsl(var(--primary) / 0.5))" }} />
                 <span className="text-base font-extrabold text-gradient-bb">Cinider</span>
               </Link>
               <button

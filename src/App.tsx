@@ -7,7 +7,6 @@ import { LocalNotifications } from "@capacitor/local-notifications";
 import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
-import AdsOffPage from "./pages/AdsOffPage";
 
 const ToWatch = ({ kind }: { kind: "movie" | "tv" }) => {
   const { id } = useParams();
@@ -19,6 +18,7 @@ import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import CiniderOnboarding from "@/components/CiniderOnboarding";
 import TvPrefsEffects from "@/components/TvPrefsEffects";
 import ProfileGate from "@/components/ProfileGate";
+import ExitConfirmation from "@/components/ExitConfirmation";
 
 import MaintenanceNotice from "@/components/MaintenanceNotice";
 
@@ -161,6 +161,7 @@ const App = () => {
       <Sonner />
       <BrowserRouter>
         <MaintenanceNotice />
+        <ExitConfirmation />
         <CiniderOnboarding />
         <ProfileGate />
         <TvPrefsEffects />
@@ -184,8 +185,8 @@ const App = () => {
           <Route path="/home" element={<HomePage />} />
           <Route path="/follow-us" element={<FollowUsPage />} />
           <Route path="/movies" element={<MoviesPage />} />
-          <Route path="/movie/:id" element={<ToWatch kind="movie" />} />
-          <Route path="/ads-off" element={<AdsOffPage />} />
+          <Route path="/movie/:id" element={<MovieDetailPage />} />
+          <Route path="/ads-off" element={<Navigate to="/home" replace />} />
           <Route path="/tv/:id" element={<ToWatch kind="tv" />} />
           <Route path="/watch/movie/:tmdbId" element={<MovieWatchPage />} />
           <Route path="/watch/tv/:tmdbId/:season/:episode" element={<TvWatchPage />} />
@@ -216,7 +217,7 @@ const App = () => {
           <Route path="/downloads" element={<Navigate to="/my-downloads" replace />} />
           <Route path="/download/:mediaType/:id" element={<DownloadPage />} />
           <Route path="/download/:mediaType/:id/:s/:e" element={<DownloadPage />} />
-          <Route path="/install" element={<Navigate to="/ads-off" replace />} />
+          <Route path="/install" element={<Navigate to="/home" replace />} />
           <Route path="/download-apk" element={<DownloadApkPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/support" element={<Navigate to="/help" replace />} />

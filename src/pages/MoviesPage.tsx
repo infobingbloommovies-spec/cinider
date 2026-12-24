@@ -48,24 +48,24 @@ const MoviesPage = () => {
         <p className="text-sm text-muted-foreground mt-1">Discover trending, top-rated and upcoming films</p>
       </div>
 
-      <InlineAdRow count={4} />
+      <InlineAdRow slot={5} />
 
       <TmdbRow title="Trending This Week" items={trending.data} isLoading={trending.isLoading} type="movie" />
       <TmdbRow title="Now Playing in Theaters" items={nowPlaying.data} isLoading={nowPlaying.isLoading} type="movie" />
       <TmdbRow title="Upcoming Releases" items={upcoming.data} isLoading={upcoming.isLoading} type="movie" />
-      <InlineAdRow />
+      <InlineAdRow slot={6} />
       <TmdbRow title="Top Rated of All Time" items={topRated.data} isLoading={topRated.isLoading} type="movie" ranked />
       <TmdbRow title="Popular Right Now" items={popular.data} isLoading={popular.isLoading} type="movie" />
       <TmdbRow title="Action & Adventure" items={action.data} isLoading={action.isLoading} type="movie" />
       <TmdbRow title="Adventure" items={adventure.data} isLoading={adventure.isLoading} type="movie" />
       <TmdbRow title="Sci-Fi" items={scifi.data} isLoading={scifi.isLoading} type="movie" />
-      <InlineAdRow />
+      <InlineAdRow slot={7} />
       <TmdbRow title="Drama" items={drama.data} isLoading={drama.isLoading} type="movie" />
       <TmdbRow title="Comedy" items={comedy.data} isLoading={comedy.isLoading} type="movie" />
       <TmdbRow title="Horror" items={horror.data} isLoading={horror.isLoading} type="movie" />
       <TmdbRow title="Thriller" items={thriller.data} isLoading={thriller.isLoading} type="movie" />
       <TmdbRow title="Romance" items={romance.data} isLoading={romance.isLoading} type="movie" />
-      <InlineAdRow />
+      <InlineAdRow slot={8} />
       <TmdbRow title="Fantasy" items={fantasy.data} isLoading={fantasy.isLoading} type="movie" />
       <TmdbRow title="Crime" items={crime.data} isLoading={crime.isLoading} type="movie" />
       <TmdbRow title="Animation" items={animation.data} isLoading={animation.isLoading} type="movie" />

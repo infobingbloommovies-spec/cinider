@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, iframe:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
 const DIRS: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 
 const visible = (el: HTMLElement) => {
@@ -14,6 +14,7 @@ const visible = (el: HTMLElement) => {
 export function useTvSpatialNav(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
+    let lastDpad = 0;
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const active = document.activeElement as HTMLElement | null;
@@ -22,12 +23,19 @@ export function useTvSpatialNav(enabled: boolean) {
       if (e.key === "Escape" || (e.key === "Backspace" && !typing) || e.key === "GoBack" || e.key === "BrowserBack") {
         if (document.fullscreenElement) return;
         e.preventDefault();
-        if (window.history.length > 1) window.history.back();
+        if (window.history.state?.idx > 0) window.history.back();
+        else window.dispatchEvent(new CustomEvent("cinider:exit-confirm"));
         return;
       }
 
       const dir = DIRS[e.key];
       if (!dir) return;
+      const now = Date.now();
+      if (now - lastDpad < 60) {
+        e.preventDefault();
+        return;
+      }
+      lastDpad = now;
       if (typing && dir[0] !== 0) return; // let left/right move the text cursor
 
       // Scope to the top-most overlay when one is open (dialogs, profile picker, onboarding).
@@ -58,7 +66,7 @@ export function useTvSpatialNav(enabled: boolean) {
       if (best) {
         e.preventDefault();
         best.focus({ preventScroll: true });
-        best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
       }
     };
     window.addEventListener("keydown", onKey);
